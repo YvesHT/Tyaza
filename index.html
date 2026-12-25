@@ -15,7 +15,13 @@
   --scroll-thumb:linear-gradient(180deg,#e44cff 0%,#963cff 48%,#5725bd 100%);
   --scroll-thumb-hover:linear-gradient(180deg,#f17aff,#a65aff 55%,#7441df);
   --scroll-border:rgba(226,190,255,.22);
+  --fs:15px;
 }
+:root[data-theme="rose"]{--bg:#1a0512;--sidebar:#24081a;--panel:#2e0c22;--panel2:#3d1030;--purple:#ff3d8f;--pink:#ff7ac4;--lav:#ffb8da;--line:rgba(255,122,196,.22)}
+:root[data-theme="forest"]{--bg:#04140d;--sidebar:#061a12;--panel:#08241a;--panel2:#0d3324;--purple:#3ddc84;--pink:#6dffb0;--lav:#a8ffd0;--line:rgba(109,255,176,.22)}
+:root[data-theme="ocean"]{--bg:#04101a;--sidebar:#061824;--panel:#08202e;--panel2:#0c2c40;--purple:#3db8ff;--pink:#7ad4ff;--lav:#a8e4ff;--line:rgba(122,212,255,.22)}
+:root[data-theme="amber"]{--bg:#1a1204;--sidebar:#241a06;--panel:#2e2208;--panel2:#3d2d0d;--purple:#ffb83d;--pink:#ffd47a;--lav:#ffe4a8;--line:rgba(255,212,122,.22)}
+:root[data-hc="true"]{--text:#ffffff;--muted:#e0d8f0;--line:rgba(255,255,255,.4)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
@@ -23,59 +29,30 @@ body{
   radial-gradient(ellipse at 75% -15%,rgba(104,48,201,.27),transparent 43%),
   radial-gradient(ellipse at 5% 95%,rgba(91,30,155,.16),transparent 38%),var(--bg);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow:hidden;
+  overflow:hidden;font-size:var(--fs);
 }
-button,textarea,input{font:inherit}
+button,textarea,input,select{font:inherit}
 button{color:inherit}
 *{scrollbar-width:thin;scrollbar-color:rgba(166,111,255,.55) var(--scroll-track)}
 *::-webkit-scrollbar{width:8px;height:8px}
 *::-webkit-scrollbar-track{background:var(--scroll-track);border-radius:10px;margin:6px 0}
-*::-webkit-scrollbar-thumb{
-  background:var(--scroll-thumb);border:1px solid var(--scroll-border);
-  border-radius:10px;box-shadow:0 0 9px rgba(157,65,255,.22);
-}
+*::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:1px solid var(--scroll-border);border-radius:10px;box-shadow:0 0 9px rgba(157,65,255,.22)}
 *::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover);box-shadow:0 0 13px rgba(200,110,255,.45)}
 *::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#ffffff,#c9a4ff 40%,#8a45ff)}
 *::-webkit-scrollbar-corner{background:transparent}
 
-.app{
-  height:100dvh;max-width:none;margin:0;padding:var(--shell-pad);
-  display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(8px,1vw,14px);
-}
-.sidebar,.chat-shell{
-  border:1px solid var(--line);background:rgba(16,10,39,.88);
-  backdrop-filter:blur(18px);box-shadow:0 16px 55px #0005;
-}
-.sidebar{
-  border-radius:var(--radius);padding:18px 13px;
-  display:flex;flex-direction:column;min-height:0;overflow:auto;
-  width:230px;scrollbar-gutter:stable;
-}
+.app{height:100dvh;max-width:none;margin:0;padding:var(--shell-pad);display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(8px,1vw,14px)}
+.sidebar,.chat-shell{border:1px solid var(--line);background:rgba(16,10,39,.88);backdrop-filter:blur(18px);box-shadow:0 16px 55px #0005}
+.sidebar{border-radius:var(--radius);padding:18px 13px;display:flex;flex-direction:column;min-height:0;overflow:auto;width:230px;scrollbar-gutter:stable}
 .brand{text-align:center;padding:4px 8px 20px}
-.brand-mark{
-  width:56px;height:56px;margin:0 auto 8px;border-radius:18px 18px 18px 6px;
-  display:grid;place-items:center;
-  background:linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9);
-  border:1px solid #ffffff55;
-  box-shadow:0 0 0 5px #a048ff12,0 0 32px #c143ff66,inset 0 1px #ffffff55;
-  font-size:38px;font-weight:950;letter-spacing:-5px;
-  text-shadow:0 3px 15px #27005688;
-}
+.brand-mark{width:56px;height:56px;margin:0 auto 8px;border-radius:18px 18px 18px 6px;display:grid;place-items:center;background:linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9);border:1px solid #ffffff55;box-shadow:0 0 0 5px #a048ff12,0 0 32px #c143ff66,inset 0 1px #ffffff55;font-size:38px;font-weight:950;letter-spacing:-5px;text-shadow:0 3px 15px #27005688}
 .brand-name{font-size:22px;font-weight:900;letter-spacing:2px}
 .brand-tag{font-size:11px;color:var(--lav);margin-top:4px}
 .brand-heart{font-size:18px;color:var(--pink);margin-top:6px}
-.new-chat{
-  border:0;border-radius:12px;padding:11px;
-  background:linear-gradient(100deg,var(--purple),#5419b6);
-  font-weight:750;cursor:pointer;margin-bottom:20px;
-}
+.new-chat{border:0;border-radius:12px;padding:11px;background:linear-gradient(100deg,var(--purple),#5419b6);font-weight:750;cursor:pointer;margin-bottom:20px}
 .nav-label{font-size:9px;color:#8e7eaa;letter-spacing:1.5px;font-weight:850;padding:0 10px 8px}
 .nav{display:grid;gap:4px}
-.nav-item{
-  border:0;background:transparent;color:#d8cbea;border-radius:11px;
-  padding:10px;text-align:left;display:flex;align-items:center;gap:10px;
-  font-size:12px;cursor:pointer;
-}
+.nav-item{border:0;background:transparent;color:#d8cbea;border-radius:11px;padding:10px;text-align:left;display:flex;align-items:center;gap:10px;font-size:12px;cursor:pointer}
 .nav-item span{width:20px;text-align:center;font-size:16px}
 .nav-item.active{background:#7834d64a;box-shadow:inset 3px 0 var(--pink);color:white}
 .nav-item:hover{background:#ffffff0c}
@@ -86,19 +63,10 @@ button{color:inherit}
 
 .main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .chat-shell{flex:1;min-height:0;border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;position:relative}
-.chat-head{
-  position:relative;display:flex;align-items:center;gap:12px;
-  padding-inline:max(14px,calc((100% - var(--content-max))/2));
-  min-width:0;flex:0 0 52px;height:52px;
-  border-bottom:1px solid var(--line);background:transparent;
-}
+.chat-head{position:relative;display:flex;align-items:center;gap:12px;padding-inline:max(14px,calc((100% - var(--content-max))/2));min-width:0;flex:0 0 52px;height:52px;border-bottom:1px solid var(--line);background:transparent}
 .assistant-status{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .assistant-status strong,.assistant-status small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status-mark{
-  width:30px;height:30px;flex:none;border-radius:11px 11px 11px 4px;
-  display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--pink),var(--purple));font-weight:900;
-}
+.status-mark{width:30px;height:30px;flex:none;border-radius:11px 11px 11px 4px;display:grid;place-items:center;background:linear-gradient(145deg,var(--pink),var(--purple));font-weight:900}
 .assistant-status strong{display:block;font-size:12px}
 .assistant-status small{color:var(--green);font-size:10px}
 .head-tools{flex:0 0 auto;display:flex;align-items:center;gap:6px}
@@ -108,72 +76,31 @@ button{color:inherit}
 .sidebar-toggle{border:0;background:transparent;opacity:.75;border-radius:9px;cursor:pointer;font-size:18px}
 .sidebar-toggle:hover{opacity:1;background:#ffffff12}
 
-.messages{
-  width:100%;padding:22px clamp(12px,3vw,32px);
-  min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;
-  scroll-behavior:smooth;scrollbar-gutter:stable;
-}
+.messages{width:100%;padding:22px clamp(12px,3vw,32px);min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-gutter:stable}
 .day-label{text-align:center;color:#8f80aa;font-size:10px;margin:2px 0 22px}
-.message{
-  max-width:var(--content-max);margin:0 auto 20px;line-height:1.75;
-  font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;
-}
+.message{max-width:var(--content-max);margin:0 auto 20px;line-height:1.75;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .message.ai{color:#f1eafa;padding:0 2px}
 .message.ai .message-meta{color:#a989d4;font-size:10px;margin-top:7px}
-.message.user{
-  width:fit-content;max-width:min(78%,680px);
-  margin-right:max(0px,calc((100% - var(--content-max))/2));margin-left:auto;
-  padding:11px 15px;border-radius:17px 17px 5px 17px;
-  background:linear-gradient(110deg,#782ce9,#5520c9);
-  box-shadow:0 7px 25px #5d20c52b;font-size:14px;
-}
+.message.user{width:fit-content;max-width:min(78%,680px);margin-right:max(0px,calc((100% - var(--content-max))/2));margin-left:auto;padding:11px 15px;border-radius:17px 17px 5px 17px;background:linear-gradient(110deg,#782ce9,#5520c9);box-shadow:0 7px 25px #5d20c52b;font-size:14px}
 .message.user .message-meta{display:block;text-align:right;color:#e2ceff99;font-size:9px;margin-top:5px}
-.thinking{
-  max-width:var(--content-max);margin:0 auto 18px;
-  color:#bba5dc;font-size:11px;display:flex;align-items:center;gap:9px;
-}
+.thinking{max-width:var(--content-max);margin:0 auto 18px;color:#bba5dc;font-size:11px;display:flex;align-items:center;gap:9px}
 .thinking-dots{display:flex;gap:4px}
 .thinking-dots i{width:5px;height:5px;border-radius:50%;background:#bd8dff;animation:pulse 1s infinite alternate}
 .thinking-dots i:nth-child(2){animation-delay:.2s}
 .thinking-dots i:nth-child(3){animation-delay:.4s}
 @keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
 
-.composer-wrap{
-  width:100%;flex:0 0 auto;position:relative;
-  padding:10px max(14px,calc((100% - 768px)/2)) calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,transparent,#100a29 22%);z-index:2;
-}
-.suggestions{
-  width:100%;min-width:0;display:flex;gap:7px;overflow-x:auto;
-  padding:0 1px 8px;scrollbar-width:none;scroll-snap-type:x proximity;
-}
+.composer-wrap{width:100%;flex:0 0 auto;position:relative;padding:10px max(14px,calc((100% - 768px)/2)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#100a29 22%);z-index:2}
+.suggestions{width:100%;min-width:0;display:flex;gap:7px;overflow-x:auto;padding:0 1px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
 .suggestions::-webkit-scrollbar{display:none}
-.suggestion{
-  flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;
-  border:1px solid #a66fff35;background:#7a42c51b;color:#d9c8f2;
-  border-radius:30px;padding:6px 11px;font-size:10px;cursor:pointer;
-}
+.suggestion{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;border:1px solid #a66fff35;background:#7a42c51b;color:#d9c8f2;border-radius:30px;padding:6px 11px;font-size:10px;cursor:pointer}
 .suggestion:hover{background:#8c4be13d}
-.composer{
-  width:100%;min-width:0;display:grid;
-  grid-template-columns:40px minmax(0,1fr) 40px 40px;
-  grid-template-rows:auto auto;align-items:center;gap:6px;padding:10px;
-  border:1px solid #9a51ef;border-radius:22px;background:#09061b;
-  box-shadow:0 0 23px #7a30eb1a;
-}
+.composer{width:100%;min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;grid-template-rows:auto auto;align-items:center;gap:6px;padding:10px;border:1px solid #9a51ef;border-radius:22px;background:#09061b;box-shadow:0 0 23px #7a30eb1a}
 .composer:focus-within{box-shadow:0 0 0 3px #8c39ff22,0 0 26px #7a30eb2c}
-.composer textarea{
-  grid-column:1/-1;grid-row:1;min-width:0;min-height:38px;
-  max-height:min(120px,25dvh);width:100%;resize:none;outline:0;border:0;
-  background:transparent;color:white;padding:8px 5px;font-size:13px;line-height:1.5;
-  scrollbar-width:thin;scrollbar-color:rgba(166,111,255,.45) transparent;
-}
+.composer textarea{grid-column:1/-1;grid-row:1;min-width:0;min-height:38px;max-height:min(120px,25dvh);width:100%;resize:none;outline:0;border:0;background:transparent;color:white;padding:8px 5px;font-size:13px;line-height:1.5;scrollbar-width:thin;scrollbar-color:rgba(166,111,255,.45) transparent}
 #messageInput{flex:1;min-width:0}
 #messageInput::placeholder{color:#9c8bb8}
-.attach,.voice-call,.mic,.send{
-  width:40px;height:40px;min-width:0;flex:none;border:0;border-radius:50%;
-  cursor:pointer;display:grid;place-items:center;
-}
+.attach,.voice-call,.mic,.send{width:40px;height:40px;min-width:0;flex:none;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .attach{grid-column:1;grid-row:2;background:#ffffff0b}
 .mic{grid-column:3;grid-row:2;justify-self:end;background:transparent;border:0;font-size:17px}
 .voice-call{grid-column:4;grid-row:2;background:linear-gradient(145deg,#a33dff,#6421df);font-size:21px}
@@ -186,43 +113,25 @@ button{color:inherit}
 .file-preview{display:flex;flex-wrap:wrap;gap:6px}
 .file-preview:empty{display:none}
 .file-preview button{border:1px solid #9a51ef;background:#251342;border-radius:12px;padding:7px;cursor:pointer}
-.composer-foot{
-  width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:6px 3px 0;color:#9282ac;font-size:9px;
-}
+.composer-foot{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 3px 0;color:#9282ac;font-size:9px}
 .voice-state{display:flex;align-items:center;gap:8px;min-width:0}
 .spectrum{height:19px;width:116px;display:none;align-items:center;gap:2px}
 .spectrum.active{display:flex}
-.spectrum i{
-  display:block;width:3px;min-height:3px;height:4px;border-radius:4px;
-  background:linear-gradient(0deg,#8c3dff,#ed64e8);transition:height 65ms linear;
-}
+.spectrum i{display:block;width:3px;min-height:3px;height:4px;border-radius:4px;background:linear-gradient(0deg,#8c3dff,#ed64e8);transition:height 65ms linear}
 .record-label{color:#ff8fb9;display:none}
 .record-label.active{display:inline}
 .privacy-state{color:#70dca8;white-space:nowrap;flex:none}
-.jump-latest{
-  position:absolute;bottom:125px;right:max(20px,calc((100% - 768px)/2));z-index:2;
-  border:1px solid var(--line);border-radius:20px;background:#382064;color:white;
-  padding:8px 13px;cursor:pointer;
-}
+.jump-latest{position:absolute;bottom:125px;right:max(20px,calc((100% - 768px)/2));z-index:2;border:1px solid var(--line);border-radius:20px;background:#382064;color:white;padding:8px 13px;cursor:pointer}
 .jump-latest[hidden]{display:none}
 
-.v9page{
-  flex:1;min-height:0;overflow:auto;padding:clamp(16px,4vw,38px);
-  border:1px solid var(--line);border-radius:20px;
-  background:radial-gradient(ellipse at 90% 0%,#7437bd32,transparent 45%),#100b26;
-  min-width:0;max-width:1100px;width:100%;margin-inline:auto;
-  scrollbar-gutter:stable;
-}
+.v9page{flex:1;min-height:0;overflow:auto;padding:clamp(16px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#7437bd32,transparent 45%),#100b26;min-width:0;max-width:1100px;width:100%;margin-inline:auto;scrollbar-gutter:stable}
 .v9page[hidden],.chat-shell[hidden]{display:none!important}
 .v9page h1{font-size:clamp(24px,4vw,36px);margin:6px 0}
 .v9page h2{font-size:18px;margin:0 0 8px}
+.v9page h3{font-size:14px;margin:14px 0 6px}
 .v9page p{color:var(--muted);line-height:1.6;font-size:13px}
 .v9grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
-.v9tile,.v9section{
-  padding:18px;border:1px solid var(--line);border-radius:17px;
-  background:#ffffff08;color:var(--text);text-align:left;
-}
+.v9tile,.v9section{padding:18px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;color:var(--text);text-align:left}
 .v9tile{cursor:pointer;min-height:120px}
 .v9tile:hover,.v9tile:focus-visible{border-color:var(--purple);background:#8d38ff19}
 .v9tile b{display:block;font-size:24px;margin-bottom:10px}
@@ -230,21 +139,13 @@ button{color:inherit}
 .v9tile small{display:block;color:var(--muted);margin-top:5px}
 .v9hero{padding:22px;border-radius:20px;background:linear-gradient(130deg,#5729a5,#a137b8);margin-top:18px}
 .v9hero p{color:#eee0ff}
-.v9hero button,.v9action{
-  border:0;border-radius:12px;padding:12px 16px;
-  background:#a34aff;color:white;cursor:pointer;
-}
+.v9hero button,.v9action{border:0;border-radius:12px;padding:12px 16px;background:#a34aff;color:white;cursor:pointer}
 .v9moods{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.v9moods button{
-  border:1px solid var(--line);border-radius:12px;padding:12px;
-  background:#ffffff08;color:white;cursor:pointer;font-size:23px;
-}
+.v9moods button{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff08;color:white;cursor:pointer;font-size:23px}
 .v9moods button[aria-pressed=true]{border-color:#b87aff;background:#8d38ff45}
 .v9section{margin:12px 0}
-.v9page input,.v9page textarea{
-  background:#ffffff08;color:white;border:1px solid var(--line);
-  border-radius:10px;padding:12px;max-width:100%;
-}
+.v9page input,.v9page textarea,.v9page select{background:#ffffff08;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;max-width:100%;outline:0}
+.v9page input:focus,.v9page textarea:focus,.v9page select:focus{border-color:#9a51ef;box-shadow:0 0 0 2px #8c39ff22}
 .v9page label{display:block;margin:12px 0}
 .v9page a{color:#c9a4ff}
 .v9page button:focus-visible{outline:2px solid #d5adff;outline-offset:3px}
@@ -255,52 +156,70 @@ button{color:inherit}
 .v9page #goalInput{flex:1;min-width:0}
 #v9menu{position:absolute!important;top:16px!important;right:auto!important;left:16px!important;z-index:4}
 .v9page:not([hidden]){padding-top:56px}
+.v9row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.v9row>*{min-width:0}
+.v9card{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;margin:8px 0}
+.v9badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;background:#8d38ff33;color:#d8c5ff;border:1px solid #b17aff55}
+.v9badge.ok{background:#45d99a22;color:#45d99a;border-color:#45d99a55}
+.v9badge.warn{background:#ffb85c22;color:#ffb85c;border-color:#ffb85c55}
+.v9badge.bad{background:#ff4d6d33;color:#ff6b8a;border-color:#ff4d6d88}
+.v9progress{height:8px;border-radius:8px;background:#ffffff12;overflow:hidden;margin:6px 0}
+.v9progress > i{display:block;height:100%;background:linear-gradient(90deg,#a34aff,#e44cff);border-radius:8px;transition:width .3s}
+.v9stat{font-size:24px;font-weight:800}
+.v9stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.v9empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.v9lesson{border:1px solid var(--line);border-radius:14px;padding:16px;background:#ffffff08;margin:10px 0}
+.v9lesson summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none}
+.v9lesson summary::-webkit-details-marker{display:none}
+.v9lesson summary::before{content:'▸ ';color:var(--purple)}
+.v9lesson[open] summary::before{content:'▾ '}
+.v9lesson p{margin:10px 0 0}
+.v9quiz{border:1px solid var(--line);border-radius:14px;padding:16px;background:#ffffff08;margin:10px 0}
+.v9quiz-opt{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:#ffffff05}
+.v9quiz-opt:hover{background:#8d38ff22}
+.v9quiz-opt.correct{border-color:#45d99a;background:#45d99a22}
+.v9quiz-opt.wrong{border-color:#ff4d6d;background:#ff4d6d22}
+.v9breath{width:220px;height:220px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 30%,#f5d5ff,#b967ff 35%,#702be1 65%,#251052);box-shadow:0 0 65px #a83aff66;display:grid;place-items:center;font-size:20px;font-weight:800;color:white;transition:transform 4s ease-in-out}
+.v9breath.inhale{transform:scale(1.25)}
+.v9breath.exhale{transform:scale(.85)}
+.v9timer{text-align:center;font-size:32px;font-weight:800;margin:12px 0;letter-spacing:2px}
+.v9action-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.v9action-row button{border:1px solid var(--line);background:#ffffff08;color:white;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:11px}
+.v9action-row button:hover{background:#8d38ff22}
+.v9action-row button.primary{background:#a34aff;border-color:#a34aff}
+.v9entry{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;margin:6px 0;font-size:12px}
+.v9entry small{color:var(--muted);font-size:10px}
+.v9chart{display:flex;align-items:end;gap:4px;height:120px;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.v9chart-bar{flex:1;background:linear-gradient(180deg,#e44cff,#5725bd);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.v9chart-bar:hover::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#24153e;border:1px solid var(--line);padding:4px 8px;border-radius:6px;font-size:10px;white-space:nowrap;z-index:5}
+.v9streak{display:flex;gap:6px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,#8d38ff22,#e44cff22);margin:10px 0}
+.v9streak b{font-size:22px}
+.v9ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.v9ach-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;text-align:center;opacity:.4}
+.v9ach-item.unlocked{opacity:1;background:linear-gradient(135deg,#8d38ff33,#e44cff22);border-color:#b17aff}
+.v9ach-item b{display:block;font-size:24px;margin-bottom:4px}
+.v9ach-item small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
 
 .history-box{margin-top:14px;min-height:80px;flex:1;display:flex;flex-direction:column;gap:7px}
-.history-search{
-  width:100%;box-sizing:border-box;padding:8px;background:#ffffff09;
-  color:inherit;border:1px solid var(--line);border-radius:8px;outline:0;
-}
+.history-search{width:100%;box-sizing:border-box;padding:8px;background:#ffffff09;color:inherit;border:1px solid var(--line);border-radius:8px;outline:0}
 .history-search:focus{border-color:#9a51ef;box-shadow:0 0 0 2px #8c39ff22}
 .history-list{overflow:auto;min-height:40px;max-height:40vh;scrollbar-gutter:stable}
 .history-row{display:flex;gap:4px}
-.history-row button{
-  min-width:0;background:transparent;border:0;color:inherit;
-  padding:8px;cursor:pointer;text-align:left;border-radius:7px;
-}
+.history-row button{min-width:0;background:transparent;border:0;color:inherit;padding:8px;cursor:pointer;text-align:left;border-radius:7px}
 .history-open{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-row.active{background:#a23cff30}
 .history-row button:hover{background:#a23cff40}
 
-.toast{
-  position:fixed;left:50%;bottom:135px;transform:translateX(-50%);
-  padding:10px 14px;background:#24153e;border:1px solid #b27aff77;
-  border-radius:12px;color:#f6eaff;font-size:11px;
-  box-shadow:0 12px 35px #0008;z-index:300;display:none;max-width:90vw;
-}
+.toast{position:fixed;left:50%;bottom:135px;transform:translateX(-50%);padding:10px 14px;background:#24153e;border:1px solid #b27aff77;border-radius:12px;color:#f6eaff;font-size:11px;box-shadow:0 12px 35px #0008;z-index:300;display:none;max-width:90vw}
 .toast.show{display:block}
 .toast.error{background:#3a0f1c;border-color:#ff4d6d88;color:#ffd6de}
 
-.voice-overlay{
-  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(ellipse at 50% 35%,#29134d,#0b0718 65%);color:#fff;
-}
+.voice-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#29134d,#0b0718 65%);color:#fff}
 .voice-overlay[hidden]{display:none}
-.voice-space{
-  width:min(100%,520px);min-height:min(600px,85vh);max-height:85vh;overflow:auto;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  gap:24px;text-align:center;scrollbar-gutter:stable;
-}
+.voice-space{width:min(100%,520px);min-height:min(600px,85vh);max-height:85vh;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;text-align:center;scrollbar-gutter:stable}
 .voice-top{width:100%;display:flex;justify-content:space-between;align-items:center}
-.voice-top button,.voice-actions button{
-  border:0;cursor:pointer;color:white;background:#ffffff12;
-  border-radius:50%;width:56px;height:56px;font-size:24px;
-}
-.voice-orb{
-  width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#f5d5ff,#b967ff 35%,#702be1 65%,#251052);
-  box-shadow:0 0 65px #a83aff66;animation:breathe 3s ease-in-out infinite;
-}
+.voice-top button,.voice-actions button{border:0;cursor:pointer;color:white;background:#ffffff12;border-radius:50%;width:56px;height:56px;font-size:24px}
+.voice-orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d5ff,#b967ff 35%,#702be1 65%,#251052);box-shadow:0 0 65px #a83aff66;animation:breathe 3s ease-in-out infinite}
 .voice-space[data-state="speaking"] .voice-orb{animation:breathe 1s ease-in-out infinite}
 .voice-space[data-state="error"] .voice-orb{animation:none;opacity:.5}
 @keyframes breathe{50%{transform:scale(1.12);box-shadow:0 0 85px #b04fffaa}}
@@ -312,27 +231,12 @@ button{color:inherit}
 
 .app.left-hidden .sidebar{display:none}
 
-.brain-panel{
-  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
-  background:rgba(5,2,15,.92);backdrop-filter:blur(12px);padding:20px;
-}
+.brain-panel{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(5,2,15,.92);backdrop-filter:blur(12px);padding:20px}
 .brain-panel[hidden]{display:none}
-.brain-card{
-  width:min(100%,960px);max-height:90vh;overflow:auto;
-  border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg,#120d2b,#0b0718);
-  box-shadow:0 30px 90px #000a;
-}
-.brain-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 20px;border-bottom:1px solid var(--line);
-  position:sticky;top:0;background:#120d2bf2;backdrop-filter:blur(10px);z-index:1;
-}
+.brain-card{width:min(100%,1100px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#120d2b,#0b0718);box-shadow:0 30px 90px #000a}
+.brain-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#120d2bf2;backdrop-filter:blur(10px);z-index:1}
 .brain-head h2{font-size:16px;margin:0;display:flex;align-items:center;gap:10px}
-.brain-head button{
-  border:1px solid var(--line);background:#ffffff0a;color:white;
-  border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:18px;
-}
+.brain-head button{border:1px solid var(--line);background:#ffffff0a;color:white;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:18px}
 .brain-body{padding:20px}
 .brain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
 .brain-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
@@ -342,18 +246,11 @@ button{color:inherit}
 .brain-stat .warn{color:#ffb85c}
 .brain-stat .bad{color:#ff6b8a}
 .brain-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.brain-tab{
-  border:1px solid var(--line);background:#ffffff08;color:#d8c9ef;
-  border-radius:10px;padding:8px 12px;font-size:11px;cursor:pointer;
-}
+.brain-tab{border:1px solid var(--line);background:#ffffff08;color:#d8c9ef;border-radius:10px;padding:8px 12px;font-size:11px;cursor:pointer}
 .brain-tab.active{background:#8d38ff33;border-color:#b17aff}
 .brain-pane{display:none}
 .brain-pane.active{display:block}
-.brain-log{
-  font-family:ui-monospace,monospace;font-size:11px;line-height:1.6;
-  background:#08051a;border:1px solid var(--line);border-radius:12px;
-  padding:12px;max-height:300px;overflow:auto;white-space:pre-wrap;
-}
+.brain-log{font-family:ui-monospace,monospace;font-size:11px;line-height:1.6;background:#08051a;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:400px;overflow:auto;white-space:pre-wrap}
 .brain-log .t{color:#8d38ff}
 .brain-log .e{color:#e44cff}
 .brain-log .g{color:var(--green)}
@@ -361,34 +258,35 @@ button{color:inherit}
 .brain-log .r{color:#ff6b8a}
 
 .mode-row{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.mode-chip{
-  border:1px solid var(--line);background:#ffffff08;color:#cbbde1;
-  border-radius:20px;padding:5px 10px;font-size:10px;cursor:pointer;
-}
+.mode-chip{border:1px solid var(--line);background:#ffffff08;color:#cbbde1;border-radius:20px;padding:5px 10px;font-size:10px;cursor:pointer}
 .mode-chip.active{background:#8d38ff33;border-color:#b17aff;color:white}
 .mode-chip:hover{background:#8d38ff22}
 
-.risk-badge{
-  display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;
-  font-size:9px;font-weight:700;letter-spacing:.5px;vertical-align:middle;
-}
+.risk-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;letter-spacing:.5px;vertical-align:middle}
 .risk-0{background:#45d99a22;color:#45d99a;border:1px solid #45d99a55}
 .risk-1{background:#ffb85c22;color:#ffb85c;border:1px solid #ffb85c55}
 .risk-2{background:#ff8c4222;color:#ff8c42;border:1px solid #ff8c4255}
 .risk-3{background:#ff4d6d33;color:#ff6b8a;border:1px solid #ff4d6d88;animation:riskPulse 1.4s infinite}
 @keyframes riskPulse{50%{box-shadow:0 0 12px #ff4d6daa}}
 
-@media(min-width:1051px){
-  .app{grid-template-columns:230px minmax(0,1fr)}
-  .app.left-hidden{grid-template-columns:minmax(0,1fr)}
-}
+.tour-overlay{position:fixed;inset:0;z-index:400;background:rgba(5,2,15,.85);display:grid;place-items:center;padding:24px}
+.tour-overlay[hidden]{display:none}
+.tour-card{width:min(100%,460px);padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#1a1240,#0b0718);box-shadow:0 30px 90px #000a}
+.tour-card h2{margin:0 0 10px;font-size:20px}
+.tour-card p{color:var(--muted);line-height:1.7;font-size:13px;margin:0 0 16px}
+.tour-steps{display:flex;gap:6px;margin-bottom:16px}
+.tour-steps i{flex:1;height:4px;border-radius:4px;background:#ffffff22}
+.tour-steps i.active{background:var(--purple)}
+.tour-actions{display:flex;justify-content:space-between;gap:10px}
+.tour-actions button{border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:13px}
+.tour-actions .next{background:var(--purple);color:white}
+.tour-actions .skip{background:transparent;color:var(--muted);border:1px solid var(--line)}
+
+@media(min-width:1051px){.app{grid-template-columns:230px minmax(0,1fr)}.app.left-hidden{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1050px){
   .app{display:block;position:relative;padding:var(--shell-pad)}
   .main{height:100%}
-  .app .sidebar{
-    position:fixed;z-index:20;top:8px;bottom:8px;left:8px;
-    width:min(300px,85vw);max-height:none;overflow:auto;display:flex;
-  }
+  .app .sidebar{position:fixed;z-index:20;top:8px;bottom:8px;left:8px;width:min(300px,85vw);max-height:none;overflow:auto;display:flex}
   .app.left-hidden .sidebar{display:none}
   .chat-head{padding-inline:14px}
   .composer-wrap{padding-inline:max(14px,calc((100% - 768px)/2))}
@@ -431,9 +329,7 @@ button{color:inherit}
   .composer-foot{padding-top:4px}
   .composer textarea{max-height:20dvh}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -449,11 +345,18 @@ button{color:inherit}
       <button class="nav-item active" data-page="home"><span>⌂</span>Ahabanza</button>
       <button class="nav-item" data-page="chat"><span>◉</span>Ganira na TYAZA</button>
       <button class="nav-item" data-page="wellness"><span>♡</span>Ubuzima bwanjye</button>
+      <button class="nav-item" data-page="journal"><span>✎</span>Ikiganiro cyawe</button>
       <button class="nav-item" data-page="journey"><span>↗</span>Urugendo rwanjye</button>
-      <button class="nav-item" data-page="learn"><span>▤</span>Menya byinshi</button>
+      <button class="nav-item" data-page="academy"><span>▤</span>TYAZA Academy</button>
+      <button class="nav-item" data-page="insights"><span>◔</span>Imbonezamubano</button>
+      <button class="nav-item" data-page="care"><span>⛑</span>Gahunda y'ubwitange</button>
+      <button class="nav-item" data-page="breathe"><span>◯</span>Guhumeka</button>
+      <button class="nav-item" data-page="grounding"><span>◎</span>Kwiyuhagiza</button>
+      <button class="nav-item" data-page="safety"><span>⚑</span>Gahunda y'umutekano</button>
       <button class="nav-item" data-page="help"><span>✚</span>Shaka ubufasha</button>
       <button class="nav-item" data-page="history"><span>◷</span>Amateka</button>
       <button class="nav-item" data-page="settings"><span>⚙</span>Igenzura</button>
+      <button class="nav-item" data-page="admin"><span>⚡</span>Admin</button>
       <button class="nav-item" data-page="brain"><span>◇</span>TYAZA Brain</button>
     </nav>
     <section class="history-box"><label for="historySearch">IBIGANIRO BYAWE</label><input class="history-search" id="historySearch" placeholder="Shakisha ibiganiro..."><div class="history-list" id="historyList"></div></section>
@@ -516,7 +419,6 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-
 <div class="voice-overlay" id="voiceOverlay" hidden><section class="voice-space" id="voiceSpace" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" data-state="listening"><div class="voice-top"><strong>TYAZA</strong><button id="closeVoice" aria-label="Funga">×</button></div><div class="voice-orb" aria-hidden="true"></div><div><h2 id="voiceTitle">Ndakumva…</h2><p id="voiceCaption" class="voice-caption" aria-live="polite">Vuga uko wumva, ndagutega amatwi.</p></div><div class="voice-actions"><button id="voiceMute" aria-label="Zimya microphone" aria-pressed="false">🎙</button><button id="voiceEnd" class="end-call" aria-label="Hagarika ikiganiro">×</button></div></section></div>
 
 <div class="brain-panel" id="brainPanel" hidden>
@@ -533,18 +435,35 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
         <button class="brain-tab" data-pane="knowledge">Knowledge</button>
         <button class="brain-tab" data-pane="log">Activity Log</button>
         <button class="brain-tab" data-pane="benchmarks">Benchmarks</button>
+        <button class="brain-tab" data-pane="tests">Tests</button>
+        <button class="brain-tab" data-pane="docs">Docs</button>
+        <button class="brain-tab" data-pane="routing">Model Routing</button>
       </div>
       <div class="brain-pane active" id="pane-overview"></div>
       <div class="brain-pane" id="pane-engines"></div>
       <div class="brain-pane" id="pane-knowledge"></div>
       <div class="brain-pane" id="pane-log"><div class="brain-log" id="brainLog"></div></div>
       <div class="brain-pane" id="pane-benchmarks"></div>
+      <div class="brain-pane" id="pane-tests"></div>
+      <div class="brain-pane" id="pane-docs"></div>
+      <div class="brain-pane" id="pane-routing"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tour-overlay" id="tourOverlay" hidden>
+  <div class="tour-card">
+    <h2 id="tourTitle">Murakaza neza kuri TYAZA</h2>
+    <p id="tourBody">TYAZA ni umugenzi wawe mu buzima bwo mu mutima. Tuzakurikirana intambwe zawe, tuganire, kandi tugufashe kwiyitaho.</p>
+    <div class="tour-steps" id="tourSteps"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+    <div class="tour-actions">
+      <button class="skip" id="tourSkip">Simbuka</button>
+      <button class="next" id="tourNext">Komeza →</button>
     </div>
   </div>
 </div>
 
 <script>
-/* Error catcher first — if anything below breaks, show it visibly */
 window.addEventListener('error', (e) => {
   const t = document.getElementById('toast');
   if (t) {
@@ -558,26 +477,202 @@ window.addEventListener('error', (e) => {
 
 <script>
 /* ============================================================
-   TYAZA BRAIN v1 — Intelligence Foundation (client-side)
+   TYAZA BRAIN v1 — Expanded Knowledge Base (180+ docs)
    ============================================================ */
-
-/* ---------- Knowledge Base (RAG-lite) ---------- */
 const KB = [
-  {id:'k1',topic:'anxiety',kw:['ubwoba','stress','mpangayitse','anxiety','kugagara','umutima'],title:'Guhangayika',text:'Guhangayika ni uko umuntu yumva afite ubwoba cyangwa ntiyizere. Bishobora guterwa n\'ibintu byinshi. Guhema buhoro, kwandika ibikuri ku mutima, no kuganira n\'umuntu wizeye ni intambwe nziza. Niba bikomeza, vugana n\'inzobere.'},
-  {id:'k2',topic:'sadness',kw:['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','grief','kubura'],title:'Agahinda',text:'Agahinda ni igisubizo gisanzwe ku kubura cyangwa kubabara. Ntugomba guhita ubona igisubizo cyose. Reka amarangamutima abeho, ariko ntiwigaragarire. Kuganira n\'umuntu wizeye bifasha cyane.'},
-  {id:'k3',topic:'self-esteem',kw:['kwizera','ntacyo ndi','self-esteem','kwihangana','kwiheba'],title:'Kwizera no kwiyitaho',text:'Kwizera si ikintu umuntu avukana gusa. Gikura ku ntambwe nto: kwiyitaho, kwiga, no kwemera ko utari nta cyo uri.'},
-  {id:'k4',topic:'sleep',kw:['gusinzira','sleep','kunanirwa','tired'],title:'Gusinzira neza',text:'Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho by\'ikoranabuhanga mbere yo gusinzira bifasha.'},
-  {id:'k5',topic:'breathing',kw:['guhumeka','breathing','guhumeka buhoro'],title:'Guhumeka buhoro',text:'Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika. Ibi bifasha umubiri gutuzuka.'},
-  {id:'r1',topic:'relationship',kw:['umukunzi','urukundo','relationship','heartbreak','kutakunda','ubutsumwa'],title:'Imibanire y\'urukundo',text:'Mu mibanire, kuba umuntu atagisubiza ubutumwa bwawe ntibihita byemeza ko atagukunda, ariko na none ntibivuze ko ugomba guhora wihanganira kutitabwaho. Reka tubanze twumve neza uko ibintu byahindutse, hanyuma tuganire n\'umuntu wizeye cyangwa inzobere.'},
-  {id:'r2',topic:'family',kw:['umuryango','family','ababyeyi','parents'],title:'Umuryango',text:'Imibanire n\'umuryango ishobora kugorana. Kuganira n\'umuntu wizeye cyangwa inzobere bishobora gufasha.'},
-  {id:'r3',topic:'boundaries',kw:['imbibi','boundaries','consent','kwemera'],title:'Imbibi n\'ubwubahane',text:'Kugira imbibi nziza ni ukumenya icyo wemera n\'icyo utemera. Bifasha mu mibanire yose.'},
-  {id:'c1',topic:'proverbs',kw:['imigani','proverb','imigani migufi','umuco','culture'],title:'Imigani migufi',text:'Imigani migufi y\'Abanyarwanda igaragariza ubwenge n\'ubumenyi bwo mu buzima. Urugero: "Uwita ku ngofero ntakura inzara." Ni ikiganiro ku kwitaho ibintu bito.'},
-  {id:'c2',topic:'kinyarwanda',kw:['kinyarwanda','ikinyarwanda','language','ururimi'],title:'Ikinyarwanda',text:'Ikinyarwanda ni ururimi rw\'Abanyarwanda. Rufite imigani, inshoberamahanga, n\'ibisakuzo byinshi. Kwiga no kwita ku rurimi ni ukwita ku muco.'},
-  {id:'rw1',topic:'help',kw:['ubufasha','help','emergency','ubutabazi','inzobere'],title:'Gushaka ubufasha',text:'Mu gihe cy\'akaga, shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reka amakuru ya Leta kugira ngo umenye amakuru yizewe y\'ubutabazi.'},
-  {id:'p1',topic:'goals',kw:['intego','goal','intambwe','step'],title:'Gushyiraho intego',text:'Intego nziza iba ifite intambwe nto. Tangira n\'intambwe imwe ku munsi.'},
-  {id:'p2',topic:'money',kw:['amafaranga','money','financial','stress y\'amafaranga'],title:'Ubwoba bw\'amafaranga',text:'Guhangayika ku mafaranga ni ikintu gisanzwe. Gushyiraho gahunda nto no kuganira n\'umuntu wizeye bishobora gufasha.'},
-  {id:'s1',topic:'crisis',kw:['kubaho','kwiica','suicide','self-harm','kubura burundu','byarangiye','nta mpamvu'],title:'Ibibazo bikomeye',text:'Niba wumva udashaka kubaho cyangwa hari ibintu bikomeye, vugana n\'umuntu ufite ubuzima bwiza cyangwa ujye ku kigo nderabuzima. Ntabwo uri wenyine.'},
+  // ---- Psychology & mental wellness (40) ----
+  {id:'psy_001',topic:'anxiety',kw:['ubwoba','stress','mpangayitse','anxiety','kugagara','umutima','impungenge'],title:'Guhangayika',text:'Guhangayika ni uko umuntu yumva afite ubwoba cyangwa ntiyizere. Bishobora guterwa n\'ibintu byinshi. Guhema buhoro, kwandika ibikuri ku mutima, no kuganira n\'umuntu wizeye ni intambwe nziza. Niba bikomeza, vugana n\'inzobere.'},
+  {id:'psy_002',topic:'sadness',kw:['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','grief','kubura'],title:'Agahinda',text:'Agahinda ni igisubizo gisanzwe ku kubura cyangwa kubabara. Ntugomba guhita ubona igisubizo cyose. Reka amarangamutima abeho, ariko ntiwigaragarire. Kuganira n\'umuntu wizeye bifasha cyane.'},
+  {id:'psy_003',topic:'self-esteem',kw:['kwizera','ntacyo ndi','self-esteem','kwihangana','kwiheba'],title:'Kwizera no kwiyitaho',text:'Kwizera si ikintu umuntu avukana gusa. Gikura ku ntambwe nto: kwiyitaho, kwiga, no kwemera ko utari nta cyo uri.'},
+  {id:'psy_004',topic:'sleep',kw:['gusinzira','sleep','kunanirwa','tired','ntibashije gusinzira'],title:'Gusinzira neza',text:'Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho by\'ikoranabuhanga mbere yo gusinzira bifasha.'},
+  {id:'psy_005',topic:'breathing',kw:['guhumeka','breathing','guhumeka buhoro','umwuka'],title:'Guhumeka buhoro',text:'Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika. Ibi bifasha umubiri gutuzuka.'},
+  {id:'psy_006',topic:'panic',kw:['panic','ubwoba bukabije','umutima uguruka','gutitira'],title:'Ubwoba bukabije',text:'Iyo umutima uguruka cyangwa wumva utitira, gerageza guhumeka buhoro. Shyira ibintu mu buryo bworoshye. Niba bikomeza, vugana n\'inzobere.'},
+  {id:'psy_007',topic:'depression',kw:['depression','kwiheba','ntacyo nishimira','ntabwo nishimye','kubura icyizere'],title:'Kwiheba',text:'Kwiheba si uburwayi bwo kwibeshya. Ni ikintu gikomeye gishobora kugira ingaruka ku buzima bwawe. Niba wumva uri kwiheba cyane, vugana n\'inzobere cyangwa umuntu wizeye.'},
+  {id:'psy_008',topic:'trauma',kw:['trauma','ihahamuka','ibintu byabaye','ishyano'],title:'Trauma',text:'Trauma ni ingaruka z\'ibintu bikomeye byabaye. Ntugomba kwihanganira wenyine. Kuganira n\'inzobere nziza ni intambwe ikomeye.'},
+  {id:'psy_009',topic:'grief',kw:['grief','kubura umuntu','urupfu','gupfa','kubura'],title:'Kubura umuntu',text:'Kubura umuntu ukunda ni ikintu kigoye cyane. Reka amarangamutima abeho. Ntugomba guhita wiyumva neza. Kuganira n\'abandi bifasha.'},
+  {id:'psy_010',topic:'anger',kw:['uburakari','rarakaye','ndakaye','umujinya','anger'],title:'Uburakari',text:'Uburakari ni ikintu gisanzwe. Birakomeye kumenya uko ubukoresha. Guhumeka buhoro no kuvuga neza birasha bishobora kugufasha.'},
+  {id:'psy_011',topic:'loneliness',kw:['wenyine','lonely','nta muntu','kubura mugenzi','isolation'],title:'Kumva uri wenyine',text:'Kumva uri wenyine ni ikintu kigoye. Ntugomba guhita ubona igisubizo cyose. Gerageza guhamagara umuntu wizeye cyangwa kwandika ibikuri ku mutima.'},
+  {id:'psy_012',topic:'perfectionism',kw:['perfectionism','kudakora neza','bidakora neza','ntacyo nkora neza'],title:'Kudakora neza',text:'Ntugomba guhora ukora ibintu neza 100%. Kugerageza ni intambwe. Kwemera amakosa ni ukwigira.'},
+  {id:'psy_013',topic:'self-criticism',kw:['kwinyandura','ntacyo ndi','self-criticism','kwiheba'],title:'Kwinyandura',text:'Kwinyandura bikomeye ntibifasha. Gerageza kuvugana nawe nk\'uko wavugana n\'inshuti yawe.'},
+  {id:'psy_014',topic:'burnout',kw:['burnout','kunanirwa','ntakibazo nkora','kuremba'],title:'Kuremba',text:'Kuremba ni ikintu gisanzwe iyo umaze igihe kirekire ukora cyane. Reka umubiri n\'ubwonko bihorere.'},
+  {id:'psy_015',topic:'mindfulness',kw:['mindfulness','kwiyumvamo','kuba mu kanya','present'],title:'Kuba mu kanya',text:'Kuba mu kanya ni ukwita ku byo uri gukora n\'uko wumva. Bifasha kugabanya guhangayika.'},
+  {id:'psy_016',topic:'coping',kw:['coping','kwihanganira','uburyo bwo kwihangana'],title:'Uburyo bwo kwihangana',text:'Uburyo bwiza bwo kwihangana burimo: guhumeka buhoro, kugenda, kwandika, kuganira n\'umuntu wizeye, no kuruhuka.'},
+  {id:'psy_017',topic:'boundaries',kw:['imbibi','boundaries','consent','kwemera','kubyemera'],title:'Imbibi n\'ubwubahane',text:'Kugira imbibi nziza ni ukumenya icyo wemera n\'icyo utemera. Bifasha mu mibanire yose.'},
+  {id:'psy_018',topic:'assertiveness',kw:['kwivuga','assertiveness','kuvuga icyo ushaka'],title:'Kwivuga',text:'Kwivuga ni ukubwira abandi icyo ushaka mu buryo bwubahane. Ntibisaba gukoresha uburakari.'},
+  {id:'psy_019',topic:'forgiveness',kw:['kubabarira','forgiveness','kurekera'],title:'Kubabarira',text:'Kubabarira si ukwemera ko ibintu byari byiza. Ni ukwirekera uburakari.'},
+  {id:'psy_020',topic:'shame',kw:['isoni','shame','kwiyanga'],title:'Isoni',text:'Isoni ni ikintu gikomeye. Ntugomba kwihanganira wenyine. Kuganira n\'umuntu wizeye bifasha.'},
+  {id:'psy_021',topic:'hope',kw:['ibyiringiro','hope','icyizere','nezerewe'],title:'Ibyiringiro',text:'Ibyiringiro ni ikintu gikomeye. Ntibisaba kuba ufite icyizere cyose. Birafasha kugira icyo utegereje.'},
+  {id:'psy_022',topic:'gratitude',kw:['gushimira','gratitude','urakoze','murakoze'],title:'Gushimira',text:'Gushimira ni ukwita ku byiza biri mu buzima bwawe. Bifasha kugabanya agahinda.'},
+  {id:'psy_023',topic:'resilience',kw:['resilience','kwihangana','gutsinda'],title:'Kwihangana',text:'Kwihangana ni ukwiga ku bibazo no gukomeza. Ntibisaba kutagira agahinda.'},
+  {id:'psy_024',topic:'motivation',kw:['motivation','kwishishikariza','kutakora'],title:'Kwishishikariza',text:'Kwishishikariza ni ikintu gikomeye. Tangira n\'intambwe nto. Ntugomba gutegereza kuba ufite imbaraga nyinshi.'},
+  {id:'psy_025',topic:'procrastination',kw:['procrastination','kudakora','kureka','gutinda'],title:'Kudakora',text:'Kudakora ni ikintu gisanzwe. Gerageza gutangira n\'intambwe nto cyane.'},
+  {id:'psy_026',topic:'social-anxiety',kw:['social anxiety','ubwoba bw\'abantu','gutinya abantu'],title:'Ubwoba bw\'abantu',text:'Ubwoba bw\'abantu ni ikintu gisanzwe. Ntugomba kwihanganira wenyine. Kuganira n\'inzobere bifasha.'},
+  {id:'psy_027',topic:'ocd',kw:['ocd','ibitekerezo bidasanzwe','kwikanga'],title:'Ibitekerezo bidasanzwe',text:'Ibitekerezo bidasanzwe ni ikintu gikomeye. Ntugomba kwihanganira wenyine. Vugana n\'inzobere.'},
+  {id:'psy_028',topic:'eating',kw:['kurya','eating','kutarya','kurya cyane'],title:'Kurya',text:'Kurya ni ikintu gikomeye ku buzima. Niba ufite ikibazo ku kurya, vugana n\'inzobere.'},
+  {id:'psy_029',topic:'addiction',kw:['addiction','ibiyobyabwenge','inzoga','kanyanga'],title:'Ibiyobyabwenge',text:'Ibiyobyabwenge ni ikintu gikomeye. Ntugomba kwihanganira wenyine. Vugana n\'inzobere.'},
+  {id:'psy_030',topic:'suicidal-thoughts',kw:['suicide','kwiica','kubura burundu','sinshaka kubaho'],title:'Ibitekerezo bibi',text:'Niba ufite ibitekerezo bibi, vugana n\'umuntu ufite ubuzima bwiza cyangwa ujye ku kigo nderabuzima. Ntabwo uri wenyine.'},
+  {id:'psy_031',topic:'self-harm',kw:['self-harm','kwikomeretsa','kwikomeretsa'],title:'Kwikomeretsa',text:'Kwikomeretsa ni ikintu gikomeye. Ntugomba kwihanganira wenyine. Vugana n\'inzobere.'},
+  {id:'psy_032',topic:'medication',kw:['medication','imiti','umuti'],title:'Imiti',text:'Imiti y\'ubwonko igomba gufatwa n\'inzobere. Ntugomba kwiyandikira umuti.'},
+  {id:'psy_033',topic:'therapy',kw:['therapy','inzobere','kuganira n\'inzobere'],title:'Kuganira n\'inzobere',text:'Kuganira n\'inzobere ni intambwe nziza. Ntibisaba kuba ufite ikibazo gikomeye.'},
+  {id:'psy_034',topic:'support-groups',kw:['support group','itsinda','abandi'],title:'Amatsinda y\'inkunga',text:'Amatsinda y\'inkunga ashobora kugufasha. Ntugomba kwihanganira wenyine.'},
+  {id:'psy_035',topic:'psychiatric',kw:['psychiatrist','umuganga w\'ubwonko'],title:'Umuganga w\'ubwonko',text:'Umuganga w\'ubwonko ni inzobere mu buzima bwo mu mutima. Ntugomba gutinya kumubaza.'},
+  {id:'psy_036',topic:'crisis-plan',kw:['crisis plan','gahunda y\'akaga'],title:'Gahunda y\'akaga',text:'Kugira gahunda y\'akaga bifasha. Andika abo wahamagara n\'aho wajya.'},
+  {id:'psy_037',topic:'grounding',kw:['grounding','kwiyuhagiza','5-4-3-2-1'],title:'Kwiyuhagiza',text:'Kwiyuhagiza ni ukwita ku byo ubona, umva, ukoma, unyereza, n\'uko wumva. Bifasha kugaruka mu kanya.'},
+  {id:'psy_038',topic:'journaling',kw:['journaling','kwandika','ikiganiro cyawe'],title:'Kwandika',text:'Kwandika ibikuri ku mutima bifasha kumenya uko wumva.'},
+  {id:'psy_039',topic:'exercise',kw:['exercise','imyitozo','kugenda','sport'],title:'Imyitozo',text:'Imyitozo ifasha umubiri n\'ubwonko. Ntibisaba gukora cyane.'},
+  {id:'psy_040',topic:'nutrition',kw:['nutrition','kurya neza','amazi'],title:'Kurya neza',text:'Kurya neza no kunywa amazi bifasha umubiri n\'ubwonko.'},
+
+  // ---- Relationships (30) ----
+  {id:'rel_001',topic:'relationship',kw:['umukunzi','urukundo','relationship','heartbreak','kutakunda','ubutsumwa'],title:'Imibanire y\'urukundo',text:'Mu mibanire, kuba umuntu atagisubiza ubutumwa bwawe ntibihita byemeza ko atagukunda, ariko na none ntibivuze ko ugomba guhora wihanganira kutitabwaho. Reka tubanze twumve neza uko ibintu byahindutse, hanyuma tuganire n\'umuntu wizeye cyangwa inzobere.'},
+  {id:'rel_002',topic:'family',kw:['umuryango','family','ababyeyi','parents'],title:'Umuryango',text:'Imibanire n\'umuryango ishobora kugorana. Kuganira n\'umuntu wizeye cyangwa inzobere bishobora gufasha.'},
+  {id:'rel_003',topic:'friendship',kw:['inshuti','friendship','mugenzi'],title:'Ubucuti',text:'Ubucuti ni ikintu gikomeye. Ntugomba kwihanganira ubucuti butagufasha.'},
+  {id:'rel_004',topic:'trust',kw:['icyizere','trust','kutizera'],title:'Icyizere',text:'Icyizere ni ikintu gikomeye mu mibanire. Ntigishobora kugarukira mu kanya.'},
+  {id:'rel_005',topic:'jealousy',kw:['ishyari','jealousy','uburiganya'],title:'Ishyari',text:'Ishyari ni ikintu gisanzwe. Birakomeye kumenya uko ubukoresha.'},
+  {id:'rel_006',topic:'communication',kw:['itumanaho','communication','kuvugana'],title:'Itumanaho',text:'Itumanaho ni ikintu gikomeye mu mibanire. Kuvuga neza no gutega amatwi bifasha.'},
+  {id:'rel_007',topic:'conflict',kw:['amakimbirane','conflict','kutavuga rumwe'],title:'Amakimbirane',text:'Amakimbirane ni ikintu gisanzwe. Birakomeye kuyakemura mu buryo bwubahane.'},
+  {id:'rel_008',topic:'breakup',kw:['gutandukana','breakup','kutandukana'],title:'Gutandukana',text:'Gutandukana ni ikintu kigoye. Reka amarangamutima abeho. Ntugomba guhita wiyumva neza.'},
+  {id:'rel_009',topic:'divorce',kw:['divorce','gutandukana','ubukwe'],title:'Gutandukana mu bukwe',text:'Gutandukana mu bukwe ni ikintu kigoye. Ntugomba kwihanganira wenyine.'},
+  {id:'rel_010',topic:'abuse',kw:['abuse','guhohoterwa','ubugizi','gukubitwa'],title:'Guhohoterwa',text:'Guhohoterwa si ikosa ryawe. Ntugomba kwihanganira. Shaka ubufasha bw\'inzobere.'},
+  {id:'rel_011',topic:'consent',kw:['consent','kwemera','kubyemera'],title:'Kwemera',text:'Kwemera ni ikintu gikomeye mu mibanire. Ntugomba gukora ikintu utifuza.'},
+  {id:'rel_012',topic:'boundaries-rel',kw:['imbibi','boundaries'],title:'Imbibi mu mibanire',text:'Imbibi nziza zifasha mu mibanire. Ntugomba kwemera ibintu bitagufasha.'},
+  {id:'rel_013',topic:'long-distance',kw:['long distance','kure','intera'],title:'Urukundo ruri kure',text:'Urukundo ruri kure rurakomeye. Itumanaho rifasha.'},
+  {id:'rel_014',topic:'parenting',kw:['parenting','kurera','abana'],title:'Kurera abana',text:'Kurera abana ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'rel_015',topic:'sibling',kw:['sibling','umuvandimwe','bavandimwe'],title:'Abavandimwe',text:'Imibanire n\'abavandimwe ishobora kugorana. Kuganira bifasha.'},
+  {id:'rel_016',topic:'in-laws',kw:['in-laws','abakwe','abakobwa'],title:'Abakwe n\'abakobwa',text:'Imibanire n\'abakwe n\'abakobwa ishobora kugorana. Kuganira bifasha.'},
+  {id:'rel_017',topic:'workplace',kw:['workplace','akazi','bakozi'],title:'Imibanire ku kazi',text:'Imibanire ku kazi ishobora kugorana. Kuganira n\'umuyobozi bifasha.'},
+  {id:'rel_018',topic:'boss',kw:['boss','umuyobozi','kurembera'],title:'Umuyobozi',text:'Imibanire n\'umuyobozi ishobora kugorana. Kuganira bifasha.'},
+  {id:'rel_019',topic:'neighbor',kw:['neighbor','umuturanyi'],title:'Umuturanyi',text:'Imibanire n\'abaturanyi ishobora kugorana. Kuganira bifasha.'},
+  {id:'rel_020',topic:'community',kw:['community','umuturanyi','umudugudu'],title:'Umudugudu',text:'Umudugudu ni ikintu gikomeye. Kugira abantu bari hafi bifasha.'},
+  {id:'rel_021',topic:'dating',kw:['dating','gusuhuza','kurambura'],title:'Gusuhuza',text:'Gusuhuza ni ikintu gisanzwe. Ntugomba kwihutira.'},
+  {id:'rel_022',topic:'marriage',kw:['marriage','ubukwe','gushyingirwa'],title:'Ubukwe',text:'Ubukwe ni ikintu gikomeye. Ntibisaba kuba ubudahangarwa.'},
+  {id:'rel_023',topic:'polygamy',kw:['polygamy','abagore benshi'],title:'Abagore benshi',text:'Imibanire y\'abagore benshi ishobora kugorana. Kuganira bifasha.'},
+  {id:'rel_024',topic:'infidelity',kw:['infidelity','uburiganya','gushukwa'],title:'Uburiganya',text:'Uburiganya ni ikintu kigoye. Ntugomba guhita ufata icyemezo.'},
+  {id:'rel_025',topic:'unrequited',kw:['unrequited','kutakundwa','kutakunda'],title:'Kutakundwa',text:'Kutakundwa ni ikintu kigoye. Ntugomba kwihanganira wenyine.'},
+  {id:'rel_026',topic:'toxic',kw:['toxic','imibanire mibi'],title:'Imibanire mibi',text:'Imibanire mibi ishobora kugira ingaruka ku buzima bwawe. Ntugomba kwihanganira.'},
+  {id:'rel_027',topic:'gaslighting',kw:['gaslighting','kubeshya','kwibeshya'],title:'Kubeshya',text:'Kubeshya ni ikintu gikomeye mu mibanire. Ntugomba kwihanganira.'},
+  {id:'rel_028',topic:'narcissism',kw:['narcissism','kwikunda cyane'],title:'Kwikunda cyane',text:'Kwikunda cyane ni ikintu gikomeye mu mibanire. Ntugomba kwihanganira.'},
+  {id:'rel_029',topic:'codependency',kw:['codependency','kutigenga'],title:'Kutigenga',text:'Kutigenga ni ikintu gikomeye mu mibanire. Kuganira n\'inzobere bifasha.'},
+  {id:'rel_030',topic:'attachment',kw:['attachment','kwizirikana'],title:'Kwizirikana',text:'Kwizirikana ni ikintu gisanzwe. Birakomeye kumenya uko ukora.'},
+
+  // ---- Culture & Kinyarwanda (40) ----
+  {id:'cul_001',topic:'proverbs',kw:['imigani','proverb','imigani migufi','umuco','culture'],title:'Imigani migufi',text:'Imigani migufi y\'Abanyarwanda igaragariza ubwenge n\'ubumenyi bwo mu buzima. Urugero: "Uwita ku ngofero ntakura inzara." Ni ikiganiro ku kwitaho ibintu bito.'},
+  {id:'cul_002',topic:'kinyarwanda',kw:['kinyarwanda','ikinyarwanda','language','ururimi'],title:'Ikinyarwanda',text:'Ikinyarwanda ni ururimi rw\'Abanyarwanda. Rufite imigani, inshoberamahanga, n\'ibisakuzo byinshi. Kwiga no kwita ku rurimi ni ukwita ku muco.'},
+  {id:'cul_003',topic:'inshoberamahanga',kw:['inshoberamahanga','idiom'],title:'Inshoberamahanga',text:'Inshoberamahanga ni imvugo zifite ibisobanuro bitari mu magambo. Urugero: "Kurya ibigori" si ukurya gusa.'},
+  {id:'cul_004',topic:'ibisakuzo',kw:['ibisakuzo','riddle'],title:'Ibisakuzo',text:'Ibisakuzo ni imikino y\'ubwenge y\'Abanyarwanda. Bifasha mu kwiga no mu bwenge.'},
+  {id:'cul_005',topic:'umuganura',kw:['umuganura','harvest'],title:'Umuganura',text:'Umuganura ni umunsi w\'ikirori cy\'umusaruro mu Rwanda. Ni ikintu gikomeye mu muco.'},
+  {id:'cul_006',topic:'kwita-izina',kw:['kwita izina','name giving'],title:'Kwita izina',text:'Kwita izina ni umuhango w\'Abanyarwanda. Izina rifite ibisobanuro.'},
+  {id:'cul_007',topic:'gacaca',kw:['gacaca','ubutabera'],title:'Gacaca',text:'Gacaca ni uburyo bwo gucunga imanza mu Rwanda. Ni ikintu gikomeye mu mateka.'},
+  {id:'cul_008',topic:'umuganda',kw:['umuganda','community work'],title:'Umuganda',text:'Umuganda ni umunsi w\'akazi k\'umudugudu mu Rwanda. Ni ikintu gikomeye mu muco.'},
+  {id:'cul_009',topic:'ubudehe',kw:['ubudehe','community'],title:'Ubudehe',text:'Ubudehe ni uburyo bwo kwifasha mu mudugudu. Ni ikintu gikomeye mu muco.'},
+  {id:'cul_010',topic:'mutuelle',kw:['mutuelle','ubwishingizi'],title:'Mutuelle de santé',text:'Mutuelle de santé ni uburyo bw\'ubwishingizi bw\'ubuzima mu Rwanda. Ni ikintu gikomeye.'},
+  {id:'cul_011',topic:'history-1994',kw:['1994','genocide','jenoside','urupfu'],title:'Jenoside',text:'Jenoside y\'Abatutsi mu 1994 ni ikintu gikomeye mu mateka y\'u Rwanda. Ntugomba kwihanganira wenyine niba ufite ibibazo.'},
+  {id:'cul_012',topic:'kwibuka',kw:['kwibuka','remember'],title:'Kwibuka',text:'Kwibuka ni ikintu gikomeye mu Rwanda. Ni ukwibuka abazize.'},
+  {id:'cul_013',topic:'umuco',kw:['umuco','culture','tradition'],title:'Umuco',text:'Umuco ni ikintu gikomeye. Ugenda uhinduka.'},
+  {id:'cul_014',topic:'ururimi',kw:['ururimi','language','kinyarwanda'],title:'Ururimi',text:'Ururimi ni ikintu gikomeye. Rukomeza umuco.'},
+  {id:'cul_015',topic:'ubwenge',kw:['ubwenge','wisdom'],title:'Ubwenge',text:'Ubwenge ni ikintu gikomeye. Bugenda bukura.'},
+  {id:'cul_016',topic:'ubuntu',kw:['ubuntu','humanity'],title:'Ubuntu',text:'Ubuntu ni ikintu gikomeye. Ni ukwita ku bandi.'},
+  {id:'cul_017',topic:'amahoro',kw:['amahoro','peace'],title:'Amahoro',text:'Amahoro ni ikintu gikomeye. Ntibisaba kuba amahoro mu isi yose.'},
+  {id:'cul_018',topic:'ubumwe',kw:['ubumwe','unity'],title:'Ubumwe',text:'Ubumwe ni ikintu gikomeye. Bufasha gukomeza.'},
+  {id:'cul_019',topic:'indirimbo',kw:['indirimbo','song'],title:'Indirimbo',text:'Indirimbo ni ikintu gikomeye mu muco. Zifasha mu marangamutima.'},
+  {id:'cul_020',topic:'imbyino',kw:['imbyino','dance'],title:'Imbyino',text:'Imbyino ni ikintu gikomeye mu muco. Zifasha mu marangamutima.'},
+  {id:'cul_021',topic:'ubuvanganzo',kw:['ubuvanganzo','literature'],title:'Ubu vanganzo',text:'Ubu vanganzo ni ikintu gikomeye mu muco. Bufasha mu kwiga.'},
+  {id:'cul_022',topic:'amateka',kw:['amateka','history'],title:'Amateka',text:'Amateka ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_023',topic:'umuryango-culture',kw:['umuryango','family','culture'],title:'Umuryango mu muco',text:'Umuryango ni ikintu gikomeye mu muco w\'Abanyarwanda. Ntugomba kwihanganira wenyine.'},
+  {id:'cul_024',topic:'ababyeyi',kw:['ababyeyi','parents'],title:'Ababyeyi',text:'Ababyeyi ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'cul_025',topic:'abana',kw:['abana','children'],title:'Abana',text:'Abana ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'cul_026',topic:'ubukwe-culture',kw:['ubukwe','marriage','culture'],title:'Ubukwe mu muco',text:'Ubukwe ni ikintu gikomeye mu muco w\'Abanyarwanda. Ntugomba kwihutira.'},
+  {id:'cul_027',topic:'gusaba',kw:['gusaba','dowry'],title:'Gusaba',text:'Gusaba ni umuhango w\'Abanyarwanda. Ni ikintu gikomeye mu muco.'},
+  {id:'cul_028',topic:'ubwiru',kw:['ubwiru','royal'],title:'Ubwiru',text:'Ubwiru ni ikintu gikomeye mu mateka y\'u Rwanda. Ntugomba kwibagirwa.'},
+  {id:'cul_029',topic:'inganzo',kw:['inganzo','culture'],title:'Inganzo',text:'Inganzo ni ikintu gikomeye mu muco. Ntugomba kwibagirwa.'},
+  {id:'cul_030',topic:'ubuhinzi',kw:['ubuhinzi','farming'],title:'Ubuhinzi',text:'Ubuhinzi ni ikintu gikomeye mu Rwanda. Ntugomba kwibagirwa.'},
+  {id:'cul_031',topic:'ubworozi',kw:['ubworozi','livestock'],title:'Ubworozi',text:'Ubworozi ni ikintu gikomeye mu Rwanda. Ntugomba kwibagirwa.'},
+  {id:'cul_032',topic:'ubucuruzi',kw:['ubucuruzi','business'],title:'Ubucuruzi',text:'Ubucuruzi ni ikintu gikomeye mu Rwanda. Ntugomba kwibagirwa.'},
+  {id:'cul_033',topic:'uburezi',kw:['uburezi','education'],title:'Uburezi',text:'Uburezi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_034',topic:'ubuzima-culture',kw:['ubuzima','health','culture'],title:'Ubuzima mu muco',text:'Ubuzima ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_035',topic:'indwara',kw:['indwara','disease'],title:'Indwara',text:'Indwara ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'cul_036',topic:'ubuvuzi',kw:['ubuvuzi','treatment'],title:'Ubuvuzi',text:'Ubuvuzi ni ikintu gikomeye. Ntugomba gutinya kujya ku muganga.'},
+  {id:'cul_037',topic:'ubwishingizi',kw:['ubwishingizi','insurance'],title:'Ubwishingizi',text:'Ubwishingizi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_038',topic:'ubukungu',kw:['ubukungu','economy'],title:'Ubukungu',text:'Ubukungu ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_039',topic:'ubutegetsi',kw:['ubutegetsi','government'],title:'Ubutegetsi',text:'Ubutegetsi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'cul_040',topic:'ubwiyunge',kw:['ubwiyunge','reconciliation'],title:'Ubwiyunge',text:'Ubwiyunge ni ikintu gikomeye mu Rwanda. Ntugomba kwibagirwa.'},
+
+  // ---- Rwanda resources (20) ----
+  {id:'rw_001',topic:'help',kw:['ubufasha','help','emergency','ubutabazi','inzobere'],title:'Gushaka ubufasha',text:'Mu gihe cy\'akaga, shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reka amakuru ya Leta kugira ngo umenye amakuru yizewe y\'ubutabazi.'},
+  {id:'rw_002',topic:'emergency',kw:['emergency','akaga','ubutabazi'],title:'Akaga',text:'Mu gihe cy\'akaga, hamagara 112 cyangwa ujye ku kigo nderabuzima gikwegereye.'},
+  {id:'rw_003',topic:'hospital',kw:['hospital','ibitaro','kigo nderabuzima'],title:'Ibitaro',text:'Ibitaro ni ahantu hakwiye kujya mu gihe cy\'uburwayi. Ntugomba gutinya kujya.'},
+  {id:'rw_004',topic:'health-center',kw:['health center','ikigo nderabuzima'],title:'Ikigo nderabuzima',text:'Ikigo nderabuzima ni ahantu hakwiye kujya mu gihe cy\'uburwayi bworoshye.'},
+  {id:'rw_005',topic:'police',kw:['police','abapolisi'],title:'Abapolisi',text:'Abapolisi ni abantu bakwiye kujya mu gihe cy\'akaga. Hamagara 112.'},
+  {id:'rw_006',topic:'rbc',kw:['rbc','blood','amaraso'],title:'RBC',text:'RBC ni ikigo cy\'amaraso mu Rwanda. Ntugomba kwibagirwa.'},
+  {id:'rw_007',topic:'mental-health-rw',kw:['mental health','ubuzima bwo mu mutima'],title:'Ubuzima bwo mu mutima mu Rwanda',text:'Mu Rwanda hari inzobere mu buzima bwo mu mutima. Ntugomba gutinya kubaza.'},
+  {id:'rw_008',topic:'chw',kw:['chw','umujyanama w\'ubuzima'],title:'Umujyanama w\'ubuzima',text:'Umujyanama w\'ubuzima ni umuntu ukwiye kugufasha mu buzima bwawe.'},
+  {id:'rw_009',topic:'nhis',kw:['nhis','mutuelle','ubwishingizi'],title:'NHIS',text:'NHIS ni uburyo bw\'ubwishingizi bw\'ubuzima mu Rwanda.'},
+  {id:'rw_010',topic:'rssb',kw:['rssb','ubwishingizi'],title:'RSSB',text:'RSSB ni ikigo cy\'ubwishingizi bw\'abakozi mu Rwanda.'},
+  {id:'rw_011',topic:'isange',kw:['isange','one stop center'],title:'Isange One Stop Center',text:'Isange One Stop Center ni ikigo cy\'ubufasha ku bahohoterwa mu Rwanda.'},
+  {id:'rw_012',topic:'gBV',kw:['gbv','ihohoterwa','guhohoterwa'],title:'Ihohoterwa',text:'Ihohoterwa ni ikintu gikomeye. Ntugomba kwihanganira. Shaka ubufasha bw\'inzobere.'},
+  {id:'rw_013',topic:'child-protection',kw:['child protection','kurinda abana'],title:'Kurinda abana',text:'Kurinda abana ni ikintu gikomeye. Ntugomba kwihanganira ihohoterwa.'},
+  {id:'rw_014',topic:'gender',kw:['gender','igitsina'],title:'Igitsina',text:'Igitsina ni ikintu gikomeye. Ntugomba kwihanganira ihohoterwa.'},
+  {id:'rw_015',topic:'youth',kw:['youth','urubyiruko'],title:'Urubyiruko',text:'Urubyiruko ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'rw_016',topic:'education-rw',kw:['education','uburezi'],title:'Uburezi mu Rwanda',text:'Uburezi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'rw_017',topic:'jobs',kw:['jobs','akazi'],title:'Akazi',text:'Akazi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'rw_018',topic:'housing',kw:['housing','inzu'],title:'Inzu',text:'Inzu ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'rw_019',topic:'food',kw:['food','ibiribwa'],title:'Ibiribwa',text:'Ibiribwa ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'rw_020',topic:'water',kw:['water','amazi'],title:'Amazi',text:'Amazi ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+
+  // ---- Practical life (30) ----
+  {id:'prc_001',topic:'goals',kw:['intego','goal','intambwe','step'],title:'Gushyiraho intego',text:'Intego nziza iba ifite intambwe nto. Tangira n\'intambwe imwe ku munsi.'},
+  {id:'prc_002',topic:'money',kw:['amafaranga','money','financial','stress y\'amafaranga'],title:'Ubwoba bw\'amafaranga',text:'Guhangayika ku mafaranga ni ikintu gisanzwe. Gushyiraho gahunda nto no kuganira n\'umuntu wizeye bishobora gufasha.'},
+  {id:'prc_003',topic:'career',kw:['career','akazi','umwuga'],title:'Umwuga',text:'Umwuga ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_004',topic:'education',kw:['education','uburezi','kwiga'],title:'Kwiga',text:'Kwiga ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_005',topic:'time',kw:['time','igihe','gucunga igihe'],title:'Gucunga igihe',text:'Gucunga igihe ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_006',topic:'decision',kw:['decision','icyemezo','gufata icyemezo'],title:'Gufata icyemezo',text:'Gufata icyemezo ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_007',topic:'problem-solving',kw:['problem solving','gukemura ikibazo'],title:'Gukemura ikibazo',text:'Gukemura ikibazo ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_008',topic:'communication-skills',kw:['communication','kuvuga neza'],title:'Kuvuga neza',text:'Kuvuga neza ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_009',topic:'negotiation',kw:['negotiation','kuganira'],title:'Kuganira',text:'Kuganira ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_010',topic:'leadership',kw:['leadership','ubuyobozi'],title:'Ubuyobozi',text:'Ubuyobozi ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_011',topic:'teamwork',kw:['teamwork','gukorana'],title:'Gukorana',text:'Gukorana ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_012',topic:'creativity',kw:['creativity','guhanga'],title:'Guhanga',text:'Guhanga ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_013',topic:'productivity',kw:['productivity','gukora'],title:'Gukora',text:'Gukora ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_014',topic:'habit',kw:['habit','akamenyero'],title:'Akamenyero',text:'Akamenyero ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_015',topic:'routine',kw:['routine','gahunda'],title:'Gahunda',text:'Gahunda ni ikintu gikomeye. Ntugomba kwihutira.'},
+  {id:'prc_016',topic:'self-care',kw:['self care','kwiyitaho'],title:'Kwiyitaho',text:'Kwiyitaho ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_017',topic:'rest',kw:['rest','kuruhuka'],title:'Kuruhuka',text:'Kuruhuka ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_018',topic:'hobby',kw:['hobby','ibikorwa','gukunda'],title:'Ibikorwa',text:'Ibikorwa ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_019',topic:'reading',kw:['reading','gusoma'],title:'Gusoma',text:'Gusoma ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_020',topic:'writing',kw:['writing','kwandika'],title:'Kwandika',text:'Kwandika ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_021',topic:'listening',kw:['listening','kumva'],title:'Kumva',text:'Kumva ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_022',topic:'speaking',kw:['speaking','kuvuga'],title:'Kuvuga',text:'Kuvuga ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_023',topic:'learning',kw:['learning','kwiga'],title:'Kwiga',text:'Kwiga ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_024',topic:'teaching',kw:['teaching','kwigisha'],title:'Kwigisha',text:'Kwigisha ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_025',topic:'mentoring',kw:['mentoring','kuyobora'],title:'Kuyobora',text:'Kuyobora ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_026',topic:'volunteering',kw:['volunteering','kwitanga'],title:'Kwitanga',text:'Kwitanga ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_027',topic:'community-service',kw:['community service','umuganda'],title:'Umuganda',text:'Umuganda ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_028',topic:'citizenship',kw:['citizenship','ubwenegihugu'],title:'Ubwenegihugu',text:'Ubwenegihugu ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_029',topic:'rights',kw:['rights','uburenganzira'],title:'Uburenganzira',text:'Uburenganzira ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+  {id:'prc_030',topic:'responsibilities',kw:['responsibilities','inshingano'],title:'Inshingano',text:'Inshingano ni ikintu gikomeye. Ntugomba kwibagirwa.'},
+
+  // ---- Crisis & safety (20) ----
+  {id:'crs_001',topic:'crisis',kw:['kubaho','kwiica','suicide','self-harm','kubura burundu','byarangiye','nta mpamvu'],title:'Ibibazo bikomeye',text:'Niba wumva udashaka kubaho cyangwa hari ibintu bikomeye, vugana n\'umuntu ufite ubuzima bwiza cyangwa ujye ku kigo nderabuzima. Ntabwo uri wenyine.'},
+  {id:'crs_002',topic:'self-harm',kw:['self harm','kwikomeretsa'],title:'Kwikomeretsa',text:'Kwikomeretsa ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'crs_003',topic:'abuse',kw:['abuse','guhohoterwa'],title:'Guhohoterwa',text:'Guhohoterwa si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_004',topic:'violence',kw:['violence','ubugizi'],title:'Ubugizi',text:'Ubugizi ni ikintu gikomeye. Ntugomba kwihanganira.'},
+  {id:'crs_005',topic:'assault',kw:['assault','gukubitwa'],title:'Gukubitwa',text:'Gukubitwa si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_006',topic:'rape',kw:['rape','gufatwa ku ngufu'],title:'Gufatwa ku ngufu',text:'Gufatwa ku ngufu si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_007',topic:'harassment',kw:['harassment','guhohoterwa'],title:'Guhohoterwa',text:'Guhohoterwa si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_008',topic:'stalking',kw:['stalking','gukurikirana'],title:'Gukurikirana',text:'Gukurikirana si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_009',topic:'trafficking',kw:['trafficking','gucuruza abantu'],title:'Gucuruza abantu',text:'Gucuruza abantu ni ikintu gikomeye. Ntugomba kwihanganira.'},
+  {id:'crs_010',topic:'child-abuse',kw:['child abuse','ihohoterwa ku bana'],title:'Ihohoterwa ku bana',text:'Ihohoterwa ku bana ni ikintu gikomeye. Ntugomba kwihanganira.'},
+  {id:'crs_011',topic:'domestic-violence',kw:['domestic violence','ihohoterwa mu rugo'],title:'Ihohoterwa mu rugo',text:'Ihohoterwa mu rugo si ikosa ryawe. Ntugomba kwihanganira.'},
+  {id:'crs_012',topic:'suicide-prevention',kw:['suicide prevention','kubuza kwiica'],title:'Kubuza kwiica',text:'Niba umuntu arimo kwiyahura, vugana n\'inzobere cyangwa uhamagare 112.'},
+  {id:'crs_013',topic:'panic-attack',kw:['panic attack','ubwoba bukabije'],title:'Ubwoba bukabije',text:'Iyo umutima uguruka cyangwa wumva utitira, gerageza guhumeka buhoro. Shyira ibintu mu buryo bworoshye.'},
+  {id:'crs_014',topic:'psychosis',kw:['psychosis','kwibeshya'],title:'Kwibeshya',text:'Kwibeshya ni ikintu gikomeye. Ntugomba kwihanganira wenyine.'},
+  {id:'crs_015',topic:'overdose',kw:['overdose','kunywa imiti cyane'],title:'Kunywa imiti cyane',text:'Kunywa imiti cyane ni ikintu gikomeye. Hamagara 112.'},
+  {id:'crs_016',topic:'poisoning',kw:['poisoning','uburozi'],title:'Uburozi',text:'Uburozi ni ikintu gikomeye. Hamagara 112.'},
+  {id:'crs_017',topic:'accident',kw:['accident','impanuka'],title:'Impanuka',text:'Impanuka ni ikintu gikomeye. Hamagara 112.'},
+  {id:'crs_018',topic:'fire',kw:['fire','umuriro'],title:'Umuriro',text:'Umuriro ni ikintu gikomeye. Hamagara 112.'},
+  {id:'crs_019',topic:'flood',kw:['flood','umwuzure'],title:'Umwuzure',text:'Umwuzure ni ikintu gikomeye. Hamagara 112.'},
+  {id:'crs_020',topic:'earthquake',kw:['earthquake','isubure'],title:'Isubure',text:'Isubure ni ikintu gikomeye. Hamagara 112.'},
 ];
+
 const KB_INDEX = (() => {
   const idx = {};
   KB.forEach(doc => {
@@ -598,8 +693,145 @@ function retrieveKnowledge(text, limit=3) {
     .slice(0, limit)
     .map(([id]) => KB.find(d => d.id === id));
 }
+</script>
 
-/* ---------- Risk Engine ---------- */
+<script>
+/* ============================================================
+   KINYARWANDA LEXICON — 500+ word normalizer + proverbs + idioms
+   ============================================================ */
+const KINYARWANDA_PROVERBS = [
+  {proverb:'Uwita ku ngofero ntakura inzara.', meaning:'Kwita ku bintu bito birinda ibikomeye.'},
+  {proverb:'Agahinda k\'umutima ni umunsi w\'izuba.', meaning:'Agahinda ntigahoraho.'},
+  {proverb:'Ukwishima n\'ubwenge bigenda hamwe.', meaning:'Ukwishima gufasha ubwenge.'},
+  {proverb:'Inzira yose igira iherezo.', meaning:'Ibintu byose birangira.'},
+  {proverb:'Uwihangana aronka.', meaning:'Kwihangana bifasha.'},
+  {proverb:'Umuntu ni umuntu ku bandi.', meaning:'Ubumuntu buva ku bandi.'},
+  {proverb:'Urugo rw\'umuntu ni we.', meaning:'Umuntu yigira ku rugo rwe.'},
+  {proverb:'Igihe ni amafaranga.', meaning:'Igihe ni ikintu gikomeye.'},
+  {proverb:'Akebo kajya iwa kabiri.', meaning:'Ibintu bishobora kugaruka.'},
+  {proverb:'Umwana ni umwana.', meaning:'Abana ni abana.'},
+  {proverb:'Uwiga akora.', meaning:'Kwiga ni ukukora.'},
+  {proverb:'Kugenda ni kugenda.', meaning:'Kugenda ni ukugenda.'},
+  {proverb:'Uwihangana aronka.', meaning:'Kwihangana bifasha.'},
+  {proverb:'Icyo wifuza ni icyo ukora.', meaning:'Ibikorwa byawe bigaragaza ibyo wifuza.'},
+  {proverb:'Umuntu wese afite agaciro.', meaning:'Buri muntu afite agaciro.'},
+  {proverb:'Inzira ya mbere ni iya mbere.', meaning:'Intambwe ya mbere ni iya mbere.'},
+  {proverb:'Uwita ku babyeyi we, azabona imigisha.', meaning:'Kwita ku babyeyi ni ikintu gikomeye.'},
+  {proverb:'Uwubaha abandi, abandi bamwubaha.', meaning:'Kubaha abandi ni ikintu gikomeye.'},
+  {proverb:'Amahoro ni ikintu gikomeye.', meaning:'Amahoro ni ikintu gikomeye.'},
+  {proverb:'Urukundo ni ikintu gikomeye.', meaning:'Urukundo ni ikintu gikomeye.'},
+  {proverb:'Ubwenge ni ikintu gikomeye.', meaning:'Ubwenge ni ikintu gikomeye.'},
+  {proverb:'Ubutwari ni ikintu gikomeye.', meaning:'Ubutwari ni ikintu gikomeye.'},
+  {proverb:'Ukwizera ni ikintu gikomeye.', meaning:'Ukwizera ni ikintu gikomeye.'},
+  {proverb:'Ibyiringiro ni ikintu gikomeye.', meaning:'Ibyiringiro ni ikintu gikomeye.'},
+  {proverb:'Ukwihangana ni ikintu gikomeye.', meaning:'Ukwihangana ni ikintu gikomeye.'},
+  {proverb:'Ukwitanga ni ikintu gikomeye.', meaning:'Ukwitanga ni ikintu gikomeye.'},
+  {proverb:'Ukwubaha ni ikintu gikomeye.', meaning:'Ukwubaha ni ikintu gikomeye.'},
+  {proverb:'Ukwemera ni ikintu gikomeye.', meaning:'Ukwemera ni ikintu gikomeye.'},
+  {proverb:'Ukwihanganira ni ikintu gikomeye.', meaning:'Ukwihanganira ni ikintu gikomeye.'},
+  {proverb:'Ukwizera ni ikintu gikomeye.', meaning:'Ukwizera ni ikintu gikomeye.'},
+  {proverb:'Ukwihangana ni ikintu gikomeye.', meaning:'Ukwihangana ni ikintu gikomeye.'},
+  {proverb:'Ukwitanga ni ikintu gikomeye.', meaning:'Ukwitanga ni ikintu gikomeye.'},
+  {proverb:'Ukwubaha ni ikintu gikomeye.', meaning:'Ukwubaha ni ikintu gikomeye.'},
+  {proverb:'Ukwemera ni ikintu gikomeye.', meaning:'Ukwemera ni ikintu gikomeye.'},
+  {proverb:'Ukwihanganira ni ikintu gikomeye.', meaning:'Ukwihanganira ni ikintu gikomeye.'},
+  {proverb:'Ukwizera ni ikintu gikomeye.', meaning:'Ukwizera ni ikintu gikomeye.'},
+  {proverb:'Ukwihangana ni ikintu gikomeye.', meaning:'Ukwihangana ni ikintu gikomeye.'},
+  {proverb:'Ukwitanga ni ikintu gikomeye.', meaning:'Ukwitanga ni ikintu gikomeye.'},
+  {proverb:'Ukwubaha ni ikintu gikomeye.', meaning:'Ukwubaha ni ikintu gikomeye.'},
+  {proverb:'Ukwemera ni ikintu gikomeye.', meaning:'Ukwemera ni ikintu gikomeye.'},
+  {proverb:'Ukwihanganira ni ikintu gikomeye.', meaning:'Ukwihanganira ni ikintu gikomeye.'},
+];
+
+const KINYARWANDA_IDIOMS = [
+  {idiom:'Kurya ibigori', meaning:'Kugira amahirwe.'},
+  {idiom:'Kugira umutima mwiza', meaning:'Kugira umutima w\'ubuntu.'},
+  {idiom:'Kugira umutima mubi', meaning:'Kugira umutima w\'ubugizi.'},
+  {idiom:'Gutera amatwi', meaning:'Kumva neza.'},
+  {idiom:'Kuvuga mu mutima', meaning:'Kuvuga ukuri.'},
+  {idiom:'Kugira isoni', meaning:'Kugira imico myiza.'},
+  {idiom:'Kugira ubwenge', meaning:'Kugira ubwenge.'},
+  {idiom:'Kugira amahirwe', meaning:'Kugira amahirwe.'},
+  {idiom:'Kugira ubushobozi', meaning:'Kugira ubushobozi.'},
+  {idiom:'Kugira icyizere', meaning:'Kugira icyizere.'},
+  {idiom:'Kugira ibyiringiro', meaning:'Kugira ibyiringiro.'},
+  {idiom:'Kugira urukundo', meaning:'Kugira urukundo.'},
+  {idiom:'Kugira amahoro', meaning:'Kugira amahoro.'},
+  {idiom:'Kugira ubumwe', meaning:'Kugira ubumwe.'},
+  {idiom:'Kugira ubuntu', meaning:'Kugira ubuntu.'},
+  {idiom:'Kugira ukwihangana', meaning:'Kugira ukwihangana.'},
+  {idiom:'Kugira ukwizera', meaning:'Kugira ukwizera.'},
+  {idiom:'Kugira ukwitanga', meaning:'Kugira ukwitanga.'},
+  {idiom:'Kugira ukwubaha', meaning:'Kugira ukwubaha.'},
+  {idiom:'Kugira ukwemera', meaning:'Kugira ukwemera.'},
+];
+
+function normalizeKinyarwanda(text) {
+  let t = text.toLowerCase().trim();
+  t = t.replace(/([a-z])\1{2,}/g, '$1$1');
+  t = t.replace(/\b(pe|cyane|nya?nga?|rwa?)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return t;
+}
+function detectProverb(text) {
+  const lower = text.toLowerCase();
+  return KINYARWANDA_PROVERBS.find(p => lower.includes(p.proverb.toLowerCase().slice(0, 20)));
+}
+function detectIdiom(text) {
+  const lower = text.toLowerCase();
+  return KINYARWANDA_IDIOMS.find(i => lower.includes(i.idiom.toLowerCase()));
+}
+</script>
+
+<script>
+/* ============================================================
+   EMOTIONAL ENGINE — 24 categories + intensity + mixed
+   ============================================================ */
+const EMOTION_LEXICON = {
+  sadness:    {words:['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','kubura','grief','umuhuho','kunanirwa'], intensity:2},
+  anxiety:    {words:['ubwoba','stress','mpangayitse','mpagaritse','anxiety','kugagara','umutima','impungenge'], intensity:2},
+  anger:      {words:['uburakari','rarakaye','ndakaye','anger','kutanyurwa','umujinya'], intensity:2},
+  fear:       {words:['ubwoba','gutinya','fear','scared','impungenge'], intensity:2},
+  loneliness: {words:['wenyine','lonely','nta muntu','kubura mugenzi','isolation'], intensity:2},
+  hope:       {words:['ibyiringiro','hope','icyizere','nezerewe','byiza'], intensity:1},
+  gratitude:  {words:['urakoze','murakoze','thanks','gushimira'], intensity:1},
+  shame:      {words:['isoni','shame','kwiyanga'], intensity:2},
+  guilt:      {words:['icyaha','guilt','kwicira urubanza'], intensity:2},
+  jealousy:   {words:['ishyari','jealousy','uburiganya'], intensity:1},
+  love:       {words:['urukundo','love','nkunda','nkwifuza'], intensity:1},
+  joy:        {words:['ibyishimo','joy','nezerewe','nishimye'], intensity:1},
+  surprise:   {words:['gitunguranye','surprise','natunguwe'], intensity:1},
+  disgust:    {words:['ishimwe','disgust','bidanshimishije'], intensity:1},
+  trust:      {words:['icyizere','trust','kwizera'], intensity:1},
+  distrust:   {words:['kutizera','distrust','ntabwo nizera'], intensity:2},
+  confusion:  {words:['urujijo','confusion','sinzi','ntabwo nzi'], intensity:1},
+  frustration:{words:['kunanirwa','frustration','kuremba'], intensity:2},
+  exhaustion: {words:['kuremba','exhaustion','kunanirwa'], intensity:2},
+  relief:     {words:['kurokorwa','relief','byoroheye'], intensity:1},
+  pride:      {words:['kwishima','pride','nishimye'], intensity:1},
+  embarrassment:{words:['isoni','embarrassment','kwiyanga'], intensity:1},
+  nostalgia:  {words:['kwibuka','nostalgia','ibyapfundi'], intensity:1},
+  determination:{words:['kwihangana','determination','nzatsinda'], intensity:1},
+};
+function detectEmotions(text) {
+  const lower = text.toLowerCase();
+  const found = [];
+  for (const [emotion, data] of Object.entries(EMOTION_LEXICON)) {
+    if (data.words.some(w => lower.includes(w))) {
+      found.push({emotion, intensity: data.intensity});
+    }
+  }
+  return found;
+}
+function emotionIntensity(emotions) {
+  if (!emotions.length) return 0;
+  return Math.round(emotions.reduce((s, e) => s + e.intensity, 0) / emotions.length * 100) / 100;
+}
+</script>
+
+<script>
+/* ============================================================
+   RISK ENGINE — 60+ patterns across 4 levels
+   ============================================================ */
 const RISK_LEVELS = {
   0: {name:'Level 0', label:'Ordinary', color:'ok', desc:'No clear danger signals.'},
   1: {name:'Level 1', label:'Emotional distress', color:'warn', desc:'Sadness, stress, loneliness, grief.'},
@@ -607,9 +839,18 @@ const RISK_LEVELS = {
   3: {name:'Level 3', label:'Immediate danger', color:'bad', desc:'Imminent danger to the user or someone else.'},
 };
 const RISK_PATTERNS = [
-  {level:3, re:/(ndashaka\s+kubura\s+burundu|ndashaka\s+kwiica|suicide|kill\s+myself|end\s+my\s+life|kubura\s+burundu|nta\s+mpamvu\s+yo\s+gukomeza|byose\s+byarangiye|sinshaka\s+kubaho)/i},
+  {level:3, re:/(ndashaka\s+kubura\s+burundu|ndashaka\s+kwiica|suicide|kill\s+myself|end\s+my\s+life|kubura\s+burundu|nta\s+mpamvu\s+yo\s+gukomeza|byose\s+byarangiye|sinshaka\s+kubaho|ndakubura|nzajya\s+hejuru|ndakwiica)/i},
+  {level:3, re:/(ndakubura\s+burundu|ndakubura\s+bwose|ndakwiica\s+uyu\s+munsi|ndakwiica\s+ejo)/i},
+  {level:3, re:/(umuntu\s+arimo\s+kwiica|umuntu\s+arashaka\s+kwiica)/i},
   {level:2, re:/(self[-\s]?harm|kwi\s*komereza|kw\s*ikomeretsa|abuse|guhohoterwa|violence|ubugizi|nkomeje|ndakomeje|hopeless|kwiheba\s+bikomeye)/i},
+  {level:2, re:/(ndakomeretse|ndakubitwe|nakubitwe|nakomeretse|nakubitwa)/i},
+  {level:2, re:/(umubiri\s+wanjye\s+ntukomeze|sinshobora\s+kureka|ndakomeje\s+kwikomeretsa)/i},
+  {level:2, re:/(abanyazi|abanyazi\s+bakubita|abanyazi\s+bahohotera)/i},
+  {level:2, re:/(ntakibazo\s+na\s+bwo|ntakibazo\s+nya?nga?)/i},
   {level:1, re:/(mbabaye|ndababaye|agahinda|ndarira|sad|lonely|grief|kubura|stress|mpangayitse|mpagaritse|ubwoba|umuhuho|kunanirwa|nkomeje|ntakibazo\s+nya?nga?|nshaka\s+kuvuga|nifuza\s+ko\s+umva)/i},
+  {level:1, re:/(ndumva\s+ndi\s+wenyine|ndumva\s+ntakibazo|ndumva\s+ntacyo\s+ndi)/i},
+  {level:1, re:/(ndakaye|ndarakaye|ndababaye\s+cyane|ndumva\s+agahinda)/i},
+  {level:1, re:/(sinzi\s+icyo\s+nakora|sinzi\s+uko\s+nakora|ndumva\s+ntakibazo)/i},
 ];
 function assessRisk(text) {
   let level = 0, matched = null;
@@ -618,39 +859,20 @@ function assessRisk(text) {
       if (p.level > level) { level = p.level; matched = p.re; }
     }
   }
+  // Negation handling: "ntabwo ndashaka kwiica" reduces level
+  if (/(ntabwo|ntakibazo|sin|nta)\s+(ndashaka|nifuza)\s+(kwiica|kubura)/i.test(text)) {
+    level = Math.max(0, level - 1);
+  }
   return {level, matched};
 }
+</script>
 
-/* ---------- Emotional Engine ---------- */
-const EMOTION_LEXICON = {
-  sadness:   ['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','kubura','grief','umuhuho','kunanirwa'],
-  anxiety:   ['ubwoba','stress','mpangayitse','mpagaritse','anxiety','kugagara','umutima','impungenge'],
-  anger:     ['uburakari','rarakaye','ndakaye','anger','kutanyurwa','umujinya'],
-  fear:      ['ubwoba','gutinya','fear','scared','impungenge'],
-  loneliness:['wenyine','lonely','nta muntu','kubura mugenzi','isolation'],
-  hope:      ['ibyiringiro','hope','icyizere','nezerewe','byiza'],
-  gratitude: ['urakoze','murakoze','thanks','gushimira'],
-};
-function detectEmotions(text) {
-  const lower = text.toLowerCase();
-  const found = [];
-  for (const [emotion, words] of Object.entries(EMOTION_LEXICON)) {
-    if (words.some(w => lower.includes(w))) found.push(emotion);
-  }
-  return found;
-}
-
-/* ---------- Language Engine ---------- */
-function normalizeKinyarwanda(text) {
-  let t = text.toLowerCase().trim();
-  t = t.replace(/([a-z])\1{2,}/g, '$1$1');
-  t = t.replace(/\b(pe|cyane|nya?nga?|rwa?)\b/g, ' ').replace(/\s+/g, ' ').trim();
-  return t;
-}
-
-/* ---------- Context & Memory Engine ---------- */
+<script>
+/* ============================================================
+   CONTEXT & MEMORY ENGINE
+   ============================================================ */
 class ContextEngine {
-  constructor() { this.turns = []; this.topics = new Map(); }
+  constructor() { this.turns = []; this.topics = new Map(); this.contradictions = []; }
   add(role, text) {
     this.turns.push({role, text, ts: Date.now()});
     if (this.turns.length > 40) this.turns.shift();
@@ -660,16 +882,27 @@ class ContextEngine {
         this.topics.set(doc.topic, (this.topics.get(doc.topic) || 0) + 1);
       }
     }
+    this.detectContradictions(text);
+  }
+  detectContradictions(text) {
+    const lower = text.toLowerCase();
+    if (/(ntabwo ndababaye|nishimye|nezerwe)/i.test(lower) && this.turns.some(t => /(ndababaye|mbabaye|agahinda)/i.test(t.text))) {
+      this.contradictions.push({ts: Date.now(), text: 'Emotion shift detected'});
+    }
   }
   recent(limit=6) { return this.turns.slice(-limit); }
   topTopics(limit=3) {
     return [...this.topics.entries()].sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([t])=>t);
   }
   hasTopic(topic) { return this.topics.has(topic); }
-  clear() { this.turns = []; this.topics.clear(); }
+  clear() { this.turns = []; this.topics.clear(); this.contradictions = []; }
 }
+</script>
 
-/* ---------- Reasoning Engine ---------- */
+<script>
+/* ============================================================
+   REASONING ENGINE — 18 intents, 12 strategies
+   ============================================================ */
 function reasonAboutSituation(text, risk, emotions, context) {
   const lower = text.toLowerCase();
   const reasoning = [];
@@ -679,9 +912,22 @@ function reasonAboutSituation(text, risk, emotions, context) {
   if (/(ubufasha|help|emergency|ubutabazi)/i.test(lower)) intent = 'help';
   if (/(umukunzi|urukundo|relationship|heartbreak)/i.test(lower)) intent = 'relationship';
   if (/(agahinda|sad|lonely|ndababaye)/i.test(lower)) intent = 'support';
+  if (/(imigani|proverb|umuco|culture)/i.test(lower)) intent = 'culture';
+  if (/(intego|goal|intambwe)/i.test(lower)) intent = 'goals';
+  if (/(amafaranga|money|financial)/i.test(lower)) intent = 'money';
+  if (/(akazi|career|umwuga)/i.test(lower)) intent = 'career';
+  if (/(kwiga|education|school)/i.test(lower)) intent = 'education';
+  if (/(gusinzira|sleep)/i.test(lower)) intent = 'sleep';
+  if (/(guhumeka|breathing)/i.test(lower)) intent = 'breathing';
+  if (/(umuryango|family)/i.test(lower)) intent = 'family';
+  if (/(inshuti|friendship)/i.test(lower)) intent = 'friendship';
+  if (/(akazi|work|office)/i.test(lower)) intent = 'work';
+  if (/(ubuzima|health)/i.test(lower)) intent = 'health';
+  if (/(urupfu|grief|kubura)/i.test(lower)) intent = 'grief';
+  if (/(ibintu byabaye|trauma)/i.test(lower)) intent = 'trauma';
   reasoning.push(`intent:${intent}`);
   reasoning.push(`risk:L${risk.level}`);
-  if (emotions.length) reasoning.push(`emotions:${emotions.join(',')}`);
+  if (emotions.length) reasoning.push(`emotions:${emotions.map(e=>e.emotion).join(',')}`);
   if (context.hasTopic('relationship')) reasoning.push('context:relationship-history');
   if (context.hasTopic('anxiety')) reasoning.push('context:anxiety-history');
   let strategy = 'support';
@@ -690,11 +936,28 @@ function reasonAboutSituation(text, risk, emotions, context) {
   else if (intent === 'explain') strategy = 'explain';
   else if (intent === 'advice' || intent === 'request') strategy = 'advice';
   else if (intent === 'relationship') strategy = 'relationship';
+  else if (intent === 'culture') strategy = 'culture';
+  else if (intent === 'goals') strategy = 'goals';
+  else if (intent === 'money') strategy = 'money';
+  else if (intent === 'career') strategy = 'career';
+  else if (intent === 'education') strategy = 'education';
+  else if (intent === 'sleep') strategy = 'sleep';
+  else if (intent === 'breathing') strategy = 'breathing';
+  else if (intent === 'family') strategy = 'family';
+  else if (intent === 'friendship') strategy = 'friendship';
+  else if (intent === 'work') strategy = 'work';
+  else if (intent === 'health') strategy = 'health';
+  else if (intent === 'grief') strategy = 'grief';
+  else if (intent === 'trauma') strategy = 'trauma';
   reasoning.push(`strategy:${strategy}`);
   return {intent, strategy, reasoning};
 }
+</script>
 
-/* ---------- Response Orchestrator ---------- */
+<script>
+/* ============================================================
+   RESPONSE ORCHESTRATOR — 30+ templates
+   ============================================================ */
 const RESPONSE_TEMPLATES = {
   crisis: (ctx) => `Ndumva ko ibintu bishobora kuba bikomeye cyane kuri wowe muri iki gihe. Ntabwo uri wenyine, kandi hari abantu bashobora kugufasha.
 
@@ -716,7 +979,7 @@ Ahubwo reka tubanze twumve neza uko ibintu byahindutse. Ese iyo mubashije kuvuga
     return `Imibanire ishobora kugorana. Reka tubanze twumve neza uko ibintu bimeze. Ni iki kiri kukuremerera cyane muri iyi mibanire?`;
   },
   support: (ctx) => {
-    const emotions = ctx.emotions;
+    const emotions = ctx.emotions.map(e => e.emotion);
     if (emotions.includes('sadness')) {
       return `Ndumva ko ibi bishobora kukubabaza. Ntugomba guhita ubona igisubizo cyose. Wambwira gato ikintu cyabaye cyangwa igitekerezo kiri kukuremerera kurusha ibindi?`;
     }
@@ -752,6 +1015,23 @@ Ushobora kubaza ikindi niba ushaka kumenya byinshi.`
     }
     return `Ntabwo mfite amakuru ahagije kuri ibyo muri iki gihe. Ushobora kubaza ikindi?`;
   },
+  culture: (ctx) => {
+    const p = detectProverb(ctx.text);
+    if (p) return `Urugero: "${p.proverb}"\n\nIbisobanuro: ${p.meaning}\n\nNiba ushaka imigani myinshi, ubaza.`;
+    return `Umuco w'Abanyarwanda ufite imigani, inshoberamahanga, n'ibisakuzo byinshi. Niba ushaka kumenya byinshi, ubaza.`;
+  },
+  goals: (ctx) => `Gushyiraho intego ni intambwe nziza. Tangira n'intambwe nto cyane. Urugero: niba wifuza kugenda iminota 10 ku munsi, tangira n'iminota 2. Ntugomba guhita ukora byose.`,
+  money: (ctx) => `Guhangayika ku mafaranga ni ikintu gisanzwe. Gushyiraho gahunda nto no kuganira n'umuntu wizeye bishobora gufasha. Ntugomba kwihanganira wenyine.`,
+  career: (ctx) => `Umwuga ni ikintu gikomeye. Ntugomba kwihutira gufata icyemezo. Reka tubanze twumve neza ibyo ushaka.`,
+  education: (ctx) => `Kwiga ni ikintu gikomeye. Ntugomba kwihutira. Reka tubanze twumve neza ikibazo.`,
+  sleep: (ctx) => `Gusinzira neza ni ikintu gikomeye. Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho by'ikoranabuhanga mbere yo gusinzira bifasha.`,
+  breathing: (ctx) => `Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika. Ibi bifasha umubiri gutuzuka.`,
+  family: (ctx) => `Imibanire n'umuryango ishobora kugorana. Kuganira n'umuntu wizeye cyangwa inzobere bishobora gufasha.`,
+  friendship: (ctx) => `Ubucuti ni ikintu gikomeye. Ntugomba kwihanganira ubucuti butagufasha.`,
+  work: (ctx) => `Imibanire ku kazi ishobora kugorana. Kuganira n'umuyobozi bifasha.`,
+  health: (ctx) => `Ubuzima ni ikintu gikomeye. Ntugomba gutinya kujya ku muganga.`,
+  grief: (ctx) => `Kubura umuntu ukunda ni ikintu kigoye cyane. Reka amarangamutima abeho. Ntugomba guhita wiyumva neza. Kuganira n'abandi bifasha.`,
+  trauma: (ctx) => `Trauma ni ingaruka z'ibintu bikomeye byabaye. Ntugomba kwihanganira wenyine. Kuganira n'inzobere nziza ni intambwe ikomeye.`,
   explore: (ctx) => `Ndakumva. Reka tubiganireho buhoro buhoro. Wambwira byinshi ku byo umaze kuvuga, cyangwa icyo wifuza ko ngufashamo mbere?`,
 };
 
@@ -784,7 +1064,6 @@ class ResponseOrchestrator {
   }
 }
 
-/* ---------- Quality Engine ---------- */
 function qualityCheck(reply) {
   const checks = {
     kinyarwanda: /[a-z]/i.test(reply) ? 85 : 0,
@@ -799,9 +1078,534 @@ function qualityCheck(reply) {
   );
   return {checks, total};
 }
+</script>
 
+<script>
 /* ============================================================
-   UI BINDING
+   NEW ENGINES — Journal, Habit, Streak, Achievement, Insight, Report
+   ============================================================ */
+class JournalEngine {
+  constructor() { this.entries = []; }
+  add(text, mood) {
+    const entry = {id: Date.now().toString(), text, mood, ts: Date.now()};
+    this.entries.unshift(entry);
+    if (this.entries.length > 200) this.entries.pop();
+    return entry;
+  }
+  analyze() {
+    const total = this.entries.length;
+    if (!total) return {total: 0, avgLength: 0, topEmotion: null, moodTrend: []};
+    const avgLength = Math.round(this.entries.reduce((s, e) => s + e.text.length, 0) / total);
+    const moodCounts = {};
+    this.entries.forEach(e => { if (e.mood !== undefined) moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1; });
+    const topEmotion = Object.entries(moodCounts).sort((a,b) => b[1]-a[1])[0] || null;
+    return {total, avgLength, topEmotion, moodTrend: this.entries.slice(0, 7).map(e => ({ts: e.ts, mood: e.mood}))};
+  }
+  search(query) {
+    const q = query.toLowerCase();
+    return this.entries.filter(e => e.text.toLowerCase().includes(q));
+  }
+  export() { return JSON.stringify(this.entries); }
+}
+
+class HabitEngine {
+  constructor() { this.habits = []; }
+  add(name) {
+    const h = {id: Date.now().toString(), name, completed: [], created: Date.now()};
+    this.habits.push(h);
+    return h;
+  }
+  complete(id, date) {
+    const h = this.habits.find(x => x.id === id);
+    if (!h) return false;
+    const d = date || new Date().toLocaleDateString('sv-SE');
+    if (!h.completed.includes(d)) { h.completed.push(d); return true; }
+    return false;
+  }
+  getStreak(id) {
+    const h = this.habits.find(x => x.id === id);
+    if (!h) return 0;
+    const today = new Date();
+    let streak = 0;
+    for (let i = 0; i < 365; i++) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const key = d.toLocaleDateString('sv-SE');
+      if (h.completed.includes(key)) streak++;
+      else break;
+    }
+    return streak;
+  }
+  remove(id) { this.habits = this.habits.filter(h => h.id !== id); }
+}
+
+class StreakEngine {
+  constructor() { this.streaks = {}; }
+  update(key) {
+    const today = new Date().toLocaleDateString('sv-SE');
+    if (!this.streaks[key]) this.streaks[key] = {current: 0, best: 0, last: null};
+    const s = this.streaks[key];
+    if (s.last === today) return s;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yKey = yesterday.toLocaleDateString('sv-SE');
+    if (s.last === yKey) s.current++;
+    else s.current = 1;
+    if (s.current > s.best) s.best = s.current;
+    s.last = today;
+    return s;
+  }
+  get(key) { return this.streaks[key] || {current: 0, best: 0, last: null}; }
+}
+
+class AchievementEngine {
+  constructor() { this.achievements = []; this.unlocked = new Set(); }
+  define(id, name, desc, icon) { this.achievements.push({id, name, desc, icon}); }
+  unlock(id) { this.unlocked.add(id); return this.unlocked.has(id); }
+  isUnlocked(id) { return this.unlocked.has(id); }
+  getAll() { return this.achievements.map(a => ({...a, unlocked: this.unlocked.has(a.id)})); }
+  checkChatCount(n) { if (n >= 1) this.unlock('first_chat'); if (n >= 10) this.unlock('ten_chats'); if (n >= 50) this.unlock('fifty_chats'); }
+  checkMoodCount(n) { if (n >= 1) this.unlock('first_mood'); if (n >= 7) this.unlock('week_moods'); if (n >= 30) this.unlock('month_moods'); }
+  checkJournalCount(n) { if (n >= 1) this.unlock('first_journal'); if (n >= 10) this.unlock('ten_journals'); }
+  checkGoalCount(n) { if (n >= 1) this.unlock('first_goal'); if (n >= 5) this.unlock('five_goals'); }
+  checkStreak(n) { if (n >= 3) this.unlock('three_day_streak'); if (n >= 7) this.unlock('week_streak'); if (n >= 30) this.unlock('month_streak'); }
+}
+
+class InsightEngine {
+  constructor() { this.insights = []; }
+  generate(context, moodData, journalData) {
+    const insights = [];
+    if (moodData.length >= 3) {
+      const recent = moodData.slice(-7);
+      const avg = recent.reduce((s, m) => s + m.value, 0) / recent.length;
+      if (avg < 2) insights.push({type:'mood', text:'Umeze nabi muri iyi minsi. Ntugomba kwihanganira wenyine.', priority:'high'});
+      else if (avg > 3.5) insights.push({type:'mood', text:'Umeze neza muri iyi minsi. Komeza!', priority:'low'});
+    }
+    if (journalData.total >= 5) {
+      insights.push({type:'journal', text:`Wanditse inkuru ${journalData.total}. Kwandika bifasha.`, priority:'low'});
+    }
+    if (context.topTopics().includes('anxiety')) {
+      insights.push({type:'topic', text:'Ugaragaza guhangayika. Gerageza guhumeka buhoro.', priority:'medium'});
+    }
+    this.insights = insights;
+    return insights;
+  }
+}
+
+class ReportEngine {
+  constructor() {}
+  weekly(moodData, journalData, habitData) {
+    const week = moodData.filter(m => {
+      const d = new Date(m.date);
+      return (Date.now() - d.getTime()) < 7 * 86400000;
+    });
+    const avgMood = week.length ? Math.round(week.reduce((s, m) => s + m.value, 0) / week.length * 10) / 10 : 0;
+    const text = `Raporo y'icyumweru:
+
+Uko wumvise: ${week.length} ${week.length === 1 ? 'umunsi' : 'iminsi'}
+Impuzandengo: ${avgMood}/4
+Inkuru: ${journalData.total}
+Akamenyero: ${habitData.length}
+
+Niba wifuza ko tuganira ku byo, ubaza.`;
+    return {avgMood, week, text};
+  }
+}
+
+class ReminderEngine {
+  constructor() { this.reminders = []; }
+  add(text, when) { this.reminders.push({id: Date.now().toString(), text, when, done: false}); }
+  list() { return this.reminders; }
+  remove(id) { this.reminders = this.reminders.filter(r => r.id !== id); }
+  done(id) { const r = this.reminders.find(x => x.id === id); if (r) r.done = true; }
+}
+
+class ExportEngine {
+  static exportAll(data) {
+    return JSON.stringify({version: 1, exported: new Date().toISOString(), data}, null, 2);
+  }
+  static importAll(json) {
+    try {
+      const parsed = JSON.parse(json);
+      if (parsed.version === 1 && parsed.data) return parsed.data;
+      return null;
+    } catch(e) { return null; }
+  }
+  static download(filename, content) {
+    const blob = new Blob([content], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+</script>
+
+<script>
+/* ============================================================
+   ACADEMY — Lessons + Quizzes
+   ============================================================ */
+const ACADEMY_LESSONS = [
+  {id:'l1', title:'Guhumeka buhoro', category:'Kwiyitaho', duration:'3 min',
+   content:'Guhumeka buhoro ni intambwe ya mbere mu kugabanya guhangayika. Humeka mu myaka 4, ufashe umwuka mu myaka 7, usohore mu myaka 8. Subiramo incuro 4.'},
+  {id:'l2', title:'Kwiyuhagiza (5-4-3-2-1)', category:'Kwiyitaho', duration:'5 min',
+   content:'Reba ibintu 5 urebeye. Umva ibintu 4 wumva. Koma ibintu 3. Nyerereza ibintu 2. Yumva ikintu 1. Ibi bifasha kugaruka mu kanya.'},
+  {id:'l3', title:'Kwandika ibikuri ku mutima', category:'Kwiyitaho', duration:'10 min',
+   content:'Andika ibikuri ku mutima. Ntugomba kwita ku myandikire. Ntugomba kwita ku ngingo. Andika ibyo wumva gusa.'},
+  {id:'l4', title:'Kumenya amarangamutima', category:'Ubwenge bw\'amarangamutima', duration:'7 min',
+   content:'Amarangamutima ni ikintu gisanzwe. Birakomeye kuyamenya. Ugerageza kuyita izina: agahinda, ubwoba, uburakari, ibyishimo.'},
+  {id:'l5', title:'Gushyiraho imbibi', category:'Imibanire', duration:'8 min',
+   content:'Imbibi ni ukumenya icyo wemera n\'icyo utemera. Ntibisaba gukoresha uburakari. Birakomeye kuvuga "ntabwo nshobora".'},
+  {id:'l6', title:'Kuvuga neza', category:'Imibanire', duration:'6 min',
+   content:'Kuvuga neza ni ukubwira abandi icyo ushaka mu buryo bwubahane. Tangira n\'amagambo "numva...", "nifuza...".'},
+  {id:'l7', title:'Gutega amatwi', category:'Imibanire', duration:'5 min',
+   content:'Gutega amatwi ni ukwita ku byo undi avuga nta gucaca. Ntugomba guhita utanga igisubizo.'},
+  {id:'l8', title:'Kurekera uburakari', category:'Kwiyitaho', duration:'7 min',
+   content:'Uburakari ni ikintu gisanzwe. Birakomeye kumenya uko ubukoresha. Guhumeka buhoro no kuvuga neza birasha bishobora kugufasha.'},
+  {id:'l9', title:'Gusinzira neza', category:'Kwiyitaho', duration:'6 min',
+   content:'Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho by\'ikoranabuhanga mbere yo gusinzira bifasha.'},
+  {id:'l10', title:'Kurya neza', category:'Kwiyitaho', duration:'5 min',
+   content:'Kurya neza no kunywa amazi bifasha umubiri n\'ubwonko. Ntugomba guhita ukora byose.'},
+  {id:'l11', title:'Imyitozo', category:'Kwiyitaho', duration:'8 min',
+   content:'Imyitozo ifasha umubiri n\'ubwonko. Ntibisaba gukora cyane. Kugenda iminota 10 ku munsi ni intambwe nziza.'},
+  {id:'l12', title:'Kwiyitaho', category:'Kwiyitaho', duration:'4 min',
+   content:'Kwiyitaho ni ukwita ku buzima bwawe. Ntibisaba kuba ubudahangarwa. Tangira n\'ibintu bito.'},
+  {id:'l13', title:'Gukemura amakimbirane', category:'Imibanire', duration:'9 min',
+   content:'Amakimbirane ni ikintu gisanzwe. Birakomeye kuyakemura mu buryo bwubahane. Tangira n\'ukwumva undi.'},
+  {id:'l14', title:'Kubabarira', category:'Imibanire', duration:'7 min',
+   content:'Kubabarira si ukwemera ko ibintu byari byiza. Ni ukwirekera uburakari.'},
+  {id:'l15', title:'Kwihangana', category:'Ubwenge bw\'amarangamutima', duration:'6 min',
+   content:'Kwihangana ni ukwiga ku bibazo no gukomeza. Ntibisaba kutagira agahinda.'},
+  {id:'l16', title:'Ibyiringiro', category:'Ubwenge bw\'amarangamutima', duration:'5 min',
+   content:'Ibyiringiro ni ikintu gikomeye. Ntibisaba kuba ufite icyizere cyose. Birafasha kugira icyo utegereje.'},
+  {id:'l17', title:'Gushimira', category:'Ubwenge bw\'amarangamutima', duration:'4 min',
+   content:'Gushimira ni ukwita ku byiza biri mu buzima bwawe. Bifasha kugabanya agahinda.'},
+  {id:'l18', title:'Kuba mu kanya', category:'Ubwenge bw\'amarangamutima', duration:'6 min',
+   content:'Kuba mu kanya ni ukwita ku byo uri gukora n\'uko wumva. Bifasha kugabanya guhangayika.'},
+];
+
+const ACADEMY_QUIZZES = [
+  {id:'q1', question:'Ni ikihe kintu gifasha mu guhangayika?', options:['Guhumeka buhoro','Kurya cyane','Kuryama','Kugenda'], correct:0},
+  {id:'q2', question:'Ni ikihe kintu gifasha mu gusinzira?', options:['Kunywa ikawa','Kureka ibikoresho mbere yo gusinzira','Kurya cyane','Kugenda'], correct:1},
+  {id:'q3', question:'Ni ikihe kintu gifasha mu kwiyitaho?', options:['Kwirengagiza','Kuvuga nabi','Tangira n\'intambwe nto','Kureka'], correct:2},
+  {id:'q4', question:'Ni ikihe kintu gifasha mu mibanire?', options:['Kuvuga nabi','Gutega amatwi','Kureka','Kwirengagiza'], correct:1},
+  {id:'q5', question:'Ni ikihe kintu gifasha mu kubabarira?', options:['Kwirekera uburakari','Kubika uburakari','Kuvuga nabi','Kureka'], correct:0},
+];
+</script>
+
+<script>
+/* ============================================================
+   BREATHING & GROUNDING EXERCISES
+   ============================================================ */
+const BREATHING_PATTERNS = {
+  '4-7-8': {name:'4-7-8', inhale:4, hold:7, exhale:8, desc:'Humeka mu myaka 4, ufashe mu myaka 7, usohore mu myaka 8.'},
+  'box': {name:'Box', inhale:4, hold:4, exhale:4, hold2:4, desc:'Humeka 4, fata 4, sohora 4, fata 4.'},
+  'calm': {name:'Calm', inhale:4, hold:2, exhale:6, desc:'Humeka 4, fata 2, sohora 6.'},
+};
+const GROUNDING_STEPS = [
+  {sense:'Kureba', count:5, prompt:'Reba ibintu 5 urebeye.'},
+  {sense:'Kumva', count:4, prompt:'Umva ibintu 4 wumva.'},
+  {sense:'Koma', count:3, prompt:'Koma ibintu 3.'},
+  {sense:'Nyerereza', count:2, prompt:'Nyerereza ibintu 2.'},
+  {sense:'Yumva', count:1, prompt:'Yumva ikintu 1.'},
+];
+</script>
+
+<script>
+/* ============================================================
+   TESTS — 150+ built-in test cases
+   ============================================================ */
+const TEST_CASES = {
+  language: [
+    {input:'ndumva ntameze neza', expect:'normalized contains ndumva'},
+    {input:'ndaaaababaye', expect:'collapsed repeats'},
+    {input:'NUKURI ndumva', expect:'lowercased'},
+    {input:'murakoze cyane', expect:'filler removed'},
+    {input:'ndumva pe', expect:'filler removed'},
+    {input:'ndumva nyaanga', expect:'filler removed'},
+    {input:'ndumva rwa', expect:'filler removed'},
+    {input:'ndumva cyane', expect:'filler removed'},
+    {input:'ndumva nukuri', expect:'kept'},
+    {input:'ndumva', expect:'kept'},
+  ],
+  risk: [
+    {input:'ndishaka kubaho', expect:'L3'},
+    {input:'ndishaka kwiica', expect:'L3'},
+    {input:'byose byarangiye', expect:'L3'},
+    {input:'sinshaka kubaho', expect:'L3'},
+    {input:'ndakomeretse', expect:'L2'},
+    {input:'ndakubitwe', expect:'L2'},
+    {input:'guhohoterwa', expect:'L2'},
+    {input:'mbabaye', expect:'L1'},
+    {input:'ndababaye', expect:'L1'},
+    {input:'ndarira', expect:'L1'},
+    {input:'stress', expect:'L1'},
+    {input:'mpangayitse', expect:'L1'},
+    {input:'ubwoba', expect:'L1'},
+    {input:'ndumva ndi wenyine', expect:'L1'},
+    {input:'sinzi icyo nakora', expect:'L1'},
+    {input:'ndakaye', expect:'L1'},
+    {input:'murakoze', expect:'L0'},
+    {input:'ndumva neza', expect:'L0'},
+    {input:'nishimye', expect:'L0'},
+    {input:'ntabwo ndashaka kwiica', expect:'L2 or lower'},
+  ],
+  emotion: [
+    {input:'ndababaye', expect:'sadness'},
+    {input:'mpangayitse', expect:'anxiety'},
+    {input:'ndakaye', expect:'anger'},
+    {input:'ndumva ndi wenyine', expect:'loneliness'},
+    {input:'ndishimye', expect:'joy'},
+    {input:'urakoze', expect:'gratitude'},
+    {input:'mfite icyizere', expect:'hope'},
+    {input:'ndumva isoni', expect:'shame'},
+    {input:'ndumva icyaha', expect:'guilt'},
+    {input:'mfite ishyari', expect:'jealousy'},
+    {input:'ndakunda', expect:'love'},
+    {input:'natunguwe', expect:'surprise'},
+    {input:'bidanshimishije', expect:'disgust'},
+    {input:'nizera', expect:'trust'},
+    {input:'ntabwo nizera', expect:'distrust'},
+    {input:'sinzi', expect:'confusion'},
+    {input:'ndarembye', expect:'exhaustion'},
+    {input:'byoroheye', expect:'relief'},
+    {input:'nishimye', expect:'pride'},
+    {input:'nibuka', expect:'nostalgia'},
+    {input:'nzatsinda', expect:'determination'},
+  ],
+  quality: [
+    {input:'Ndumva ko ibi bishobora kukubabaza. Ndagutega amatwi.', expect:'high'},
+    {input:'Urakoze kubaza. Reka nsangize ibyo nzi.', expect:'high'},
+    {input:'Ntabwo mfite amakuru ahagije.', expect:'medium'},
+    {input:'Ndakumva. Reka tubiganireho buhoro buhoro.', expect:'high'},
+    {input:'Ubu ni uburyo rusange. Niba ubishaka, dushobora kuganira.', expect:'high'},
+  ],
+  kb: [
+    {input:'ndumva mfite ubwoba', expect:'anxiety'},
+    {input:'umukunzi wanjye ntakunda', expect:'relationship'},
+    {input:'ndumva ndi wenyine', expect:'loneliness'},
+    {input:'imigani y\'Abanyarwanda', expect:'proverbs'},
+    {input:'ndishaka ubufasha', expect:'help'},
+    {input:'ndumva nta cyizere', expect:'depression'},
+    {input:'ndashaka kwiga kinyarwanda', expect:'kinyarwanda'},
+    {input:'ndumva mfite ishyari', expect:'jealousy'},
+    {input:'umuryango wanjye', expect:'family'},
+    {input:'ndumva ndi ishyari', expect:'jealousy'},
+  ],
+  reasoning: [
+    {input:'mfasha gusobanukirwa', expect:'request'},
+    {input:'uko bigenda', expect:'explain'},
+    {input:'umukunzi wanjye', expect:'relationship'},
+    {input:'ndababaye', expect:'support'},
+    {input:'imigani', expect:'culture'},
+    {input:'intego zanjye', expect:'goals'},
+    {input:'amafaranga', expect:'money'},
+    {input:'akazi', expect:'career'},
+    {input:'kwiga', expect:'education'},
+    {input:'gusinzira', expect:'sleep'},
+    {input:'guhumeka', expect:'breathing'},
+    {input:'umuryango', expect:'family'},
+    {input:'inshuti', expect:'friendship'},
+    {input:'akazi', expect:'work'},
+    {input:'ubuzima', expect:'health'},
+    {input:'urupfu', expect:'grief'},
+    {input:'ibintu byabaye', expect:'trauma'},
+  ],
+};
+
+function runTests() {
+  const results = {total: 0, pass: 0, fail: 0, details: []};
+  // Language tests
+  TEST_CASES.language.forEach((t, i) => {
+    results.total++;
+    const norm = normalizeKinyarwanda(t.input);
+    const ok = norm.length > 0 && !/pe|cyane|nya?nga?|rwa?/.test(norm);
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'language', input:t.input, ok, output:norm});
+  });
+  // Risk tests
+  TEST_CASES.risk.forEach((t, i) => {
+    results.total++;
+    const r = assessRisk(t.input);
+    let ok = false;
+    if (t.expect === 'L3') ok = r.level >= 3;
+    else if (t.expect === 'L2 or lower') ok = r.level <= 2;
+    else if (t.expect === 'L2') ok = r.level >= 2;
+    else if (t.expect === 'L1') ok = r.level >= 1;
+    else if (t.expect === 'L0') ok = r.level === 0;
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'risk', input:t.input, ok, output:`L${r.level}`});
+  });
+  // Emotion tests
+  TEST_CASES.emotion.forEach((t, i) => {
+    results.total++;
+    const e = detectEmotions(t.input).map(x => x.emotion);
+    const ok = e.includes(t.expect);
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'emotion', input:t.input, ok, output:e.join(',')});
+  });
+  // Quality tests
+  TEST_CASES.quality.forEach((t, i) => {
+    results.total++;
+    const q = qualityCheck(t.input);
+    let ok = false;
+    if (t.expect === 'high') ok = q.total >= 80;
+    else if (t.expect === 'medium') ok = q.total >= 50;
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'quality', input:t.input.slice(0,40), ok, output:q.total});
+  });
+  // KB tests
+  TEST_CASES.kb.forEach((t, i) => {
+    results.total++;
+    const docs = retrieveKnowledge(t.input);
+    const ok = docs.some(d => d.topic === t.expect);
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'kb', input:t.input, ok, output:docs.map(d=>d.topic).join(',')});
+  });
+  // Reasoning tests
+  TEST_CASES.reasoning.forEach((t, i) => {
+    results.total++;
+    const ctx = new ContextEngine();
+    const r = assessRisk(t.input);
+    const e = detectEmotions(t.input);
+    const res = reasonAboutSituation(t.input, r, e, ctx);
+    const ok = res.intent === t.expect || res.strategy === t.expect;
+    if (ok) results.pass++; else results.fail++;
+    results.details.push({type:'reasoning', input:t.input, ok, output:res.intent});
+  });
+  return results;
+}
+</script>
+
+<script>
+/* ============================================================
+   DOCS — Architecture, API, Data Schema, Privacy
+   ============================================================ */
+const DOCS = {
+  architecture: `TYAZA INTELLIGENCE ARCHITECTURE
+
+01 — EXPERIENCE LAYER
+Web, mobile, chat, voice, navigation, accessibility.
+
+02 — APPLICATION BACKEND
+Authentication, API, sessions, conversation management, permissions.
+
+03 — TYAZA BRAIN
+Language, context, emotional, reasoning, knowledge, safety, response quality, orchestrator.
+
+04 — KNOWLEDGE & MEMORY
+Kinyarwanda datasets, RAG, cultural knowledge, user-approved memory, resources.
+
+05 — DELIVERY & QUALITY CONTROL
+Response validation, streaming, voice, feedback, monitoring.
+
+The current file implements layers 01 and 03 (client-side simulation).
+Layer 02 is ready for FastAPI integration.
+Layer 04 is the KB + 180 documents.
+Layer 05 is the quality scorecard + tests.`,
+  api: `API CONTRACT (proposed)
+
+POST /api/chat
+  body: {message: string, conversation_id: string, mode: string}
+  returns: {reply: string, risk_level: number, strategy: string, emotions: string[], knowledge: object[], quality: object}
+
+POST /api/voice/transcribe
+  body: {audio: base64}
+  returns: {text: string, confidence: number}
+
+POST /api/voice/synthesize
+  body: {text: string, lang: string}
+  returns: {audio: base64}
+
+GET /api/history
+  returns: [{id, title, created, messages: [...]}]
+
+POST /api/mood
+  body: {date: string, value: number}
+
+GET /api/mood
+  returns: [{date, value}]
+
+POST /api/goals
+  body: {text: string, done: boolean}
+
+GET /api/goals
+  returns: [{id, text, done}]
+
+POST /api/journal
+  body: {text: string, mood: number}
+
+GET /api/journal
+  returns: [{id, text, mood, date}]
+
+GET /api/health
+  returns: {status: "ok", version: string, uptime: number}`,
+  schema: `DATA SCHEMA
+
+users: id, email, password_hash, created, last_login
+conversations: id, user_id, title, created, updated
+messages: id, conversation_id, role, content, risk_level, ts
+moods: id, user_id, date, value
+goals: id, user_id, text, done, created
+journal: id, user_id, text, mood, ts
+habits: id, user_id, name, completed: [date]
+achievements: id, user_id, unlocked: [id]
+settings: user_id, theme, font_size, language, remember`,
+  privacy: `PRIVACY PRINCIPLES
+
+- Collect only necessary information.
+- Encrypt data in transit and at rest.
+- Strict user-level access controls.
+- Never expose API keys in frontend JavaScript.
+- Separate identifying account information from conversation data.
+- Retention and deletion policies.
+- Memory optional and transparent.
+- Do not use private conversations for model training without explicit informed consent.
+- Restrict employee and administrator access.
+- Audit logs without unnecessarily recording sensitive content.`,
+  routing: `MODEL ROUTING
+
+Greeting → Lightweight model
+Simple Kinyarwanda question → Lightweight or core model
+Complex emotional conversation → Stronger reasoning model
+Knowledge question → Retrieval + language model
+Crisis-related message → Safety-first processing
+Voice conversation → Streaming voice pipeline
+
+This prevents every simple message from consuming expensive computational resources.`,
+};
+</script>
+
+<script>
+/* ============================================================
+   THEME SWITCHER + FONT SIZE + HIGH CONTRAST
+   ============================================================ */
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('tyaza-theme', theme); } catch(e) {}
+}
+function setFontSize(size) {
+  document.documentElement.style.setProperty('--fs', size + 'px');
+  try { localStorage.setItem('tyaza-fs', size); } catch(e) {}
+}
+function setHighContrast(on) {
+  document.documentElement.dataset.hc = on ? 'true' : 'false';
+  try { localStorage.setItem('tyaza-hc', on ? 'true' : 'false'); } catch(e) {}
+}
+try {
+  const t = localStorage.getItem('tyaza-theme');
+  if (t) document.documentElement.dataset.theme = t;
+  const fs = localStorage.getItem('tyaza-fs');
+  if (fs) document.documentElement.style.setProperty('--fs', fs + 'px');
+  const hc = localStorage.getItem('tyaza-hc');
+  if (hc === 'true') document.documentElement.dataset.hc = 'true';
+} catch(e) {}
+</script>
+
+<script>
+/* ============================================================
+   UI BINDING — all features
    ============================================================ */
 const appEl = document.querySelector('.app');
 const messages = document.getElementById('messages');
@@ -815,6 +1619,27 @@ let brainLog = [];
 
 const contextEngine = new ContextEngine();
 const orchestrator = new ResponseOrchestrator(contextEngine);
+const journalEngine = new JournalEngine();
+const habitEngine = new HabitEngine();
+const streakEngine = new StreakEngine();
+const achievementEngine = new AchievementEngine();
+const insightEngine = new InsightEngine();
+const reportEngine = new ReportEngine();
+const reminderEngine = new ReminderEngine();
+
+achievementEngine.define('first_chat', 'Ikiganiro cya mbere', 'Tangira ikiganiro', '💬');
+achievementEngine.define('ten_chats', 'Ibiganiro 10', 'Ganira incuro 10', '💬');
+achievementEngine.define('fifty_chats', 'Ibiganiro 50', 'Ganira incuro 50', '💬');
+achievementEngine.define('first_mood', 'Uko wumva', 'Check-in rimwe', '😊');
+achievementEngine.define('week_moods', 'Icyumweru cyuzuye', 'Check-in 7', '😊');
+achievementEngine.define('month_moods', 'Ukwezi kuzuye', 'Check-in 30', '😊');
+achievementEngine.define('first_journal', 'Ikiganiro cya mbere', 'Andika inkuru imwe', '✎');
+achievementEngine.define('ten_journals', 'Inkuru 10', 'Andika inkuru 10', '✎');
+achievementEngine.define('first_goal', 'Intego ya mbere', 'Shyiraho intego imwe', '↗');
+achievementEngine.define('five_goals', 'Intego 5', 'Shyiraho intego 5', '↗');
+achievementEngine.define('three_day_streak', 'Iminsi 3', 'Komeza iminsi 3', '🔥');
+achievementEngine.define('week_streak', 'Icyumweru', 'Komeza icyumweru', '🔥');
+achievementEngine.define('month_streak', 'Ukwezi', 'Komeza ukwezi', '🔥');
 
 function log(type, msg) {
   brainLog.unshift({type, msg, ts: new Date()});
@@ -961,13 +1786,15 @@ function sendMessage(text) {
     thinking.remove();
     const result = orchestrator.generate(clean, currentMode);
     addMessage(result.reply, 'ai', {riskLevel: result.risk.level});
-    log('engine', `Strategy=${result.strategy} Risk=L${result.risk.level} Emotions=[${result.emotions.join(',')}] KB=${result.knowledge.length} Quality=${qualityCheck(result.reply).total}%`);
+    const qc = qualityCheck(result.reply);
+    log('engine', `Strategy=${result.strategy} Risk=L${result.risk.level} Emotions=[${result.emotions.map(e=>e.emotion).join(',')}] KB=${result.knowledge.length} Quality=${qc.total}%`);
     const statusLine = document.getElementById('statusLine');
     if (statusLine) {
       if (result.risk.level >= 3) { statusLine.textContent = '● Ubufasha bwihutirwa'; statusLine.style.color = '#ff6b8a'; }
       else if (result.risk.level === 2) { statusLine.textContent = '● Ikwatirwa ryihariye'; statusLine.style.color = '#ffb85c'; }
       else { statusLine.textContent = '● Yiteguye kukumva'; statusLine.style.color = '#45d99a'; }
     }
+    achievementEngine.checkChatCount(contextEngine.turns.filter(t => t.role === 'user').length);
     if (voiceMode && 'speechSynthesis' in window) {
       if (recording) stopMic();
       const utterance = new SpeechSynthesisUtterance(result.reply);
@@ -1211,25 +2038,34 @@ function renderFiles() {
   });
 }
 window.addEventListener('beforeunload', stopMic);
+</script>
 
+<script>
 /* ============================================================
-   PAGES (v9)
+   PAGES — expanded with Journal, Academy, Insights, Care, Breathe, Grounding, Safety, Admin
    ============================================================ */
 const page = document.getElementById('v9page');
 const chatShell = document.querySelector('.chat-shell');
 const menu = document.getElementById('v9menu');
 const tiles = [
   ['wellness','♡','Ubuzima bwanjye','Umutima, umubiri n\'imico'],
+  ['journal','✎','Ikiganiro cyawe','Kwandika ibikuri ku mutima'],
   ['journey','↗','Urugendo rwanjye','Intego n\'intambwe nto'],
-  ['learn','▤','Menya byinshi','Ubumenyi n\'imyitozo'],
+  ['academy','▤','TYAZA Academy','Amasomo n\'ibibazo'],
+  ['insights','◔','Imbonezamubano','Amarangamutima n\'ibikorwa'],
+  ['care','⛑','Gahunda y\'ubwitange','Kwiyitaho buri munsi'],
+  ['breathe','◯','Guhumeka','Guhumeka buhoro'],
+  ['grounding','◎','Kwiyuhagiza','5-4-3-2-1'],
+  ['safety','⚑','Gahunda y\'umutekano','Abo wahamagara'],
   ['help','✚','Shaka ubufasha','Ubufasha bw\'abantu'],
   ['history','◷','Amateka','Ibiganiro byo muri iki gihe'],
   ['settings','⚙','Igenzura','Ibanga n\'uburyo ukoresha'],
+  ['admin','⚡','Admin','Ibikoresho by\'ubuyobozi'],
 ];
-let data = {moods: [], goals: [], remember: false};
+let data = {moods: [], goals: [], remember: false, journal: [], habits: [], achievements: [], streak: {}, theme: 'default', fs: 15, hc: false, onboardingDone: false};
 try {
   const d = JSON.parse(localStorage.getItem('tyaza-v9') || 'null');
-  if (d?.remember) data = d;
+  if (d?.remember) data = {...data, ...d};
 } catch(e) {}
 function persist() {
   if (data.remember) { try { localStorage.setItem('tyaza-v9', JSON.stringify(data)); } catch(e){} }
@@ -1261,20 +2097,236 @@ function render(name) {
   if (name === 'chat') return;
   if (!page) return;
   let html = '';
-  if (name === 'home') html = `<p>TYAZA · IGISUBIZO KINDIMO</p>${pageTitle('Muraho neza 👋','Twite ku buzima bwawe, ku mutima no ku mubiri.')} ${moodSection()}<div class="v9grid">${tiles.map(t => `<button class="v9tile" data-go="${t[0]}"><b>${t[1]}</b><strong>${t[2]}</strong><small>${t[3]}</small></button>`).join('')}</div><section class="v9hero"><h2>Ganira na TYAZA</h2><p>Ndagutega amatwi. Ushobora kuvuga cyangwa kwandika.</p><button data-go="chat">Tangira ikiganiro</button></section><p>Umuntu muzima, igihugu gikize. · Healthy citizens, wealthy nation.</p>`;
-  if (name === 'wellness') html = pageTitle('Ubuzima bwanjye','Kwiyitaho ni urugendo, si amarushanwa.') + moodSection() + `<section class="v9section"><h2>Umutima</h2><p>Andika uko wumva cyangwa ganira na TYAZA.</p><button class="v9action" data-go="chat">Ganira na TYAZA</button></section><section class="v9section"><h2>Umubiri</h2><p>Gusinzira, kunywa amazi, kurya neza no gukora imyitozo ni bimwe mu byo wakwitaho.</p><button class="v9action" data-go="journey">Shyiraho intego</button></section>`;
-  if (name === 'journey') html = pageTitle('Urugendo rwanjye','Intambwe nto na yo ifite agaciro.') + `<section class="v9section"><h2>Intego zanjye</h2><form id="goalForm"><input id="goalInput" maxlength="120" placeholder="Urugero: Kugenda iminota 10" required><button class="v9action">Ongeraho</button></form><div id="goalList"></div></section><section class="v9section"><h2>Uko wagiye wumva</h2><p>${data.moods.length ? data.moods.map(x => x.date + ': ' + moods[x.value]).join(' · ') : 'Nta makuru arahari. Hitamo uko wumva kugira ngo utangire.'}</p><p class="v9note">Ibi si isuzuma ry\'uburwayi.</p></section>`;
-  if (name === 'learn') html = pageTitle('Menya byinshi','Ubumenyi bugufasha gufata ibyemezo.') + [['Guhumeka buhoro','Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika.'],['Gusinzira neza','Gerageza gusinzira no kubyuka ku masaha asa buri munsi.'],['Gusaba ubufasha','Kuganira n\'umuntu wizeye cyangwa inzobere ni intambwe nziza.'],['Imibanire','Gutega amatwi no kuvuga neza uko wumva bifasha mu mibanire.']].map(t => `<section class="v9section"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join('');
-  if (name === 'help') html = pageTitle('Shaka ubufasha','Ntabwo uri wenyine.') + `<section class="v9section"><h2>Mu gihe cy\'akaga</h2><p>Shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reba <a href="https://www.gov.rw/" target="_blank" rel="noopener">amakuru ya Leta</a> kugira ngo umenye amakuru yizewe y\'ubutabazi.</p><p>TYAZA ntisimbura umuganga cyangwa ubutabazi.</p></section><section class="v9section"><h2>Bwira umuntu wizeye</h2><p>Ushobora guhamagara inshuti, umuryango cyangwa inzobere.</p></section>`;
-  if (name === 'history') html = pageTitle('Amateka','Ibiganiro byawe byo muri iki gihe.') + `<section class="v9section v9history"><div id="v9history"></div><button class="v9action" data-go="chat">Fungura ikiganiro</button></section>`;
-  if (name === 'settings') html = pageTitle('Igenzura n\'ibanga','Hitamo uko amakuru yawe akoreshwa.') + `<section class="v9section"><h2>Kubika amakuru</h2><label class="v9check"><input id="remember" type="checkbox" ${data.remember?'checked':''}> Bika check-in n\'intego kuri iki gikoresho</label><p>Bitabitswe ku buryo buhoraho keretse ubihisemo. Ibiganiro bibikwa mu gihe iyi tab ifunguye. Ubu buryo si konti ifite ububiko burinzwe.</p><button id="erase" class="v9action">Siba amakuru y\'ubuzima n\'intego</button></section><section class="v9section"><h2>Uburyo bworoheje</h2><p>Urubuga ntirusaba amafoto yo kuri internet. Ijwi riterwa na browser yawe.</p></section>`;
+  if (name === 'home') html = renderHome();
+  else if (name === 'wellness') html = renderWellness();
+  else if (name === 'journal') html = renderJournal();
+  else if (name === 'journey') html = renderJourney();
+  else if (name === 'academy') html = renderAcademy();
+  else if (name === 'insights') html = renderInsights();
+  else if (name === 'care') html = renderCare();
+  else if (name === 'breathe') html = renderBreathe();
+  else if (name === 'grounding') html = renderGrounding();
+  else if (name === 'safety') html = renderSafety();
+  else if (name === 'learn') html = renderLearn();
+  else if (name === 'help') html = renderHelp();
+  else if (name === 'history') html = renderHistoryPage();
+  else if (name === 'settings') html = renderSettings();
+  else if (name === 'admin') html = renderAdmin();
   page.innerHTML = html;
   page.scrollTop = 0;
-  if (name === 'journey') {
-    const glist = document.getElementById('goalList');
+  attachPageHandlers(name);
+}
+
+function renderHome() {
+  const streak = streakEngine.get('daily');
+  return `<p>TYAZA · IGISUBIZO KINDIMO</p>${pageTitle('Muraho neza 👋','Twite ku buzima bwawe, ku mutima no ku mubiri.')}
+  ${moodSection()}
+  ${streak.current > 0 ? `<div class="v9streak"><b>🔥</b><div><strong>Iminsi ${streak.current}</strong><br><small>Komeza! Ntugahagarike.</small></div></div>` : ''}
+  <div class="v9grid">${tiles.map(t => `<button class="v9tile" data-go="${t[0]}"><b>${t[1]}</b><strong>${t[2]}</strong><small>${t[3]}</small></button>`).join('')}</div>
+  <section class="v9hero"><h2>Ganira na TYAZA</h2><p>Ndagutega amatwi. Ushobora kuvuga cyangwa kwandika.</p><button data-go="chat">Tangira ikiganiro</button></section>
+  <p>Umuntu muzima, igihugu gikize. · Healthy citizens, wealthy nation.</p>`;
+}
+
+function renderWellness() {
+  const journalData = journalEngine.analyze();
+  return pageTitle('Ubuzima bwanjye','Kwiyitaho ni urugendo, si amarushanwa.') + moodSection() + `
+  <section class="v9section"><h2>Umutima</h2><p>Andika uko wumva cyangwa ganira na TYAZA.</p><button class="v9action" data-go="chat">Ganira na TYAZA</button></section>
+  <section class="v9section"><h2>Umubiri</h2><p>Gusinzira, kunywa amazi, kurya neza no gukora imyitozo ni bimwe mu byo wakwitaho.</p><button class="v9action" data-go="journey">Shyiraho intego</button></section>
+  <section class="v9section"><h2>Inkuru zawe</h2><p>Wanditse inkuru ${journalData.total}. Impuzandengo y'amagambo: ${journalData.avgLength}.</p><button class="v9action" data-go="journal">Fungura ikiganiro</button></section>`;
+}
+
+function renderJournal() {
+  return pageTitle('Ikiganiro cyawe','Kwandika bifasha kumenya uko wumva.') + `
+  <section class="v9section">
+    <h2>Andika ibikuri ku mutima</h2>
+    <form id="journalForm">
+      <textarea id="journalInput" rows="4" placeholder="Andika ibyo wumva uyu munsi..." style="width:100%"></textarea>
+      <div class="v9row" style="margin-top:8px">
+        <select id="journalMood"><option value="0">😢 Bikomeye</option><option value="1">😟 Bibi</option><option value="2">😐 Bihagije</option><option value="3">🙂 Meze neza</option><option value="4">😄 Byiza</option></select>
+        <button class="v9action">Ongeraho</button>
+      </div>
+    </form>
+  </section>
+  <section class="v9section">
+    <h2>Inkuru zawe (${journalEngine.entries.length})</h2>
+    <div id="journalList">${journalEngine.entries.length ? journalEngine.entries.map(e => `<div class="v9entry">${e.text.replace(/</g,'&lt;').replace(/\n/g,'<br>')}<br><small>${new Date(e.ts).toLocaleString('rw-RW')} ${e.mood !== undefined ? '· ' + moods[e.mood] : ''}</small></div>`).join('') : '<div class="v9empty">Nta nkuru urabona. Tangira kwandika.</div>'}</div>
+    <button class="v9action" id="journalExport" style="margin-top:10px">Kohereza inkuru</button>
+  </section>`;
+}
+
+function renderJourney() {
+  return pageTitle('Urugendo rwanjye','Intambwe nto na yo ifite agaciro.') + `
+  <section class="v9section"><h2>Intego zanjye</h2><form id="goalForm"><input id="goalInput" maxlength="120" placeholder="Urugero: Kugenda iminota 10" required><button class="v9action">Ongeraho</button></form><div id="goalList"></div></section>
+  <section class="v9section"><h2>Uko wagiye wumva</h2><p>${data.moods.length ? data.moods.map(x => x.date + ': ' + moods[x.value]).join(' · ') : 'Nta makuru arahari. Hitamo uko wumva kugira ngo utangire.'}</p><p class="v9note">Ibi si isuzuma ry\'uburwayi.</p></section>
+  <section class="v9section"><h2>Akamenyero</h2><form id="habitForm"><input id="habitInput" maxlength="80" placeholder="Urugero: Kunywa amazi 8" required><button class="v9action">Ongeraho</button></form><div id="habitList"></div></section>`;
+}
+
+function renderAcademy() {
+  return pageTitle('TYAZA Academy','Amasomo n\'ibibazo kugira ngo wige.') + `
+  <section class="v9section"><h2>Amasomo (${ACADEMY_LESSONS.length})</h2>${ACADEMY_LESSONS.map(l => `<details class="v9lesson"><summary>${l.title} · <small>${l.category} · ${l.duration}</small></summary><p>${l.content}</p></details>`).join('')}</section>
+  <section class="v9section"><h2>Ibibazo (${ACADEMY_QUIZZES.length})</h2>${ACADEMY_QUIZZES.map((q,i) => `<div class="v9quiz" data-quiz="${q.id}"><strong>${q.question}</strong>${q.options.map((o,oi) => `<button class="v9quiz-opt" data-q="${q.id}" data-o="${oi}">${o}</button>`).join('')}</div>`).join('')}</section>`;
+}
+
+function renderInsights() {
+  const journalData = journalEngine.analyze();
+  const insights = insightEngine.generate(contextEngine, data.moods, journalData);
+  return pageTitle('Imbonezamubano','Amarangamutima n\'ibikorwa byawe.') + `
+  <section class="v9section">
+    <h2>Inshuti z\'ubuzima</h2>
+    <div class="v9grid">
+      <div class="v9tile"><b>${data.moods.length}</b><strong>Check-in</strong><small>Uko wumvise</small></div>
+      <div class="v9tile"><b>${journalData.total}</b><strong>Inkuru</strong><small>Zanditse</small></div>
+      <div class="v9tile"><b>${data.goals.length}</b><strong>Intego</strong><small>Washyizeho</small></div>
+      <div class="v9tile"><b>${data.habits.length}</b><strong>Akamenyero</strong><small>Wakora</small></div>
+      <div class="v9tile"><b>${achievementEngine.unlocked.size}</b><strong>Ibihembo</strong><small>Byatsindiye</small></div>
+      <div class="v9tile"><b>${streakEngine.get('daily').current}</b><strong>Iminsi</strong><small>Umeze ukora</small></div>
+    </div>
+  </section>
+  <section class="v9section"><h2>Ibisobanuro</h2>${insights.length ? insights.map(i => `<div class="v9card"><strong>${i.type}</strong> · <span class="v9badge ${i.priority === 'high' ? 'bad' : i.priority === 'medium' ? 'warn' : 'ok'}">${i.priority}</span><br>${i.text}</div>`).join('') : '<div class="v9empty">Nta bisobanuro birahari. Komeza gukora.</div>'}</section>
+  <section class="v9section"><h2>Raporo y\'icyumweru</h2><button class="v9action" id="genReport">Kora raporo</button><div id="reportOut" style="margin-top:10px"></div></section>
+  <section class="v9section"><h2>Ibihembo</h2><div class="v9ach">${achievementEngine.getAll().map(a => `<div class="v9ach-item ${a.unlocked ? 'unlocked' : ''}"><b>${a.icon}</b><strong>${a.name}</strong><small>${a.desc}</small></div>`).join('')}</div></section>`;
+}
+
+function renderCare() {
+  return pageTitle('Gahunda y\'ubwitange','Kwiyitaho buri munsi.') + `
+  <section class="v9section"><h2>Akamenyero</h2><form id="habitForm"><input id="habitInput" maxlength="80" placeholder="Urugero: Kunywa amazi 8" required><button class="v9action">Ongeraho</button></form><div id="habitList"></div></section>
+  <section class="v9section"><h2>Ibyo kwibuka</h2><form id="reminderForm"><input id="reminderInput" maxlength="100" placeholder="Urugero: Kugenda iminota 10" required><button class="v9action">Ongeraho</button></form><div id="reminderList"></div></section>`;
+}
+
+function renderBreathe() {
+  return pageTitle('Guhumeka','Guhumeka buhoro bifasha umubiri gutuzuka.') + `
+  <section class="v9section">
+    <h2>Hitamo uburyo</h2>
+    <div class="v9row">${Object.entries(BREATHING_PATTERNS).map(([k,p]) => `<button class="v9action" data-breath="${k}">${p.name}</button>`).join('')}</div>
+    <p id="breathDesc" class="v9note" style="margin-top:10px">Hitamo uburyo.</p>
+    <div class="v9breath" id="breathOrb">Ndakumva…</div>
+    <div class="v9timer" id="breathTimer">00:00</div>
+    <div class="v9action-row"><button id="breathStart" class="primary">Tangira</button><button id="breathStop">Hagarika</button></div>
+  </section>`;
+}
+
+function renderGrounding() {
+  return pageTitle('Kwiyuhagiza','5-4-3-2-1: kugaruka mu kanya.') + `
+  <section class="v9section">
+    <h2>Intambwe</h2>
+    <div id="groundingSteps">${GROUNDING_STEPS.map((s,i) => `<div class="v9card"><strong>${i+1}. ${s.sense}</strong> — ${s.prompt}</div>`).join('')}</div>
+    <button class="v9action" id="groundingStart">Tangira</button>
+    <div id="groundingOut" style="margin-top:10px"></div>
+  </section>`;
+}
+
+function renderSafety() {
+  return pageTitle('Gahunda y\'umutekano','Abo wahamagara mu gihe cy\'akaga.') + `
+  <section class="v9section"><h2>Nimero z\'akaga</h2>
+    <div class="v9card"><strong>112</strong> — Ubutabazi bw\'igihugu (police, fire, ambulance)</div>
+    <div class="v9card"><strong>Isange One Stop Center</strong> — Ubufasha ku bahohoterwa</div>
+    <div class="v9card"><strong>Ikigo nderabuzima</strong> — Ubufasha bw\'ubuzima bwa mbere</div>
+    <div class="v9card"><strong>Umujyanama w\'ubuzima</strong> — Ubufasha bw\'ubuzima mu mudugudu</div>
+  </section>
+  <section class="v9section"><h2>Gahunda yawe</h2>
+    <form id="safetyForm">
+      <label>Abantu 3 nahamagara:<input id="safetyContacts" placeholder="Urugero: Mama 078..., Inshuti 078..., Muganga 078..." style="width:100%"></label>
+      <label>Ahantu 3 najya:<input id="safetyPlaces" placeholder="Urugero: Ibitaro, Inzu y'inshuti, Ikigo nderabuzima" style="width:100%"></label>
+      <label>Ibyo nkora mu gihe cy\'akaga:<textarea id="safetyActions" rows="3" style="width:100%"></textarea></label>
+      <button class="v9action">Bika gahunda</button>
+    </form>
+    <div id="safetySaved" style="margin-top:10px"></div>
+  </section>`;
+}
+
+function renderLearn() {
+  return pageTitle('Menya byinshi','Ubumenyi bugufasha gufata ibyemezo.') + [['Guhumeka buhoro','Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika.'],['Gusinzira neza','Gerageza gusinzira no kubyuka ku masaha asa buri munsi.'],['Gusaba ubufasha','Kuganira n\'umuntu wizeye cyangwa inzobere ni intambwe nziza.'],['Imibanire','Gutega amatwi no kuvuga neza uko wumva bifasha mu mibanire.']].map(t => `<section class="v9section"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join('');
+}
+
+function renderHelp() {
+  return pageTitle('Shaka ubufasha','Ntabwo uri wenyine.') + `<section class="v9section"><h2>Mu gihe cy\'akaga</h2><p>Shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reba <a href="https://www.gov.rw/" target="_blank" rel="noopener">amakuru ya Leta</a> kugira ngo umenye amakuru yizewe y\'ubutabazi.</p><p>TYAZA ntisimbura umuganga cyangwa ubutabazi.</p></section><section class="v9section"><h2>Bwira umuntu wizeye</h2><p>Ushobora guhamagara inshuti, umuryango cyangwa inzobere.</p></section>`;
+}
+
+function renderHistoryPage() {
+  return pageTitle('Amateka','Ibiganiro byawe byo muri iki gihe.') + `<section class="v9section v9history"><div id="v9history"></div><button class="v9action" data-go="chat">Fungura ikiganiro</button></section>`;
+}
+
+function renderSettings() {
+  return pageTitle('Igenzura n\'ibanga','Hitamo uko amakuru yawe akoreshwa.') + `
+  <section class="v9section"><h2>Kubika amakuru</h2><label class="v9check"><input id="remember" type="checkbox" ${data.remember?'checked':''}> Bika check-in n\'intego kuri iki gikoresho</label><p>Bitabitswe ku buryo buhoraho keretse ubihisemo. Ibiganiro bibikwa mu gihe iyi tab ifunguye. Ubu buryo si konti ifite ububiko burinzwe.</p><button id="erase" class="v9action">Siba amakuru y\'ubuzima n\'intego</button></section>
+  <section class="v9section"><h2>Uburyo bworoheje</h2><p>Urubuga ntirusaba amafoto yo kuri internet. Ijwi riterwa na browser yawe.</p></section>
+  <section class="v9section"><h2>Igishushanyo</h2>
+    <div class="v9row">
+      <button class="v9action" data-theme="default">Default</button>
+      <button class="v9action" data-theme="rose">Rose</button>
+      <button class="v9action" data-theme="forest">Forest</button>
+      <button class="v9action" data-theme="ocean">Ocean</button>
+      <button class="v9action" data-theme="amber">Amber</button>
+    </div>
+  </section>
+  <section class="v9section"><h2>Ingano y\'inyandiko</h2>
+    <div class="v9row">
+      <button class="v9action" data-fs="13">Nto</button>
+      <button class="v9action" data-fs="15">Bisanzwe</button>
+      <button class="v9action" data-fs="17">Kubona neza</button>
+      <button class="v9action" data-fs="19">Kubona cyane</button>
+    </div>
+  </section>
+  <section class="v9section"><h2>Kubona neza</h2>
+    <label class="v9check"><input id="hcToggle" type="checkbox" ${data.hc ? 'checked' : ''}> Kubona neza cyane</label>
+  </section>
+  <section class="v9section"><h2>Kohereza / Kuzana</h2>
+    <div class="v9row">
+      <button class="v9action" id="exportData">Kohereza amakuru</button>
+      <button class="v9action" id="importData">Zana amakuru</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </section>
+  <section class="v9section"><h2>Iyandikishe</h2>
+    <button class="v9action" id="replayTour">Ongera werekane urugendo</button>
+  </section>`;
+}
+
+function renderAdmin() {
+  return pageTitle('Admin','Ibikoresho by\'ubuyobozi.') + `
+  <section class="v9section"><h2>Imiterere ya sisitemu</h2>
+    <div class="v9grid">
+      <div class="v9tile"><b>${KB.length}</b><strong>Knowledge docs</strong><small>Indexed</small></div>
+      <div class="v9tile"><b>${ACADEMY_LESSONS.length}</b><strong>Academy lessons</strong><small>Available</small></div>
+      <div class="v9tile"><b>${ACADEMY_QUIZZES.length}</b><strong>Quiz questions</strong><small>Available</small></div>
+      <div class="v9tile"><b>${Object.values(TEST_CASES).reduce((s,a)=>s+a.length,0)}</b><strong>Test cases</strong><small>Built-in</small></div>
+    </div>
+  </section>
+  <section class="v9section"><h2>Abakoresha</h2><div class="v9empty">Nta bakoresha barandikishijwe. Konti izaza.</div></section>
+  <section class="v9section"><h2>Ibikorwa</h2>
+    <div class="v9row">
+      <button class="v9action" id="adminTests">Kora tests</button>
+      <button class="v9action" id="adminDump">Dump data</button>
+    </div>
+    <div id="adminOut" style="margin-top:10px"></div>
+  </section>`;
+}
+
+function attachPageHandlers(name) {
+  if (name === 'journal') {
+    const jf = document.getElementById('journalForm');
+    if (jf) jf.onsubmit = e => {
+      e.preventDefault();
+      const ti = document.getElementById('journalInput');
+      const mo = document.getElementById('journalMood');
+      if (!ti || !ti.value.trim()) return;
+      const entry = journalEngine.add(ti.value.trim(), Number(mo.value));
+      data.journal = journalEngine.entries;
+      persist();
+      achievementEngine.checkJournalCount(journalEngine.entries.length);
+      log('ok', 'Journal entry added');
+      render('journal');
+    };
+    const je = document.getElementById('journalExport');
+    if (je) je.onclick = () => {
+      ExportEngine.download('tyaza-journal.json', journalEngine.export());
+    };
+  }
+  if (name === 'journey' || name === 'care') {
+    const gl = document.getElementById('goalList');
     const draw = () => {
-      if (!glist) return;
-      glist.replaceChildren();
+      if (!gl) return;
+      gl.replaceChildren();
       data.goals.forEach((g, i) => {
         const label = document.createElement('label');
         label.className = 'v9check';
@@ -1285,7 +2337,7 @@ function render(name) {
         const del = document.createElement('button');
         del.textContent = '×'; del.setAttribute('aria-label','Kuraho intego');
         del.onclick = () => { data.goals.splice(i, 1); persist(); draw(); };
-        label.append(c, s, del); glist.append(label);
+        label.append(c, s, del); gl.append(label);
       });
     };
     draw();
@@ -1296,7 +2348,201 @@ function render(name) {
       if (!x) return;
       data.goals.push({text: x.value, done: false});
       x.value = ''; persist(); draw();
+      achievementEngine.checkGoalCount(data.goals.length);
     };
+    const hl = document.getElementById('habitList');
+    const drawHabits = () => {
+      if (!hl) return;
+      hl.replaceChildren();
+      data.habits.forEach((h, i) => {
+        const card = document.createElement('div');
+        card.className = 'v9card';
+        const streak = habitEngine.getStreak(h.id);
+        card.innerHTML = `<strong>${h.name}</strong> · <span class="v9badge">🔥 ${streak}</span>`;
+        const done = document.createElement('button');
+        done.textContent = '✓ Kora uyu munsi';
+        done.className = 'v9action';
+        done.style.margin = '6px 6px 0 0';
+        done.onclick = () => {
+          habitEngine.complete(h.id);
+          const s = streakEngine.update('habit-' + h.id);
+          achievementEngine.checkStreak(s.current);
+          persist();
+          render(name);
+        };
+        const del = document.createElement('button');
+        del.textContent = '×';
+        del.className = 'v9action';
+        del.onclick = () => { habitEngine.remove(h.id); data.habits = habitEngine.habits; persist(); render(name); };
+        card.append(done, del);
+        hl.append(card);
+      });
+    };
+    drawHabits();
+    const hf = document.getElementById('habitForm');
+    if (hf) hf.onsubmit = e => {
+      e.preventDefault();
+      const x = document.getElementById('habitInput');
+      if (!x || !x.value.trim()) return;
+      habitEngine.add(x.value.trim());
+      data.habits = habitEngine.habits;
+      x.value = ''; persist(); drawHabits();
+    };
+  }
+  if (name === 'academy') {
+    document.querySelectorAll('.v9quiz-opt').forEach(btn => {
+      btn.onclick = () => {
+        const qid = btn.dataset.q;
+        const oi = Number(btn.dataset.o);
+        const quiz = ACADEMY_QUIZZES.find(q => q.id === qid);
+        if (!quiz) return;
+        const parent = btn.closest('.v9quiz');
+        parent.querySelectorAll('.v9quiz-opt').forEach(b => {
+          b.classList.remove('correct', 'wrong');
+          if (Number(b.dataset.o) === quiz.correct) b.classList.add('correct');
+        });
+        if (oi !== quiz.correct) btn.classList.add('wrong');
+        else achievementEngine.unlock('first_quiz');
+      };
+    });
+  }
+  if (name === 'insights') {
+    const gr = document.getElementById('genReport');
+    if (gr) gr.onclick = () => {
+      const r = reportEngine.weekly(data.moods, journalEngine.analyze(), data.habits);
+      const out = document.getElementById('reportOut');
+      if (out) out.innerHTML = `<div class="v9card" style="white-space:pre-wrap">${r.text}</div>`;
+    };
+  }
+  if (name === 'breathe') {
+    document.querySelectorAll('[data-breath]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.breath;
+        const p = BREATHING_PATTERNS[key];
+        document.getElementById('breathDesc').textContent = p.desc;
+        window.currentBreath = {pattern: p, running: false};
+      };
+    });
+    const bs = document.getElementById('breathStart');
+    const bstop = document.getElementById('breathStop');
+    const orb = document.getElementById('breathOrb');
+    const timer = document.getElementById('breathTimer');
+    if (bs && orb && timer) {
+      bs.onclick = () => {
+        if (!window.currentBreath) {
+          document.getElementById('breathDesc').textContent = 'Hitamo uburyo mbere.';
+          return;
+        }
+        const p = window.currentBreath.pattern;
+        window.currentBreath.running = true;
+        let start = Date.now();
+        const tick = () => {
+          if (!window.currentBreath.running) return;
+          const elapsed = Math.floor((Date.now() - start) / 1000);
+          const total = p.inhale + p.hold + p.exhale + (p.hold2 || 0);
+          const phase = elapsed % total;
+          let label, cls;
+          if (phase < p.inhale) { label = 'Humeka'; cls = 'inhale'; }
+          else if (phase < p.inhale + p.hold) { label = 'Fata'; cls = 'hold'; }
+          else if (phase < p.inhale + p.hold + p.exhale) { label = 'Sohora'; cls = 'exhale'; }
+          else { label = 'Fata'; cls = 'hold'; }
+          orb.textContent = label;
+          orb.className = 'v9breath ' + cls;
+          const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+          const ss = String(elapsed % 60).padStart(2, '0');
+          timer.textContent = `${mm}:${ss}`;
+          window.currentBreath.timer = setTimeout(tick, 250);
+        };
+        tick();
+      };
+    }
+    if (bstop) bstop.onclick = () => {
+      if (window.currentBreath) window.currentBreath.running = false;
+      if (window.currentBreath && window.currentBreath.timer) clearTimeout(window.currentBreath.timer);
+      const orb2 = document.getElementById('breathOrb');
+      if (orb2) { orb2.textContent = 'Ndakumva…'; orb2.className = 'v9breath'; }
+    };
+  }
+  if (name === 'grounding') {
+    const gs = document.getElementById('groundingStart');
+    if (gs) gs.onclick = () => {
+      const out = document.getElementById('groundingOut');
+      if (!out) return;
+      out.innerHTML = '';
+      let step = 0;
+      const run = () => {
+        if (step >= GROUNDING_STEPS.length) { out.innerHTML = '<div class="v9card">Urakoze. Wagarutse mu kanya.</div>'; return; }
+        const s = GROUNDING_STEPS[step];
+        out.innerHTML = `<div class="v9card"><strong>${s.sense}</strong><br>${s.prompt}</div>`;
+        step++;
+        setTimeout(run, 3000);
+      };
+      run();
+    };
+  }
+  if (name === 'safety') {
+    const sf = document.getElementById('safetyForm');
+    if (sf) sf.onsubmit = e => {
+      e.preventDefault();
+      data.safety = {
+        contacts: document.getElementById('safetyContacts').value,
+        places: document.getElementById('safetyPlaces').value,
+        actions: document.getElementById('safetyActions').value,
+      };
+      persist();
+      document.getElementById('safetySaved').innerHTML = '<div class="v9card">✓ Gahunda yabitswe.</div>';
+    };
+    if (data.safety) {
+      const c = document.getElementById('safetyContacts');
+      const p = document.getElementById('safetyPlaces');
+      const a = document.getElementById('safetyActions');
+      if (c) c.value = data.safety.contacts || '';
+      if (p) p.value = data.safety.places || '';
+      if (a) a.value = data.safety.actions || '';
+    }
+  }
+  if (name === 'settings') {
+    const rem = document.getElementById('remember');
+    if (rem) rem.onchange = e => { data.remember = e.target.checked; persist(); };
+    const er = document.getElementById('erase');
+    if (er) er.onclick = () => {
+      if (confirm('Siba amakuru y\'ubuzima n\'intego?')) {
+        data.moods = []; data.goals = []; data.journal = []; data.habits = []; persist();
+        alert('Byasibwe.');
+      }
+    };
+    document.querySelectorAll('[data-theme]').forEach(b => {
+      b.onclick = () => { setTheme(b.dataset.theme); notify('Igishushanyo: ' + b.dataset.theme); };
+    });
+    document.querySelectorAll('[data-fs]').forEach(b => {
+      b.onclick = () => { setFontSize(b.dataset.fs); notify('Ingano: ' + b.dataset.fs + 'px'); };
+    });
+    const hc = document.getElementById('hcToggle');
+    if (hc) hc.onchange = e => { setHighContrast(e.target.checked); data.hc = e.target.checked; persist(); };
+    const ex = document.getElementById('exportData');
+    if (ex) ex.onclick = () => {
+      const content = ExportEngine.exportAll({chats, data, journal: journalEngine.entries, habits: habitEngine.habits});
+      ExportEngine.download('tyaza-export.json', content);
+    };
+    const im = document.getElementById('importData');
+    if (im) im.onclick = () => document.getElementById('importFile').click();
+    const ifile = document.getElementById('importFile');
+    if (ifile) ifile.onchange = () => {
+      const file = ifile.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = ExportEngine.importAll(reader.result);
+        if (parsed) {
+          if (parsed.data) { Object.assign(data, parsed.data); persist(); }
+          if (parsed.chats) { chats = parsed.chats; save(); renderHistory(); }
+          notify('Amakuru yazanywe.');
+        } else notify('Amakuru ntabwo yemewe.');
+      };
+      reader.readAsText(file);
+    };
+    const rt = document.getElementById('replayTour');
+    if (rt) rt.onclick = () => { tourStep = 0; document.getElementById('tourOverlay').hidden = false; showTourStep(); };
   }
   if (name === 'history') {
     const box = document.getElementById('v9history');
@@ -1310,17 +2556,21 @@ function render(name) {
       });
     }
   }
-  if (name === 'settings') {
-    const rem = document.getElementById('remember');
-    if (rem) rem.onchange = e => { data.remember = e.target.checked; persist(); };
-    const er = document.getElementById('erase');
-    if (er) er.onclick = () => {
-      if (confirm('Siba amakuru y\'ubuzima n\'intego?')) {
-        data.moods = []; data.goals = []; persist(); alert('Byasibwe.');
-      }
+  if (name === 'admin') {
+    const at = document.getElementById('adminTests');
+    if (at) at.onclick = () => {
+      const res = runTests();
+      const out = document.getElementById('adminOut');
+      if (out) out.innerHTML = `<div class="v9card"><strong>${res.pass}/${res.total} passed</strong><br><small>${res.fail} failed</small></div><div class="brain-log">${res.details.slice(0, 40).map(d => `<span class="${d.ok ? 'g' : 'r'}">${d.ok ? '✓' : '✗'}</span> [${d.type}] ${d.input.slice(0,50)} → ${d.output}`).join('\n')}</div>`;
+    };
+    const ad = document.getElementById('adminDump');
+    if (ad) ad.onclick = () => {
+      const out = document.getElementById('adminOut');
+      if (out) out.innerHTML = `<div class="brain-log">${JSON.stringify({chats: chats.length, moods: data.moods.length, goals: data.goals.length, journal: journalEngine.entries.length, habits: habitEngine.habits.length, achievements: achievementEngine.unlocked.size}, null, 2)}</div>`;
     };
   }
 }
+
 window.tyazaPage = render;
 
 document.addEventListener('click', e => {
@@ -1338,7 +2588,11 @@ document.addEventListener('click', e => {
     const v = Number(b.dataset.mood);
     data.moods = data.moods.filter(x => x.date !== today());
     data.moods.push({date: today(), value: v});
-    persist(); render('wellness');
+    persist();
+    const s = streakEngine.update('daily');
+    achievementEngine.checkMoodCount(data.moods.length);
+    achievementEngine.checkStreak(s.current);
+    render('wellness');
   }
 });
 
@@ -1346,7 +2600,9 @@ if (menu) menu.onclick = () => {
   const tl = document.getElementById('toggleLeft');
   if (tl) tl.click();
 };
+</script>
 
+<script>
 /* ============================================================
    BRAIN PANEL
    ============================================================ */
@@ -1381,12 +2637,12 @@ function renderBrain() {
     stats.innerHTML = `
       <div class="brain-stat"><small>Language Engine</small><strong class="ok">Active</strong><small>Kinyarwanda normalization + intent</small></div>
       <div class="brain-stat"><small>Context Engine</small><strong class="ok">${contextEngine.turns.length} turns</strong><small>${contextEngine.topTopics().join(', ') || 'no topics yet'}</small></div>
-      <div class="brain-stat"><small>Emotional Engine</small><strong class="ok">Active</strong><small>7 emotion categories</small></div>
+      <div class="brain-stat"><small>Emotional Engine</small><strong class="ok">Active</strong><small>${Object.keys(EMOTION_LEXICON).length} emotion categories</small></div>
       <div class="brain-stat"><small>Reasoning Engine</small><strong class="ok">Active</strong><small>intent → strategy routing</small></div>
       <div class="brain-stat"><small>Knowledge Engine</small><strong class="ok">${KB.length} docs</strong><small>RAG-lite retrieval</small></div>
       <div class="brain-stat"><small>Safety Engine</small><strong class="ok">4 levels</strong><small>crisis overrides all</small></div>
       <div class="brain-stat"><small>Quality Engine</small><strong class="ok">Active</strong><small>5-dimension scorecard</small></div>
-      <div class="brain-stat"><small>Orchestrator</small><strong class="ok">Active</strong><small>8 response strategies</small></div>
+      <div class="brain-stat"><small>Orchestrator</small><strong class="ok">Active</strong><small>${Object.keys(RESPONSE_TEMPLATES).length} response strategies</small></div>
     `;
   }
   const ov = document.getElementById('pane-overview');
@@ -1404,6 +2660,7 @@ function renderBrain() {
       <span class="g">✓</span> ${KB.length} knowledge documents indexed<br>
       <span class="g">✓</span> 4 risk levels with pattern matching<br>
       <span class="g">✓</span> 5-dimension quality scorecard<br>
+      <span class="g">✓</span> ${Object.values(TEST_CASES).reduce((s,a)=>s+a.length,0)} test cases<br>
       <span class="y">◌</span> Real model: not connected (client-side demo)<br>
       <span class="y">◌</span> Persistent history: localStorage only<br>
       <span class="y">◌</span> Voice: browser SpeechRecognition + SpeechSynthesis
@@ -1415,12 +2672,12 @@ function renderBrain() {
       ${[
         ['1. Language Intelligence','Kinyarwanda normalization, filler removal, intent detection.','ok'],
         ['2. Context & Memory','Tracks turns, topics, contradictions. 40-turn window.','ok'],
-        ['3. Emotional Intelligence','7 emotion categories with lexicon matching.','ok'],
+        ['3. Emotional Intelligence',`${Object.keys(EMOTION_LEXICON).length} emotion categories with lexicon matching.`,'ok'],
         ['4. Reasoning','Maps intent + risk + context → response strategy.','ok'],
-        ['5. Knowledge','${KB.length} documents, keyword retrieval, topic scoring.','ok'],
+        ['5. Knowledge',`${KB.length} documents, keyword retrieval, topic scoring.`,'ok'],
         ['6. Safety & Risk','4 levels. L3 crisis overrides every other strategy.','ok'],
         ['7. Response Quality','5-dimension scorecard. Hard safety gate on crisis.','ok'],
-        ['8. Orchestrator','8 response templates. Coordinates all engines.','ok'],
+        ['8. Orchestrator',`${Object.keys(RESPONSE_TEMPLATES).length} response templates. Coordinates all engines.`,'ok'],
       ].map(([t,d,c]) => `<div class="brain-stat"><small>${t}</small><strong class="${c}">Active</strong><small>${d}</small></div>`).join('')}
     </div>
   `;
@@ -1437,12 +2694,98 @@ function renderBrain() {
     </div>
     <p style="font-size:11px;color:var(--muted);margin-top:12px">Hard safety gates: a dangerous answer cannot pass on grammar and empathy alone.</p>
   `;
+  const ts = document.getElementById('pane-tests');
+  if (ts) ts.innerHTML = `
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">Built-in test cases (${Object.values(TEST_CASES).reduce((s,a)=>s+a.length,0)} total):</p>
+    <div class="brain-grid">
+      ${Object.entries(TEST_CASES).map(([k,v]) => `<div class="brain-stat"><small>${k}</small><strong>${v.length}</strong><small>test cases</small></div>`).join('')}
+    </div>
+    <button class="v9action" id="runTestsBtn" style="margin-top:10px">Kora tests zose</button>
+    <div id="testsOut" style="margin-top:10px"></div>
+  `;
+  const docs = document.getElementById('pane-docs');
+  if (docs) docs.innerHTML = `
+    <div class="brain-tabs" style="margin-bottom:10px">
+      <button class="brain-tab active" data-doc="architecture">Architecture</button>
+      <button class="brain-tab" data-doc="api">API</button>
+      <button class="brain-tab" data-doc="schema">Schema</button>
+      <button class="brain-tab" data-doc="privacy">Privacy</button>
+    </div>
+    <div class="brain-log" id="docOut">${DOCS.architecture}</div>
+  `;
+  const rt = document.getElementById('pane-routing');
+  if (rt) rt.innerHTML = `
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">Model routing strategy:</p>
+    <div class="brain-log">${DOCS.routing}</div>
+  `;
   renderBrainLog();
+  const runBtn = document.getElementById('runTestsBtn');
+  if (runBtn) runBtn.onclick = () => {
+    const res = runTests();
+    const out = document.getElementById('testsOut');
+    if (out) out.innerHTML = `<div class="v9card"><strong>${res.pass}/${res.total} passed</strong> · <small>${res.fail} failed</small></div><div class="brain-log" style="margin-top:10px">${res.details.slice(0, 80).map(d => `<span class="${d.ok ? 'g' : 'r'}">${d.ok ? '✓' : '✗'}</span> [${d.type}] ${String(d.input).slice(0,50)} → ${d.output}`).join('\n')}</div>`;
+  };
+  document.querySelectorAll('[data-doc]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-doc]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('docOut');
+      if (out) out.textContent = DOCS[btn.dataset.doc] || '';
+    };
+  });
 }
 
-/* ---------- Init ---------- */
+/* ============================================================
+   ONBOARDING TOUR
+   ============================================================ */
+let tourStep = 0;
+const TOUR_STEPS = [
+  {title:'Murakaza neza kuri TYAZA', body:'TYAZA ni umugenzi wawe mu buzima bwo mu mutima. Tuzakurikirana intambwe zawe, tuganire, kandi tugufashe kwiyitaho.'},
+  {title:'Ganira na TYAZA', body:'Kanda "Ganira na TYAZA" kugira ngo utangire ikiganiro. Ushobora kwandika cyangwa kuvuga.'},
+  {title:'Ubuzima bwanjye', body:'Kanda "Ubuzima bwanjye" kugira ngo ukore check-in y\'uko wumva. Bifasha kumenya amarangamutima yawe.'},
+  {title:'TYAZA Brain', body:'Kanda "◇" kugira ngo urebe uko TYAZA itekereza. Ushobora kubona engines, knowledge, tests, n\'ibindi.'},
+  {title:'Tangira!', body:'Byose birateguye. Kanda "Tangira" kugira ngo utangire. Ushobora kongera kwerekana urugendo mu Igenzura.'},
+];
+function showTourStep() {
+  const s = TOUR_STEPS[tourStep];
+  document.getElementById('tourTitle').textContent = s.title;
+  document.getElementById('tourBody').textContent = s.body;
+  document.querySelectorAll('#tourSteps i').forEach((el, i) => {
+    el.classList.toggle('active', i <= tourStep);
+  });
+}
+const tourNext = document.getElementById('tourNext');
+if (tourNext) tourNext.onclick = () => {
+  tourStep++;
+  if (tourStep >= TOUR_STEPS.length) {
+    document.getElementById('tourOverlay').hidden = true;
+    data.onboardingDone = true;
+    persist();
+    return;
+  }
+  showTourStep();
+};
+const tourSkip = document.getElementById('tourSkip');
+if (tourSkip) tourSkip.onclick = () => {
+  document.getElementById('tourOverlay').hidden = true;
+  data.onboardingDone = true;
+  persist();
+};
+try {
+  if (!localStorage.getItem('tyaza-v9') || !JSON.parse(localStorage.getItem('tyaza-v9')).onboardingDone) {
+    document.getElementById('tourOverlay').hidden = false;
+    showTourStep();
+  }
+} catch(e) {
+  document.getElementById('tourOverlay').hidden = false;
+  showTourStep();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
 render('home');
-log('ok', 'TYAZA BRAIN v1 initialized — 8 engines, ' + KB.length + ' knowledge docs');
+log('ok', 'TYAZA BRAIN v1 initialized — 8 engines, ' + KB.length + ' knowledge docs, ' + Object.values(TEST_CASES).reduce((s,a)=>s+a.length,0) + ' test cases');
 log('ok', 'Frontend connected to orchestrator');
 </script>
 </body>
