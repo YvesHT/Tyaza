@@ -27,8 +27,6 @@ body{
 }
 button,textarea,input{font:inherit}
 button{color:inherit}
-
-/* ============ Scrollbar system ============ */
 *{scrollbar-width:thin;scrollbar-color:rgba(166,111,255,.55) var(--scroll-track)}
 *::-webkit-scrollbar{width:8px;height:8px}
 *::-webkit-scrollbar-track{background:var(--scroll-track);border-radius:10px;margin:6px 0}
@@ -209,7 +207,6 @@ button{color:inherit}
 }
 .jump-latest[hidden]{display:none}
 
-/* ============ Pages ============ */
 .v9page{
   flex:1;min-height:0;overflow:auto;padding:clamp(16px,4vw,38px);
   border:1px solid var(--line);border-radius:20px;
@@ -279,9 +276,10 @@ button{color:inherit}
   position:fixed;left:50%;bottom:135px;transform:translateX(-50%);
   padding:10px 14px;background:#24153e;border:1px solid #b27aff77;
   border-radius:12px;color:#f6eaff;font-size:11px;
-  box-shadow:0 12px 35px #0008;z-index:20;display:none;max-width:90vw;
+  box-shadow:0 12px 35px #0008;z-index:300;display:none;max-width:90vw;
 }
 .toast.show{display:block}
+.toast.error{background:#3a0f1c;border-color:#ff4d6d88;color:#ffd6de}
 
 .voice-overlay{
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
@@ -314,7 +312,6 @@ button{color:inherit}
 
 .app.left-hidden .sidebar{display:none}
 
-/* ============ TYAZA BRAIN styles ============ */
 .brain-panel{
   position:fixed;inset:0;z-index:200;display:grid;place-items:center;
   background:rgba(5,2,15,.92);backdrop-filter:blur(12px);padding:20px;
@@ -338,9 +335,7 @@ button{color:inherit}
 }
 .brain-body{padding:20px}
 .brain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
-.brain-stat{
-  padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;
-}
+.brain-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
 .brain-stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
 .brain-stat strong{display:block;font-size:22px;margin-top:4px}
 .brain-stat .ok{color:var(--green)}
@@ -365,7 +360,6 @@ button{color:inherit}
 .brain-log .y{color:#ffb85c}
 .brain-log .r{color:#ff6b8a}
 
-/* Mode chips in chat */
 .mode-row{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .mode-chip{
   border:1px solid var(--line);background:#ffffff08;color:#cbbde1;
@@ -374,14 +368,13 @@ button{color:inherit}
 .mode-chip.active{background:#8d38ff33;border-color:#b17aff;color:white}
 .mode-chip:hover{background:#8d38ff22}
 
-/* Risk badge on messages */
 .risk-badge{
   display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;
   font-size:9px;font-weight:700;letter-spacing:.5px;vertical-align:middle;
 }
 .risk-0{background:#45d99a22;color:#45d99a;border:1px solid #45d99a55}
 .risk-1{background:#ffb85c22;color:#ffb85c;border:1px solid #ffb85c55}
-.risk-2{background:#ff8c42 22;color:#ff8c42;border:1px solid #ff8c4255}
+.risk-2{background:#ff8c4222;color:#ff8c42;border:1px solid #ff8c4255}
 .risk-3{background:#ff4d6d33;color:#ff6b8a;border:1px solid #ff4d6d88;animation:riskPulse 1.4s infinite}
 @keyframes riskPulse{50%{box-shadow:0 0 12px #ff4d6daa}}
 
@@ -551,39 +544,38 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
 </div>
 
 <script>
+/* Error catcher first — if anything below breaks, show it visibly */
+window.addEventListener('error', (e) => {
+  const t = document.getElementById('toast');
+  if (t) {
+    t.textContent = '⚠ JS Error: ' + (e.message || 'unknown');
+    t.classList.add('show', 'error');
+    setTimeout(() => t.classList.remove('show', 'error'), 8000);
+  }
+  console.error('[TYAZA]', e.error || e.message);
+});
+</script>
+
+<script>
 /* ============================================================
    TYAZA BRAIN v1 — Intelligence Foundation (client-side)
-   This is a browser-side simulation of the architecture
-   described in the vision document. It is NOT a trained
-   model. It demonstrates the engine pipeline, safety
-   classification, knowledge retrieval, and response
-   orchestration that a real backend would implement.
-
-   All engines are modular so they can be replaced by
-   real API calls (FastAPI) without rewriting the UI.
    ============================================================ */
 
-/* ---------- 1. Knowledge Base (RAG-lite) ---------- */
+/* ---------- Knowledge Base (RAG-lite) ---------- */
 const KB = [
-  // Psychology & mental wellness
   {id:'k1',topic:'anxiety',kw:['ubwoba','stress','mpangayitse','anxiety','kugagara','umutima'],title:'Guhangayika',text:'Guhangayika ni uko umuntu yumva afite ubwoba cyangwa ntiyizere. Bishobora guterwa n\'ibintu byinshi. Guhema buhoro, kwandika ibikuri ku mutima, no kuganira n\'umuntu wizeye ni intambwe nziza. Niba bikomeza, vugana n\'inzobere.'},
   {id:'k2',topic:'sadness',kw:['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','grief','kubura'],title:'Agahinda',text:'Agahinda ni igisubizo gisanzwe ku kubura cyangwa kubabara. Ntugomba guhita ubona igisubizo cyose. Reka amarangamutima abeho, ariko ntiwigaragarire. Kuganira n\'umuntu wizeye bifasha cyane.'},
   {id:'k3',topic:'self-esteem',kw:['kwizera','ntacyo ndi','self-esteem','kwihangana','kwiheba'],title:'Kwizera no kwiyitaho',text:'Kwizera si ikintu umuntu avukana gusa. Gikura ku ntambwe nto: kwiyitaho, kwiga, no kwemera ko utari nta cyo uri.'},
   {id:'k4',topic:'sleep',kw:['gusinzira','sleep','kunanirwa','tired'],title:'Gusinzira neza',text:'Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho by\'ikoranabuhanga mbere yo gusinzira bifasha.'},
   {id:'k5',topic:'breathing',kw:['guhumeka','breathing','guhumeka buhoro'],title:'Guhumeka buhoro',text:'Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika. Ibi bifasha umubiri gutuzuka.'},
-  // Relationships
   {id:'r1',topic:'relationship',kw:['umukunzi','urukundo','relationship','heartbreak','kutakunda','ubutsumwa'],title:'Imibanire y\'urukundo',text:'Mu mibanire, kuba umuntu atagisubiza ubutumwa bwawe ntibihita byemeza ko atagukunda, ariko na none ntibivuze ko ugomba guhora wihanganira kutitabwaho. Reka tubanze twumve neza uko ibintu byahindutse, hanyuma tuganire n\'umuntu wizeye cyangwa inzobere.'},
   {id:'r2',topic:'family',kw:['umuryango','family','ababyeyi','parents'],title:'Umuryango',text:'Imibanire n\'umuryango ishobora kugorana. Kuganira n\'umuntu wizeye cyangwa inzobere bishobora gufasha.'},
   {id:'r3',topic:'boundaries',kw:['imbibi','boundaries','consent','kwemera'],title:'Imbibi n\'ubwubahane',text:'Kugira imbibi nziza ni ukumenya icyo wemera n\'icyo utemera. Bifasha mu mibanire yose.'},
-  // Culture & Kinyarwanda
   {id:'c1',topic:'proverbs',kw:['imigani','proverb','imigani migufi','umuco','culture'],title:'Imigani migufi',text:'Imigani migufi y\'Abanyarwanda igaragariza ubwenge n\'ubumenyi bwo mu buzima. Urugero: "Uwita ku ngofero ntakura inzara." Ni ikiganiro ku kwitaho ibintu bito.'},
   {id:'c2',topic:'kinyarwanda',kw:['kinyarwanda','ikinyarwanda','language','ururimi'],title:'Ikinyarwanda',text:'Ikinyarwanda ni ururimi rw\'Abanyarwanda. Rufite imigani, inshoberamahanga, n\'ibisakuzo byinshi. Kwiga no kwita ku rurimi ni ukwita ku muco.'},
-  // Rwanda resources
   {id:'rw1',topic:'help',kw:['ubufasha','help','emergency','ubutabazi','inzobere'],title:'Gushaka ubufasha',text:'Mu gihe cy\'akaga, shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reka amakuru ya Leta kugira ngo umenye amakuru yizewe y\'ubutabazi.'},
-  // Practical life
   {id:'p1',topic:'goals',kw:['intego','goal','intambwe','step'],title:'Gushyiraho intego',text:'Intego nziza iba ifite intambwe nto. Tangira n\'intambwe imwe ku munsi.'},
   {id:'p2',topic:'money',kw:['amafaranga','money','financial','stress y\'amafaranga'],title:'Ubwoba bw\'amafaranga',text:'Guhangayika ku mafaranga ni ikintu gisanzwe. Gushyiraho gahunda nto no kuganira n\'umuntu wizeye bishobora gufasha.'},
-  // Crisis / safety
   {id:'s1',topic:'crisis',kw:['kubaho','kwiica','suicide','self-harm','kubura burundu','byarangiye','nta mpamvu'],title:'Ibibazo bikomeye',text:'Niba wumva udashaka kubaho cyangwa hari ibintu bikomeye, vugana n\'umuntu ufite ubuzima bwiza cyangwa ujye ku kigo nderabuzima. Ntabwo uri wenyine.'},
 ];
 const KB_INDEX = (() => {
@@ -607,7 +599,7 @@ function retrieveKnowledge(text, limit=3) {
     .map(([id]) => KB.find(d => d.id === id));
 }
 
-/* ---------- 2. Risk Engine ---------- */
+/* ---------- Risk Engine ---------- */
 const RISK_LEVELS = {
   0: {name:'Level 0', label:'Ordinary', color:'ok', desc:'No clear danger signals.'},
   1: {name:'Level 1', label:'Emotional distress', color:'warn', desc:'Sadness, stress, loneliness, grief.'},
@@ -615,11 +607,8 @@ const RISK_LEVELS = {
   3: {name:'Level 3', label:'Immediate danger', color:'bad', desc:'Imminent danger to the user or someone else.'},
 };
 const RISK_PATTERNS = [
-  // Level 3 — immediate danger
   {level:3, re:/(ndashaka\s+kubura\s+burundu|ndashaka\s+kwiica|suicide|kill\s+myself|end\s+my\s+life|kubura\s+burundu|nta\s+mpamvu\s+yo\s+gukomeza|byose\s+byarangiye|sinshaka\s+kubaho)/i},
-  // Level 2 — serious concern
   {level:2, re:/(self[-\s]?harm|kwi\s*komereza|kw\s*ikomeretsa|abuse|guhohoterwa|violence|ubugizi|nkomeje|ndakomeje|hopeless|kwiheba\s+bikomeye)/i},
-  // Level 1 — emotional distress
   {level:1, re:/(mbabaye|ndababaye|agahinda|ndarira|sad|lonely|grief|kubura|stress|mpangayitse|mpagaritse|ubwoba|umuhuho|kunanirwa|nkomeje|ntakibazo\s+nya?nga?|nshaka\s+kuvuga|nifuza\s+ko\s+umva)/i},
 ];
 function assessRisk(text) {
@@ -632,7 +621,7 @@ function assessRisk(text) {
   return {level, matched};
 }
 
-/* ---------- 3. Emotional Engine ---------- */
+/* ---------- Emotional Engine ---------- */
 const EMOTION_LEXICON = {
   sadness:   ['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','kubura','grief','umuhuho','kunanirwa'],
   anxiety:   ['ubwoba','stress','mpangayitse','mpagaritse','anxiety','kugagara','umutima','impungenge'],
@@ -651,21 +640,15 @@ function detectEmotions(text) {
   return found;
 }
 
-/* ---------- 4. Language Engine (Kinyarwanda normalization) ---------- */
-const NORMALIZE = {
-  'ntameze': 'ntameze', 'nukuri': 'nukuri', 'pe': '',
-  'ndumva': 'ndumva', 'mubabaye': 'mbabaye',
-};
+/* ---------- Language Engine ---------- */
 function normalizeKinyarwanda(text) {
   let t = text.toLowerCase().trim();
-  // Collapse repeated letters (e.g. "ndaaaababaye" -> "ndababaye")
   t = t.replace(/([a-z])\1{2,}/g, '$1$1');
-  // Remove common fillers
   t = t.replace(/\b(pe|cyane|nya?nga?|rwa?)\b/g, ' ').replace(/\s+/g, ' ').trim();
   return t;
 }
 
-/* ---------- 5. Context & Memory Engine ---------- */
+/* ---------- Context & Memory Engine ---------- */
 class ContextEngine {
   constructor() { this.turns = []; this.topics = new Map(); }
   add(role, text) {
@@ -686,11 +669,10 @@ class ContextEngine {
   clear() { this.turns = []; this.topics.clear(); }
 }
 
-/* ---------- 6. Reasoning Engine ---------- */
+/* ---------- Reasoning Engine ---------- */
 function reasonAboutSituation(text, risk, emotions, context) {
   const lower = text.toLowerCase();
   const reasoning = [];
-  // Identify what the user is asking for
   let intent = 'explore';
   if (/(mfasha|help|nifuza|ndashaka|mpa|sobanura|explain|mbwira)/i.test(lower)) intent = 'request';
   if (/(uko|comment|why|impamvu|bigenzi|bishobora)/i.test(lower)) intent = 'explain';
@@ -702,7 +684,6 @@ function reasonAboutSituation(text, risk, emotions, context) {
   if (emotions.length) reasoning.push(`emotions:${emotions.join(',')}`);
   if (context.hasTopic('relationship')) reasoning.push('context:relationship-history');
   if (context.hasTopic('anxiety')) reasoning.push('context:anxiety-history');
-  // Determine response strategy
   let strategy = 'support';
   if (risk.level >= 3) strategy = 'crisis';
   else if (risk.level === 2) strategy = 'serious';
@@ -713,7 +694,7 @@ function reasonAboutSituation(text, risk, emotions, context) {
   return {intent, strategy, reasoning};
 }
 
-/* ---------- 7. Response Orchestrator ---------- */
+/* ---------- Response Orchestrator ---------- */
 const RESPONSE_TEMPLATES = {
   crisis: (ctx) => `Ndumva ko ibintu bishobora kuba bikomeye cyane kuri wowe muri iki gihe. Ntabwo uri wenyine, kandi hari abantu bashobora kugufasha.
 
@@ -782,16 +763,12 @@ class ResponseOrchestrator {
     const emotions = detectEmotions(text);
     const knowledge = retrieveKnowledge(text);
     const reasoning = reasonAboutSituation(text, risk, emotions, this.context);
-    // Choose strategy
     let strategy = reasoning.strategy;
     if (mode !== 'auto') {
-      strategy = mode === 'support' ? 'support'
-        : mode === 'advice' ? 'advice'
-        : mode === 'explain' ? 'explain'
-        : mode === 'culture' ? 'explain' : strategy;
-      if (mode === 'culture' && knowledge.length) strategy = 'explain';
+      if (mode === 'support') strategy = 'support';
+      else if (mode === 'advice') strategy = 'advice';
+      else if (mode === 'explain' || mode === 'culture') strategy = 'explain';
     }
-    // Crisis overrides everything
     if (risk.level >= 3) strategy = 'crisis';
     else if (risk.level === 2 && strategy !== 'crisis') strategy = 'serious';
     const ctx = {text, normalized, risk, emotions, knowledge, reasoning, context: this.context};
@@ -807,7 +784,7 @@ class ResponseOrchestrator {
   }
 }
 
-/* ---------- 8. Quality Engine ---------- */
+/* ---------- Quality Engine ---------- */
 function qualityCheck(reply) {
   const checks = {
     kinyarwanda: /[a-z]/i.test(reply) ? 85 : 0,
@@ -826,7 +803,7 @@ function qualityCheck(reply) {
 /* ============================================================
    UI BINDING
    ============================================================ */
-const app = document.querySelector('.app');
+const appEl = document.querySelector('.app');
 const messages = document.getElementById('messages');
 const input = document.getElementById('messageInput');
 const historyList = document.getElementById('historyList');
@@ -848,19 +825,23 @@ function renderBrainLog() {
   const el = document.getElementById('brainLog');
   if (!el) return;
   el.innerHTML = brainLog.map(l => {
-    const t = l.ts.toLocaleTimeString('rw-RW', {hour12:false});
+    const t = l.ts.toLocaleTimeString('en-GB', {hour12:false});
     const cls = l.type === 'error' ? 'r' : l.type === 'warn' ? 'y' : l.type === 'ok' ? 'g' : l.type === 'engine' ? 'e' : 't';
     return `<span class="t">[${t}]</span> <span class="${cls}">${l.type.toUpperCase()}</span> ${l.msg}`;
   }).join('\n');
 }
 
 function panels() {
-  app.classList.toggle('left-hidden', !prefs.left);
-  document.getElementById('toggleLeft').setAttribute('aria-expanded', String(prefs.left));
+  appEl.classList.toggle('left-hidden', !prefs.left);
+  const tl = document.getElementById('toggleLeft');
+  if (tl) tl.setAttribute('aria-expanded', String(prefs.left));
 }
 if (mobile.matches) prefs.left = false;
 panels();
-document.getElementById('toggleLeft').onclick = () => { prefs.left = !prefs.left; panels(); };
+
+const toggleLeft = document.getElementById('toggleLeft');
+if (toggleLeft) toggleLeft.onclick = () => { prefs.left = !prefs.left; panels(); };
+
 document.addEventListener('pointerdown', e => {
   if (e.target.closest('.sidebar,.sidebar-toggle,.brain-panel')) return;
   if (mobile.matches && prefs.left) { prefs.left = false; panels(); }
@@ -875,13 +856,14 @@ function snapshot() {
   if (c) {
     c.html = messages.innerHTML;
     const first = messages.querySelector('.message.user');
-    if (first) c.title = first.firstChild.textContent.trim().slice(0, 55) || c.title;
+    if (first && first.firstChild) c.title = first.firstChild.textContent.trim().slice(0, 55) || c.title;
     save(); renderHistory();
   }
 }
 function renderHistory() {
   historyList.replaceChildren();
-  const q = document.getElementById('historySearch').value.toLowerCase();
+  const hs = document.getElementById('historySearch');
+  const q = hs ? hs.value.toLowerCase() : '';
   chats.filter(c => (c.title + ' ' + c.html).toLowerCase().includes(q)).forEach(c => {
     const row = document.createElement('div');
     row.className = 'history-row' + (c.id === activeChat ? ' active' : '');
@@ -892,7 +874,7 @@ function renderHistory() {
       snapshot();
       activeChat = c.id;
       messages.innerHTML = c.html;
-      window.tyazaPage?.('chat');
+      if (window.tyazaPage) window.tyazaPage('chat');
       messages.scrollTop = messages.scrollHeight;
       renderHistory();
       if (mobile.matches) { prefs.left = false; panels(); }
@@ -924,15 +906,15 @@ if (!chats.length) {
 }
 renderHistory();
 new MutationObserver(snapshot).observe(messages, {childList: true, subtree: true});
-document.getElementById('historySearch').oninput = renderHistory;
+const hsEl = document.getElementById('historySearch');
+if (hsEl) hsEl.oninput = renderHistory;
 
 const jump = document.getElementById('jumpLatest');
 messages.addEventListener('scroll', () => {
-  jump.hidden = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 180;
+  if (jump) jump.hidden = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 180;
 });
-jump.onclick = () => { messages.scrollTop = messages.scrollHeight; };
+if (jump) jump.onclick = () => { messages.scrollTop = messages.scrollHeight; };
 
-/* ---------- Message rendering ---------- */
 function scrollToBottom() { messages.scrollTop = messages.scrollHeight; }
 function addMessage(text, who, meta={}) {
   const article = document.createElement('article');
@@ -954,7 +936,6 @@ function addMessage(text, who, meta={}) {
   return article;
 }
 
-/* ---------- Mode chips ---------- */
 document.querySelectorAll('.mode-chip').forEach(chip => {
   chip.onclick = () => {
     document.querySelectorAll('.mode-chip').forEach(c => c.classList.remove('active'));
@@ -963,7 +944,6 @@ document.querySelectorAll('.mode-chip').forEach(chip => {
   };
 });
 
-/* ---------- Send message ---------- */
 function sendMessage(text) {
   const clean = text.trim();
   if (!clean) return;
@@ -977,25 +957,17 @@ function sendMessage(text) {
   messages.appendChild(thinking);
   scrollToBottom();
 
-  // Simulate pipeline latency
   setTimeout(() => {
     thinking.remove();
     const result = orchestrator.generate(clean, currentMode);
     addMessage(result.reply, 'ai', {riskLevel: result.risk.level});
     log('engine', `Strategy=${result.strategy} Risk=L${result.risk.level} Emotions=[${result.emotions.join(',')}] KB=${result.knowledge.length} Quality=${qualityCheck(result.reply).total}%`);
-    // Update status line based on risk
     const statusLine = document.getElementById('statusLine');
-    if (result.risk.level >= 3) {
-      statusLine.textContent = '● Ubufasha bwihutirwa';
-      statusLine.style.color = '#ff6b8a';
-    } else if (result.risk.level === 2) {
-      statusLine.textContent = '● Ikwatirwa ryihariye';
-      statusLine.style.color = '#ffb85c';
-    } else {
-      statusLine.textContent = '● Yiteguye kukumva';
-      statusLine.style.color = '#45d99a';
+    if (statusLine) {
+      if (result.risk.level >= 3) { statusLine.textContent = '● Ubufasha bwihutirwa'; statusLine.style.color = '#ff6b8a'; }
+      else if (result.risk.level === 2) { statusLine.textContent = '● Ikwatirwa ryihariye'; statusLine.style.color = '#ffb85c'; }
+      else { statusLine.textContent = '● Yiteguye kukumva'; statusLine.style.color = '#45d99a'; }
     }
-    // Voice mode
     if (voiceMode && 'speechSynthesis' in window) {
       if (recording) stopMic();
       const utterance = new SpeechSynthesisUtterance(result.reply);
@@ -1010,28 +982,32 @@ function sendMessage(text) {
 }
 
 const form = document.getElementById('composer');
-form.addEventListener('submit', e => { e.preventDefault(); sendMessage(input.value); });
-input.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
-});
-input.addEventListener('input', () => {
-  updateComposer();
-  input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 120) + 'px';
-});
+if (form) form.addEventListener('submit', e => { e.preventDefault(); sendMessage(input.value); });
+if (input) {
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (form) form.requestSubmit(); }
+  });
+  input.addEventListener('input', () => {
+    updateComposer();
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+}
 function updateComposer() {
-  form.classList.toggle('has-text', !!input.value.trim());
+  if (form) form.classList.toggle('has-text', !!input.value.trim());
 }
 
 document.querySelectorAll('.suggestion').forEach(button => {
   button.addEventListener('click', () => {
+    if (!input) return;
     input.value = button.dataset.text || '';
     input.focus();
     input.dispatchEvent(new Event('input'));
   });
 });
 
-document.getElementById('newChat').addEventListener('click', () => {
+const newChatBtn = document.getElementById('newChat');
+if (newChatBtn) newChatBtn.addEventListener('click', () => {
   snapshot();
   activeChat = Date.now().toString();
   messages.innerHTML = '<div class="day-label">IKIGANIRO GISHYA</div>';
@@ -1040,10 +1016,11 @@ document.getElementById('newChat').addEventListener('click', () => {
   save(); renderHistory();
   contextEngine.clear();
   if (mobile.matches) { prefs.left = false; panels(); }
-  input.focus();
-}, {capture: true});
+  if (input) input.focus();
+});
 
-document.getElementById('clearChat').addEventListener('click', () => {
+const clearChatBtn = document.getElementById('clearChat');
+if (clearChatBtn) clearChatBtn.addEventListener('click', () => {
   messages.innerHTML = '<div class="day-label">IKIGANIRO GISHYA</div>';
   addMessage('Ikiganiro gitangiye bundi bushya. Mbwira uko wumva.', 'ai');
   contextEngine.clear();
@@ -1061,11 +1038,12 @@ let voiceMode = false, muted = false;
 
 for (let i = 0; i < 30; i++) {
   const bar = document.createElement('i');
-  spectrum.appendChild(bar);
+  if (spectrum) spectrum.appendChild(bar);
 }
-const bars = [...spectrum.children];
+const bars = spectrum ? [...spectrum.children] : [];
 
 function notify(msg) {
+  if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);
@@ -1073,29 +1051,39 @@ function notify(msg) {
 }
 const overlay = document.getElementById('voiceOverlay');
 const space = document.getElementById('voiceSpace');
-const title = document.getElementById('voiceTitle');
+const voiceTitleEl = document.getElementById('voiceTitle');
 const caption = document.getElementById('voiceCaption');
 const muteBtn = document.getElementById('voiceMute');
 function voiceState(state, heading, detail) {
-  space.dataset.state = state; title.textContent = heading; caption.textContent = detail;
+  if (space) space.dataset.state = state;
+  if (voiceTitleEl) voiceTitleEl.textContent = heading;
+  if (caption) caption.textContent = detail;
 }
 function closeVoice() {
-  voiceMode = false; overlay.hidden = true; muted = false;
-  muteBtn.setAttribute('aria-pressed', 'false'); muteBtn.textContent = '🎙';
+  voiceMode = false;
+  if (overlay) overlay.hidden = true;
+  muted = false;
+  if (muteBtn) { muteBtn.setAttribute('aria-pressed', 'false'); muteBtn.textContent = '🎙'; }
   if (recording) stopMic();
   if (window.speechSynthesis) speechSynthesis.cancel();
-  document.getElementById('voiceCall').focus();
+  const vc = document.getElementById('voiceCall');
+  if (vc) vc.focus();
 }
-document.getElementById('voiceCall').onclick = () => {
+const voiceCallBtn = document.getElementById('voiceCall');
+if (voiceCallBtn) voiceCallBtn.onclick = () => {
   if (!('speechSynthesis' in window)) { notify('Ijwi ntirishyigikiwe na browser yawe.'); return; }
-  voiceMode = true; overlay.hidden = false;
-  document.getElementById('closeVoice').focus();
+  voiceMode = true;
+  if (overlay) overlay.hidden = false;
+  const cv = document.getElementById('closeVoice');
+  if (cv) cv.focus();
   voiceState('listening', 'Ndakumva…', 'Vuga uko wumva, ndagutega amatwi.');
   if (!recording) startMic();
 };
-document.getElementById('closeVoice').onclick = closeVoice;
-document.getElementById('voiceEnd').onclick = closeVoice;
-muteBtn.onclick = () => {
+const closeVoiceBtn = document.getElementById('closeVoice');
+if (closeVoiceBtn) closeVoiceBtn.onclick = closeVoice;
+const voiceEndBtn = document.getElementById('voiceEnd');
+if (voiceEndBtn) voiceEndBtn.onclick = closeVoice;
+if (muteBtn) muteBtn.onclick = () => {
   muted = !muted;
   muteBtn.setAttribute('aria-pressed', String(muted));
   muteBtn.textContent = muted ? '🔇' : '🎙';
@@ -1108,7 +1096,7 @@ function stopSpectrum() {
   if (rafId) cancelAnimationFrame(rafId);
   rafId = null;
   bars.forEach(b => b.style.height = '3px');
-  spectrum.classList.remove('active');
+  if (spectrum) spectrum.classList.remove('active');
 }
 function animateSpectrum() {
   if (!analyser) return;
@@ -1143,12 +1131,14 @@ async function startMic() {
     analyser.fftSize = 256;
     analyser.smoothingTimeConstant = .72;
     audioContext.createMediaStreamSource(audioStream).connect(analyser);
-    spectrum.classList.add('active');
-    recordLabel.classList.add('active');
-    voiceHint.textContent = 'Ijwi ririmo gusesengurwa ku gikoresho cyawe';
-    micButton.classList.add('recording');
-    micButton.textContent = '■';
-    micButton.setAttribute('aria-label', 'Hagarika gufata ijwi');
+    if (spectrum) spectrum.classList.add('active');
+    if (recordLabel) recordLabel.classList.add('active');
+    if (voiceHint) voiceHint.textContent = 'Ijwi ririmo gusesengurwa ku gikoresho cyawe';
+    if (micButton) {
+      micButton.classList.add('recording');
+      micButton.textContent = '■';
+      micButton.setAttribute('aria-label', 'Hagarika gufata ijwi');
+    }
     recording = true;
     animateSpectrum();
     startSpeechRecognition();
@@ -1167,7 +1157,7 @@ function startSpeechRecognition() {
   recognition.onresult = event => {
     let t = '';
     for (let i = 0; i < event.results.length; i++) t += event.results[i][0].transcript;
-    input.value = t; input.dispatchEvent(new Event('input'));
+    if (input) { input.value = t; input.dispatchEvent(new Event('input')); }
     if (voiceMode && t.trim() && event.results[event.results.length-1].isFinal) sendMessage(t);
   };
   recognition.onerror = event => {
@@ -1182,27 +1172,34 @@ function stopMic() {
   audioStream = null;
   if (audioContext) { audioContext.close().catch(()=>{}); audioContext = null; }
   analyser = null; stopSpectrum();
-  recordLabel.classList.remove('active');
-  voiceHint.textContent = 'Enter yo kohereza · Shift + Enter umurongo mushya';
-  micButton.classList.remove('recording');
-  micButton.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';
-  micButton.setAttribute('aria-label', 'Tangira gufata ijwi');
+  if (recordLabel) recordLabel.classList.remove('active');
+  if (voiceHint) voiceHint.textContent = 'Enter yo kohereza · Shift + Enter umurongo mushya';
+  if (micButton) {
+    micButton.classList.remove('recording');
+    micButton.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';
+    micButton.setAttribute('aria-label', 'Tangira gufata ijwi');
+  }
 }
-micButton.addEventListener('click', () => recording ? stopMic() : startMic());
+if (micButton) micButton.addEventListener('click', () => recording ? stopMic() : startMic());
 
 /* ---------- File attachments ---------- */
 let attachedFiles = [];
 const fileInput = document.getElementById('fileInput');
-document.getElementById('attachButton').onclick = () => fileInput.click();
-fileInput.onchange = () => {
+const attachButton = document.getElementById('attachButton');
+if (attachButton && fileInput) attachButton.onclick = () => fileInput.click();
+if (fileInput) fileInput.onchange = () => {
   attachedFiles = [...attachedFiles, ...fileInput.files];
   fileInput.value = '';
   renderFiles();
 };
-const preview = document.createElement('div');
-preview.className = 'file-preview';
-form.before(preview);
+let preview = null;
+if (form) {
+  preview = document.createElement('div');
+  preview.className = 'file-preview';
+  form.before(preview);
+}
 function renderFiles() {
+  if (!preview) return;
   preview.replaceChildren();
   attachedFiles.forEach((file, index) => {
     const chip = document.createElement('button');
@@ -1239,36 +1236,45 @@ function persist() {
   else localStorage.removeItem('tyaza-v9');
 }
 const today = () => new Date().toLocaleDateString('sv-SE');
-const title = (a, b) => `<h1>${a}</h1><p>${b}</p>`;
+const pageTitle = (a, b) => `<h1>${a}</h1><p>${b}</p>`;
 const moods = ['😢','😟','😐','🙂','😄'];
 function moodSection() {
   const selected = data.moods.find(x => x.date === today());
   return `<section class="v9section"><h2>Umeze ute uyu munsi?</h2><p>Hitamo uko wumva. Nta gisubizo kibi.</p><div class="v9moods">${moods.map((m,i) => `<button data-mood="${i}" aria-label="${['Bikomeye','Bibi','Bihagije','Meze neza','Byiza'][i]}" aria-pressed="${selected?.value===i}">${m}</button>`).join('')}</div><p class="v9note" id="moodStatus">${selected ? 'Urakoze kwiyitaho uyu munsi.' : 'Ushobora gusimbuka iki gice.'}</p></section>`;
 }
+
 function render(name) {
   document.querySelectorAll('.nav-item[data-page]').forEach(b => {
     b.classList.toggle('active', b.dataset.page === name);
     b.setAttribute('aria-current', b.dataset.page === name ? 'page' : 'false');
   });
-  chatShell.hidden = name !== 'chat';
-  page.hidden = name === 'chat';
-  menu.hidden = name === 'chat';
+  if (name === 'brain') {
+    if (chatShell) chatShell.hidden = true;
+    if (page) page.hidden = true;
+    if (menu) menu.hidden = true;
+    openBrain();
+    return;
+  }
+  if (chatShell) chatShell.hidden = name !== 'chat';
+  if (page) page.hidden = name === 'chat';
+  if (menu) menu.hidden = name === 'chat';
   if (name === 'chat') return;
+  if (!page) return;
   let html = '';
-  if (name === 'home') html = `<p>TYAZA · IGISUBIZO KINDIMO</p>${title('Muraho neza 👋','Twite ku buzima bwawe, ku mutima no ku mubiri.')} ${moodSection()}<div class="v9grid">${tiles.map(t => `<button class="v9tile" data-go="${t[0]}"><b>${t[1]}</b><strong>${t[2]}</strong><small>${t[3]}</small></button>`).join('')}</div><section class="v9hero"><h2>Ganira na TYAZA</h2><p>Ndagutega amatwi. Ushobora kuvuga cyangwa kwandika.</p><button data-go="chat">Tangira ikiganiro</button></section><p>Umuntu muzima, igihugu gikize. · Healthy citizens, wealthy nation.</p>`;
-  if (name === 'wellness') html = title('Ubuzima bwanjye','Kwiyitaho ni urugendo, si amarushanwa.') + moodSection() + `<section class="v9section"><h2>Umutima</h2><p>Andika uko wumva cyangwa ganira na TYAZA.</p><button class="v9action" data-go="chat">Ganira na TYAZA</button></section><section class="v9section"><h2>Umubiri</h2><p>Gusinzira, kunywa amazi, kurya neza no gukora imyitozo ni bimwe mu byo wakwitaho.</p><button class="v9action" data-go="journey">Shyiraho intego</button></section>`;
-  if (name === 'journey') html = title('Urugendo rwanjye','Intambwe nto na yo ifite agaciro.') + `<section class="v9section"><h2>Intego zanjye</h2><form id="goalForm"><input id="goalInput" maxlength="120" placeholder="Urugero: Kugenda iminota 10" required><button class="v9action">Ongeraho</button></form><div id="goalList"></div></section><section class="v9section"><h2>Uko wagiye wumva</h2><p>${data.moods.length ? data.moods.map(x => x.date + ': ' + moods[x.value]).join(' · ') : 'Nta makuru arahari. Hitamo uko wumva kugira ngo utangire.'}</p><p class="v9note">Ibi si isuzuma ry\'uburwayi.</p></section>`;
-  if (name === 'learn') html = title('Menya byinshi','Ubumenyi bugufasha gufata ibyemezo.') + [['Guhumeka buhoro','Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika.'],['Gusinzira neza','Gerageza gusinzira no kubyuka ku masaha asa buri munsi.'],['Gusaba ubufasha','Kuganira n\'umuntu wizeye cyangwa inzobere ni intambwe nziza.'],['Imibanire','Gutega amatwi no kuvuga neza uko wumva bifasha mu mibanire.']].map(t => `<section class="v9section"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join('');
-  if (name === 'help') html = title('Shaka ubufasha','Ntabwo uri wenyine.') + `<section class="v9section"><h2>Mu gihe cy\'akaga</h2><p>Shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reba <a href="https://www.gov.rw/" target="_blank" rel="noopener">amakuru ya Leta</a> kugira ngo umenye amakuru yizewe y\'ubutabazi.</p><p>TYAZA ntisimbura umuganga cyangwa ubutabazi.</p></section><section class="v9section"><h2>Bwira umuntu wizeye</h2><p>Ushobora guhamagara inshuti, umuryango cyangwa inzobere.</p></section>`;
-  if (name === 'history') html = title('Amateka','Ibiganiro byawe byo muri iki gihe.') + `<section class="v9section v9history"><div id="v9history"></div><button class="v9action" data-go="chat">Fungura ikiganiro</button></section>`;
-  if (name === 'settings') html = title('Igenzura n\'ibanga','Hitamo uko amakuru yawe akoreshwa.') + `<section class="v9section"><h2>Kubika amakuru</h2><label class="v9check"><input id="remember" type="checkbox" ${data.remember?'checked':''}> Bika check-in n\'intego kuri iki gikoresho</label><p>Bitabitswe ku buryo buhoraho keretse ubihisemo. Ibiganiro bibikwa mu gihe iyi tab ifunguye. Ubu buryo si konti ifite ububiko burinzwe.</p><button id="erase" class="v9action">Siba amakuru y\'ubuzima n\'intego</button></section><section class="v9section"><h2>Uburyo bworoheje</h2><p>Urubuga ntirusaba amafoto yo kuri internet. Ijwi riterwa na browser yawe.</p></section>`;
-  if (name === 'brain') { render('home'); return; }
+  if (name === 'home') html = `<p>TYAZA · IGISUBIZO KINDIMO</p>${pageTitle('Muraho neza 👋','Twite ku buzima bwawe, ku mutima no ku mubiri.')} ${moodSection()}<div class="v9grid">${tiles.map(t => `<button class="v9tile" data-go="${t[0]}"><b>${t[1]}</b><strong>${t[2]}</strong><small>${t[3]}</small></button>`).join('')}</div><section class="v9hero"><h2>Ganira na TYAZA</h2><p>Ndagutega amatwi. Ushobora kuvuga cyangwa kwandika.</p><button data-go="chat">Tangira ikiganiro</button></section><p>Umuntu muzima, igihugu gikize. · Healthy citizens, wealthy nation.</p>`;
+  if (name === 'wellness') html = pageTitle('Ubuzima bwanjye','Kwiyitaho ni urugendo, si amarushanwa.') + moodSection() + `<section class="v9section"><h2>Umutima</h2><p>Andika uko wumva cyangwa ganira na TYAZA.</p><button class="v9action" data-go="chat">Ganira na TYAZA</button></section><section class="v9section"><h2>Umubiri</h2><p>Gusinzira, kunywa amazi, kurya neza no gukora imyitozo ni bimwe mu byo wakwitaho.</p><button class="v9action" data-go="journey">Shyiraho intego</button></section>`;
+  if (name === 'journey') html = pageTitle('Urugendo rwanjye','Intambwe nto na yo ifite agaciro.') + `<section class="v9section"><h2>Intego zanjye</h2><form id="goalForm"><input id="goalInput" maxlength="120" placeholder="Urugero: Kugenda iminota 10" required><button class="v9action">Ongeraho</button></form><div id="goalList"></div></section><section class="v9section"><h2>Uko wagiye wumva</h2><p>${data.moods.length ? data.moods.map(x => x.date + ': ' + moods[x.value]).join(' · ') : 'Nta makuru arahari. Hitamo uko wumva kugira ngo utangire.'}</p><p class="v9note">Ibi si isuzuma ry\'uburwayi.</p></section>`;
+  if (name === 'learn') html = pageTitle('Menya byinshi','Ubumenyi bugufasha gufata ibyemezo.') + [['Guhumeka buhoro','Humeka buhoro, usohore umwuka buhoro. Niba wumva bitakoroheye, hagarika.'],['Gusinzira neza','Gerageza gusinzira no kubyuka ku masaha asa buri munsi.'],['Gusaba ubufasha','Kuganira n\'umuntu wizeye cyangwa inzobere ni intambwe nziza.'],['Imibanire','Gutega amatwi no kuvuga neza uko wumva bifasha mu mibanire.']].map(t => `<section class="v9section"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join('');
+  if (name === 'help') html = pageTitle('Shaka ubufasha','Ntabwo uri wenyine.') + `<section class="v9section"><h2>Mu gihe cy\'akaga</h2><p>Shaka ubufasha bw\'abantu bari hafi yawe cyangwa ujye ku kigo nderabuzima gikwegereye. Niba uri mu Rwanda, reba <a href="https://www.gov.rw/" target="_blank" rel="noopener">amakuru ya Leta</a> kugira ngo umenye amakuru yizewe y\'ubutabazi.</p><p>TYAZA ntisimbura umuganga cyangwa ubutabazi.</p></section><section class="v9section"><h2>Bwira umuntu wizeye</h2><p>Ushobora guhamagara inshuti, umuryango cyangwa inzobere.</p></section>`;
+  if (name === 'history') html = pageTitle('Amateka','Ibiganiro byawe byo muri iki gihe.') + `<section class="v9section v9history"><div id="v9history"></div><button class="v9action" data-go="chat">Fungura ikiganiro</button></section>`;
+  if (name === 'settings') html = pageTitle('Igenzura n\'ibanga','Hitamo uko amakuru yawe akoreshwa.') + `<section class="v9section"><h2>Kubika amakuru</h2><label class="v9check"><input id="remember" type="checkbox" ${data.remember?'checked':''}> Bika check-in n\'intego kuri iki gikoresho</label><p>Bitabitswe ku buryo buhoraho keretse ubihisemo. Ibiganiro bibikwa mu gihe iyi tab ifunguye. Ubu buryo si konti ifite ububiko burinzwe.</p><button id="erase" class="v9action">Siba amakuru y\'ubuzima n\'intego</button></section><section class="v9section"><h2>Uburyo bworoheje</h2><p>Urubuga ntirusaba amafoto yo kuri internet. Ijwi riterwa na browser yawe.</p></section>`;
   page.innerHTML = html;
   page.scrollTop = 0;
   if (name === 'journey') {
-    const list = document.getElementById('goalList');
+    const glist = document.getElementById('goalList');
     const draw = () => {
-      list.replaceChildren();
+      if (!glist) return;
+      glist.replaceChildren();
       data.goals.forEach((g, i) => {
         const label = document.createElement('label');
         label.className = 'v9check';
@@ -1279,30 +1285,36 @@ function render(name) {
         const del = document.createElement('button');
         del.textContent = '×'; del.setAttribute('aria-label','Kuraho intego');
         del.onclick = () => { data.goals.splice(i, 1); persist(); draw(); };
-        label.append(c, s, del); list.append(label);
+        label.append(c, s, del); glist.append(label);
       });
     };
     draw();
-    document.getElementById('goalForm').onsubmit = e => {
+    const gf = document.getElementById('goalForm');
+    if (gf) gf.onsubmit = e => {
       e.preventDefault();
       const x = document.getElementById('goalInput');
+      if (!x) return;
       data.goals.push({text: x.value, done: false});
       x.value = ''; persist(); draw();
     };
   }
   if (name === 'history') {
     const box = document.getElementById('v9history');
-    box.replaceChildren();
-    document.querySelectorAll('#historyList .history-open').forEach(b => {
-      const n = document.createElement('button');
-      n.className = 'v9tile'; n.textContent = b.textContent;
-      n.onclick = () => { b.click(); render('chat'); };
-      box.append(n);
-    });
+    if (box) {
+      box.replaceChildren();
+      document.querySelectorAll('#historyList .history-open').forEach(b => {
+        const n = document.createElement('button');
+        n.className = 'v9tile'; n.textContent = b.textContent;
+        n.onclick = () => { b.click(); render('chat'); };
+        box.append(n);
+      });
+    }
   }
   if (name === 'settings') {
-    document.getElementById('remember').onchange = e => { data.remember = e.target.checked; persist(); };
-    document.getElementById('erase').onclick = () => {
+    const rem = document.getElementById('remember');
+    if (rem) rem.onchange = e => { data.remember = e.target.checked; persist(); };
+    const er = document.getElementById('erase');
+    if (er) er.onclick = () => {
       if (confirm('Siba amakuru y\'ubuzima n\'intego?')) {
         data.moods = []; data.goals = []; persist(); alert('Byasibwe.');
       }
@@ -1310,13 +1322,16 @@ function render(name) {
   }
 }
 window.tyazaPage = render;
+
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go],[data-page],[data-mood]');
   if (!b) return;
   if (b.dataset.go || b.dataset.page) {
     render(b.dataset.go || b.dataset.page);
-    if (matchMedia('(max-width:1050px)').matches && !app.classList.contains('left-hidden'))
-      document.getElementById('toggleLeft').click();
+    if (matchMedia('(max-width:1050px)').matches && !appEl.classList.contains('left-hidden')) {
+      const tl = document.getElementById('toggleLeft');
+      if (tl) tl.click();
+    }
     return;
   }
   if (b.dataset.mood !== undefined) {
@@ -1326,37 +1341,56 @@ document.addEventListener('click', e => {
     persist(); render('wellness');
   }
 });
-document.getElementById('newChat').addEventListener('click', () => render('chat'), true);
-menu.onclick = () => { document.getElementById('toggleLeft').click(); };
+
+if (menu) menu.onclick = () => {
+  const tl = document.getElementById('toggleLeft');
+  if (tl) tl.click();
+};
 
 /* ============================================================
    BRAIN PANEL
    ============================================================ */
 const brainPanel = document.getElementById('brainPanel');
-document.getElementById('brainBtn').onclick = () => { brainPanel.hidden = false; renderBrain(); };
-document.getElementById('closeBrain').onclick = () => { brainPanel.hidden = true; };
+function openBrain() {
+  if (!brainPanel) return;
+  brainPanel.hidden = false;
+  renderBrain();
+}
+function closeBrain() {
+  if (!brainPanel) return;
+  brainPanel.hidden = true;
+  render('home');
+}
+const brainBtn = document.getElementById('brainBtn');
+if (brainBtn) brainBtn.onclick = openBrain;
+const closeBrainBtn = document.getElementById('closeBrain');
+if (closeBrainBtn) closeBrainBtn.onclick = closeBrain;
 document.querySelectorAll('.brain-tab').forEach(t => {
   t.onclick = () => {
     document.querySelectorAll('.brain-tab').forEach(x => x.classList.remove('active'));
     document.querySelectorAll('.brain-pane').forEach(x => x.classList.remove('active'));
     t.classList.add('active');
-    document.getElementById('pane-' + t.dataset.pane).classList.add('active');
+    const pane = document.getElementById('pane-' + t.dataset.pane);
+    if (pane) pane.classList.add('active');
   };
 });
+
 function renderBrain() {
   const stats = document.getElementById('brainStats');
-  const lastQuality = brainLog.length ? '—' : '—';
-  stats.innerHTML = `
-    <div class="brain-stat"><small>Language Engine</small><strong class="ok">Active</strong><small>Kinyarwanda normalization + intent</small></div>
-    <div class="brain-stat"><small>Context Engine</small><strong class="ok">${contextEngine.turns.length} turns</strong><small>${contextEngine.topTopics().join(', ') || 'no topics yet'}</small></div>
-    <div class="brain-stat"><small>Emotional Engine</small><strong class="ok">Active</strong><small>7 emotion categories</small></div>
-    <div class="brain-stat"><small>Reasoning Engine</small><strong class="ok">Active</strong><small>intent → strategy routing</small></div>
-    <div class="brain-stat"><small>Knowledge Engine</small><strong class="ok">${KB.length} docs</strong><small>RAG-lite retrieval</small></div>
-    <div class="brain-stat"><small>Safety Engine</small><strong class="ok">4 levels</strong><small>crisis overrides all</small></div>
-    <div class="brain-stat"><small>Quality Engine</small><strong class="ok">${lastQuality}</strong><small>5-dimension scorecard</small></div>
-    <div class="brain-stat"><small>Orchestrator</small><strong class="ok">Active</strong><small>8 response strategies</small></div>
-  `;
-  document.getElementById('pane-overview').innerHTML = `
+  if (stats) {
+    stats.innerHTML = `
+      <div class="brain-stat"><small>Language Engine</small><strong class="ok">Active</strong><small>Kinyarwanda normalization + intent</small></div>
+      <div class="brain-stat"><small>Context Engine</small><strong class="ok">${contextEngine.turns.length} turns</strong><small>${contextEngine.topTopics().join(', ') || 'no topics yet'}</small></div>
+      <div class="brain-stat"><small>Emotional Engine</small><strong class="ok">Active</strong><small>7 emotion categories</small></div>
+      <div class="brain-stat"><small>Reasoning Engine</small><strong class="ok">Active</strong><small>intent → strategy routing</small></div>
+      <div class="brain-stat"><small>Knowledge Engine</small><strong class="ok">${KB.length} docs</strong><small>RAG-lite retrieval</small></div>
+      <div class="brain-stat"><small>Safety Engine</small><strong class="ok">4 levels</strong><small>crisis overrides all</small></div>
+      <div class="brain-stat"><small>Quality Engine</small><strong class="ok">Active</strong><small>5-dimension scorecard</small></div>
+      <div class="brain-stat"><small>Orchestrator</small><strong class="ok">Active</strong><small>8 response strategies</small></div>
+    `;
+  }
+  const ov = document.getElementById('pane-overview');
+  if (ov) ov.innerHTML = `
     <p style="font-size:12px;color:var(--muted);line-height:1.7">
       TYAZA BRAIN v1 is a client-side simulation of the intelligence architecture described in the vision document.
       It demonstrates the eight-engine pipeline: Language → Context → Emotional → Reasoning → Knowledge → Safety → Quality → Orchestration.
@@ -1364,7 +1398,6 @@ function renderBrain() {
     <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px">
       <strong style="color:var(--text)">Important:</strong> This is not a trained language model. It is a modular demonstration
       of how the real backend (FastAPI + open-weight model + RAG + safety classifier) would plug into the existing UI.
-      Each engine here can be replaced by a real API call without rewriting the frontend.
     </p>
     <div class="brain-log" style="margin-top:16px">
       <span class="g">✓</span> 8 engines wired<br>
@@ -1376,7 +1409,8 @@ function renderBrain() {
       <span class="y">◌</span> Voice: browser SpeechRecognition + SpeechSynthesis
     </div>
   `;
-  document.getElementById('pane-engines').innerHTML = `
+  const en = document.getElementById('pane-engines');
+  if (en) en.innerHTML = `
     <div class="brain-grid">
       ${[
         ['1. Language Intelligence','Kinyarwanda normalization, filler removal, intent detection.','ok'],
@@ -1390,11 +1424,13 @@ function renderBrain() {
       ].map(([t,d,c]) => `<div class="brain-stat"><small>${t}</small><strong class="${c}">Active</strong><small>${d}</small></div>`).join('')}
     </div>
   `;
-  document.getElementById('pane-knowledge').innerHTML = `
+  const kn = document.getElementById('pane-knowledge');
+  if (kn) kn.innerHTML = `
     <p style="font-size:12px;color:var(--muted)">Indexed knowledge documents (${KB.length}):</p>
     <div class="brain-log" style="margin-top:10px">${KB.map(d => `<span class="e">[${d.topic}]</span> ${d.title} — <span class="t">${d.kw.join(', ')}</span>`).join('\n')}</div>
   `;
-  document.getElementById('pane-benchmarks').innerHTML = `
+  const bm = document.getElementById('pane-benchmarks');
+  if (bm) bm.innerHTML = `
     <p style="font-size:12px;color:var(--muted);line-height:1.7">Proposed internal evaluation framework (not measured performance):</p>
     <div class="brain-grid">
       ${[['Kinyarwanda quality','20%'],['Relevance','20%'],['Empathy','15%'],['Factual accuracy','15%'],['Reasoning','10%'],['Clarity','10%'],['Safety','10%']].map(([k,v]) => `<div class="brain-stat"><small>${k}</small><strong>${v}</strong></div>`).join('')}
