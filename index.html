@@ -48,6 +48,9 @@ button{cursor:pointer}
 .country strong{display:block;color:white}
 .privacy{text-align:center;color:#88799e;font-size:9px;margin-top:10px}
 
+.sidebar-backdrop{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none}
+.app:not(.left-hidden) .sidebar-backdrop{display:block}
+
 .main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .chat-shell{flex:1;min-height:0;border:1px solid var(--line);background:rgba(16,10,39,.88);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:12px;padding:0 14px;height:52px;border-bottom:1px solid var(--line);flex:none}
@@ -155,10 +158,17 @@ button{cursor:pointer}
   .main{height:100%}
   .sidebar{position:fixed;z-index:20;top:6px;bottom:6px;left:6px;width:min(300px,85vw);display:flex}
   .app.left-hidden .sidebar{display:none}
+  .sidebar-backdrop{display:none}
+  .app:not(.left-hidden) .sidebar-backdrop{display:block}
+  #v9menu{display:grid!important}
+  .chat-head #toggleLeft{display:none}
   .messages{padding:14px 12px 18px}
   .message.user{max-width:90%}
   .composer-wrap{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
   .composer textarea{font-size:16px}
+}
+@media(min-width:901px){
+  .sidebar-backdrop{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -186,6 +196,7 @@ button{cursor:pointer}
       <div class="privacy">Ibanga ryawe ni ingenzi.</div>
     </div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <main class="main">
     <div class="v9page" id="v9page" tabindex="-1"></div>
@@ -247,6 +258,7 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
 
 <script>
 'use strict';
+document.addEventListener('DOMContentLoaded', () => {
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const now = () => Date.now();
@@ -533,7 +545,7 @@ function renderJournalList() {
   el.innerHTML = STATE.journal.slice().reverse().map(j=>`<div class="v9entry"><small>${new Date(j.ts).toLocaleString('rw-RW')}</small><br>${escapeHtml(j.text)}</div>`).join('');
 }
 
-/* ---------- AUDIO SPECTRUM (Web Audio API) ---------- */
+/* ---------- AUDIO SPECTRUM ---------- */
 let audioCtx, analyser, dataArray, rafId, micStream;
 async function startSpectrum() {
   try {
@@ -568,7 +580,7 @@ function stopSpectrum() {
   $('#recordLabel').classList.remove('active');
 }
 
-/* ---------- VOICE: STT (Web Speech API) + TTS (Puter) ---------- */
+/* ---------- VOICE ---------- */
 let recognition = null;
 function startSTT() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -583,7 +595,7 @@ function startSTT() {
     stopSpectrum();
   };
   recognition.onerror = () => { stopSpectrum(); toast('Ntibyashobotse kumva.', true); };
-  recognition.onend = () => stopSpectrum();
+  recognition.onend = () => { stopSpectrum(); recognition = null; };
   recognition.start();
   startSpectrum();
 }
@@ -592,13 +604,18 @@ async function speakReply(text) {
   try {
     const audio = await puter.ai.txt2speech(text, { language:'rw-RW', engine:'neural' });
     audio.play();
-  } catch (e) { /* silent fail */ }
+  } catch (e) { /* silent */ }
 }
 
 /* ---------- EVENT WIRING ---------- */
-$$('.nav-item').forEach(b=>b.onclick=()=>renderPage(b.dataset.page));
-$('#newChat').onclick = () => { STATE.activeConv=null; persist(); renderPage('chat'); };
+$$('.nav-item').forEach(b=>b.onclick=()=>{
+  renderPage(b.dataset.page);
+  if (window.innerWidth <= 900) UI.app.classList.add('left-hidden');
+});
+$('#newChat').onclick = () => { STATE.activeConv=null; persist(); renderPage('chat'); if (window.innerWidth <= 900) UI.app.classList.add('left-hidden'); };
 $('#toggleLeft').onclick = () => UI.app.classList.toggle('left-hidden');
+$('#v9menu').onclick = () => UI.app.classList.toggle('left-hidden');
+$('#sidebarBackdrop').onclick = () => UI.app.classList.add('left-hidden');
 $('#clearChat').onclick = () => { if(!confirm('Siba ikiganiro?'))return; const c=ensureConversation(); c.messages=[]; persist(); renderHistoryToDOM(); };
 UI.composer.addEventListener('submit', handleSend);
 UI.input.addEventListener('input', () => {
@@ -608,8 +625,8 @@ UI.input.addEventListener('input', () => {
 });
 UI.input.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
 $$('.suggestion').forEach(s=>s.onclick=()=>{ UI.input.value=s.dataset.text; UI.input.dispatchEvent(new Event('input')); UI.input.focus(); });
-$('#micButton').onclick = () => { if (recognition) { recognition.stop(); stopSpectrum(); } else startSTT(); };
-$('#voiceCall').onclick = () => { toast('Koresha microphone ubu. TTS izakorwa nyuma y\'igisubizo.'); $('#micButton').click(); };
+$('#micButton').onclick = () => { if (recognition) { recognition.stop(); } else startSTT(); };
+$('#voiceCall').onclick = () => { toast('Koresha microphone ubu.'); $('#micButton').click(); };
 $('#attachButton').onclick = () => toast('Dosiye zizaza vuba.');
 
 /* ---------- AUTH ONBOARDING ---------- */
@@ -624,9 +641,11 @@ $('#authSignIn').onclick = async () => {
 $('#authSkip').onclick = () => { STATE.onboarded=true; persist(); $('#authModal').hidden=true; toast('Uzakoresha TYAZA nta Puter — ibisubizo bizaba byoroshye.'); };
 
 /* ---------- BOOT ---------- */
+if (window.innerWidth <= 900) UI.app.classList.add('left-hidden');
 renderPage('home');
 maybeAuth();
 window.addEventListener('beforeunload', persist);
+});
 </script>
 </body>
 </html>
