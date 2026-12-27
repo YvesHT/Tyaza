@@ -315,9 +315,6 @@ button{cursor:pointer}
 .modal-card .primary{background:var(--purple);color:white}
 .modal-card .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
-.onboard-card{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel);margin-top:18px}
-.onboard-card h2{font-size:22px;margin:0 0 10px}
-.onboard-card p{color:var(--muted);line-height:1.7;font-size:13px}
 .onboard-actions{display:flex;gap:10px;margin-top:20px;justify-content:space-between;flex-wrap:wrap}
 .onboard-actions button{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:11px 20px;font-weight:700;font-size:13px}
 .onboard-actions button.primary{background:var(--purple);color:#fff;border-color:transparent}
@@ -372,7 +369,6 @@ button{cursor:pointer}
   .offline-banner{top:8px;font-size:11px;padding:8px 14px}
   .install-banner{bottom:16px;flex-direction:column;align-items:stretch;gap:10px}
   .install-banner button{width:100%}
-  .onboard-card{padding:20px}
   .onboard-actions button{flex:1;text-align:center}
 }
 @media(min-width:901px){.sidebar-backdrop{display:none!important}}
@@ -477,8 +473,19 @@ button{cursor:pointer}
 </div>
 
 <script>
-'use strict';
+window.addEventListener('error', function(e){
+  var box = document.getElementById('fatalErrorBox');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'fatalErrorBox';
+    box.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:9999;padding:12px 16px;background:#2a0b14;border:1px solid #ff5c7a;border-radius:12px;color:#ffd5dd;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap';
+    document.body.appendChild(box);
+  }
+  box.textContent = 'JS Error: ' + (e.message || e.error) + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+'use strict';
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const now = () => Date.now();
@@ -1658,7 +1665,6 @@ async function sendMessage(text){
   UI.composer.classList.remove('has-text');
   autoResizeInput();
 
-  // Check offline
   if(!navigator.onLine){
     userMsg.pending = true;
     persist();
@@ -1676,7 +1682,6 @@ async function streamReply(conv, userMsg){
   UI.composer.classList.add('busy');
   updateStatus('thinking');
 
-  // Add thinking indicator
   const thinkingEl = document.createElement('div');
   thinkingEl.className = 'thinking';
   thinkingEl.innerHTML = `<div class="thinking-dots"><i></i><i></i><i></i></div><span>${t('status.thinking')}</span><button class="stop-btn">${t('msg.stop')}</button>`;
@@ -1712,7 +1717,6 @@ async function streamReply(conv, userMsg){
         assistantMsg.ts = now();
         conv.messages.push(assistantMsg);
         renderMessages();
-        // Create live element
         const live = document.createElement('div');
         live.className = 'message ai';
         live.innerHTML = `<div class="md"></div><div class="message-meta">${t('msg.bot')} · ${fmtTime(assistantMsg.ts)}</div>`;
@@ -1726,7 +1730,6 @@ async function streamReply(conv, userMsg){
     thinkingEl.remove();
 
     if(!fullText){
-      // Aborted or empty
       if(!assistantMsg.text){
         assistantMsg.text = t('err.rate');
         assistantMsg.ts = now();
@@ -1737,7 +1740,6 @@ async function streamReply(conv, userMsg){
       if(!assistantMsg.ts) assistantMsg.ts = now();
     }
 
-    // Safety crisis append
     const riskLevel = risk;
     if(riskLevel >= 3 && !assistantMsg.text.includes('112')){
       assistantMsg.text = assistantMsg.text + crisisAppend();
@@ -1745,7 +1747,6 @@ async function streamReply(conv, userMsg){
       assistantMsg.text = assistantMsg.text + crisisSoft();
     }
 
-    // Proverb augmentation (only for low risk)
     const emotions = detectEmotions(userMsg.text);
     if(riskLevel <= 1 && emotions.length && Math.random() < 0.25){
       const p = pickProverb(emotions[0]);
@@ -1795,14 +1796,12 @@ async function streamReply(conv, userMsg){
 async function regenerateLastAssistant(){
   const conv = getActiveConv();
   if(!conv) return;
-  // Find last user message and the assistant response after it
   let lastUserIdx = -1;
   for(let i = conv.messages.length-1; i >= 0; i--){
     if(conv.messages[i].role === 'user'){ lastUserIdx = i; break; }
   }
   if(lastUserIdx < 0) return;
   const userMsg = conv.messages[lastUserIdx];
-  // Remove everything after the user message
   conv.messages = conv.messages.slice(0, lastUserIdx + 1);
   persist();
   renderMessages();
@@ -1850,9 +1849,6 @@ function speak(text){
     window.speechSynthesis.speak(utter);
   }catch(e){}
 }
-function stopSpeak(){
-  try{ window.speechSynthesis.cancel(); }catch(e){}
-}
 
 /* ============================================================
    VOICE I/O (STT)
@@ -1882,7 +1878,6 @@ function initRecognition(){
   };
   r.onend = () => {
     recording = false;
-    UI.input.parentElement.classList.remove('busy');
     const micBtn = $('#micButton');
     if(micBtn) micBtn.classList.remove('recording');
     const recLabel = $('#recordLabel');
@@ -1982,7 +1977,6 @@ function renderPage(page){
   if(page === 'settings') return renderSettings();
 }
 
-/* ---- HOME ---- */
 function renderHome(){
   UI.page.innerHTML = `
     <h1>${t('home.title')}</h1>
@@ -2008,7 +2002,6 @@ function renderHome(){
   if(heroBtn) heroBtn.addEventListener('click', () => showPage('chat'));
 }
 
-/* ---- WELLNESS ---- */
 function renderWellness(){
   const moods = STATE.moods || [];
   const convs = STATE.conversations || [];
@@ -2020,7 +2013,6 @@ function renderWellness(){
     last30.push({ date: d, mood: found ? found.mood : null });
   }
   const dayNames = ['S','M','T','W','T','F','S'];
-  // Heatmap: 4 weeks
   const heatRows = [];
   for(let w = 3; w >= 0; w--){
     const row = [];
@@ -2033,9 +2025,8 @@ function renderWellness(){
     }
     heatRows.push(row);
   }
-  // Top words
   const wordCounts = {};
-  const stop = new Set(['na','ku','mu','ni','ya','wa','za','ca','cya','bya','ndi','ndi','ko','kuko','ariko','cyane','kandi','nka','uko','iki','icyo','ibyo','uri','njyewe','wowe','twe','bo','ariko','keretse','cyangwa','ngo','nyuma','mbere']);
+  const stop = new Set(['na','ku','mu','ni','ya','wa','za','ca','cya','bya','ndi','ko','kuko','ariko','cyane','kandi','nka','uko','iki','icyo','ibyo','uri','njyewe','wowe','twe','bo','keretse','cyangwa','ngo','nyuma','mbere']);
   convs.forEach(c => (c.messages||[]).forEach(m => {
     if(m.role !== 'user') return;
     (m.text||'').toLowerCase().split(/\W+/).forEach(w => {
@@ -2044,7 +2035,6 @@ function renderWellness(){
     });
   }));
   const topWords = Object.entries(wordCounts).sort((a,b)=>b[1]-a[1]).slice(0,14);
-  // Streak
   let streak = 0;
   for(let i = 0; i < 365; i++){
     const dt = new Date(); dt.setDate(dt.getDate() - i);
@@ -2052,7 +2042,6 @@ function renderWellness(){
     if(moods.some(m => dayKey(m.ts) === k)) streak++;
     else if(i > 0) break;
   }
-  const maxMood = Math.max(1, ...last30.map(x => x.mood || 0));
   const moodEmojis = ['😞','😔','😐','🙂','😊'];
 
   UI.page.innerHTML = `
@@ -2100,7 +2089,7 @@ function renderWellness(){
     <div class="v9section">
       <h2>${t('wellness.clinician')}</h2>
       <p class="v9note">${t('handoff.sub')}</p>
-      <button class="handoff-actions" id="openHandoff" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">${t('wellness.clinicianBtn')}</button>
+      <button id="openHandoff" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">${t('wellness.clinicianBtn')}</button>
     </div>
   `;
   $$('.v9moods button', UI.page).forEach(b => {
@@ -2118,7 +2107,6 @@ function renderWellness(){
   if(handoffBtn) handoffBtn.addEventListener('click', () => openHandoffModal());
 }
 
-/* ---- FLOWS ---- */
 let flowState = null;
 function renderFlows(){
   if(flowState){ return renderFlowStep(); }
@@ -2148,16 +2136,10 @@ function renderFlowStep(){
   const total = f.steps.length;
   if(f.step >= total){ return renderFlowDone(); }
   const s = f.steps[f.step];
-  const pct = Math.round((f.step / total) * 100);
   let title = '';
   let body = '';
-
   if(f.kind === 'ground'){
-    const prompts = {
-      see: t('flows.ground.see'), touch: t('flows.ground.touch'),
-      hear: t('flows.ground.hear'), smell: t('flows.ground.smell'),
-      taste: t('flows.ground.taste')
-    };
+    const prompts = { see: t('flows.ground.see'), touch: t('flows.ground.touch'), hear: t('flows.ground.hear'), smell: t('flows.ground.smell'), taste: t('flows.ground.taste') };
     title = prompts[s];
     body = `<textarea id="flowInput" placeholder="${t('flows.ground.promptPh')}"></textarea>`;
   } else if(f.kind === 'box'){
@@ -2172,7 +2154,6 @@ function renderFlowStep(){
     title = q[s];
     body = `<input id="flowInput" type="text" placeholder="${t('flows.thought.ph')}">`;
   }
-
   UI.page.innerHTML = `
     <div class="flow-shell">
       <div class="flow-progress">
@@ -2193,33 +2174,24 @@ function renderFlowStep(){
     </div>
   `;
   if(f.kind === 'box'){
-    runBoxBreathPhase(s);
+    const circle = $('#breathCircle');
+    if(circle){
+      if(s === 'in') circle.classList.add('inhale');
+      if(s === 'out'){ circle.classList.remove('inhale'); circle.classList.add('exhale'); }
+    }
   }
   const exitBtn = $('#flowExit'); if(exitBtn) exitBtn.addEventListener('click', () => { flowState = null; renderFlows(); });
   const backBtn = $('#flowBack'); if(backBtn) backBtn.addEventListener('click', () => { captureFlowInput(); flowState.step--; renderFlowStep(); });
-  const nextBtn = $('#flowNext'); if(nextBtn) nextBtn.addEventListener('click', () => {
-    captureFlowInput();
-    flowState.step++;
-    renderFlowStep();
-  });
-}
-function runBoxBreathPhase(phase){
-  const circle = $('#breathCircle');
-  if(!circle) return;
-  if(phase === 'in') circle.classList.add('inhale');
-  if(phase === 'out') circle.classList.remove('inhale'), circle.classList.add('exhale');
+  const nextBtn = $('#flowNext'); if(nextBtn) nextBtn.addEventListener('click', () => { captureFlowInput(); flowState.step++; renderFlowStep(); });
 }
 function captureFlowInput(){
   if(!flowState) return;
   const inp = $('#flowInput');
-  if(inp){
-    flowState.data[flowState.steps[flowState.step]] = inp.value;
-  }
+  if(inp) flowState.data[flowState.steps[flowState.step]] = inp.value;
 }
 function renderFlowDone(){
   const f = flowState;
   if(!f) return;
-  // Save flow to STATE.flows
   STATE.flows.push({ kind: f.kind, data: f.data, ts: now() });
   persist();
   UI.page.innerHTML = `
@@ -2234,10 +2206,8 @@ function renderFlowDone(){
       </div>
     </div>
   `;
-  const againBtn = $('#flowAgain');
-  if(againBtn) againBtn.addEventListener('click', () => { flowState = null; renderFlows(); });
-  const saveBtn = $('#flowSaveJournal');
-  if(saveBtn) saveBtn.addEventListener('click', () => {
+  const againBtn = $('#flowAgain'); if(againBtn) againBtn.addEventListener('click', () => { flowState = null; renderFlows(); });
+  const saveBtn = $('#flowSaveJournal'); if(saveBtn) saveBtn.addEventListener('click', () => {
     const summary = `[${f.kind}] ` + Object.entries(f.data).map(([k,v])=>`${k}: ${v}`).join(' · ');
     STATE.journal.push({ text: summary, ts: now() });
     persist();
@@ -2248,7 +2218,6 @@ function renderFlowDone(){
   toast(t('toast.flowComplete'));
 }
 
-/* ---- JOURNAL ---- */
 function renderJournal(){
   const entries = STATE.journal || [];
   UI.page.innerHTML = `
@@ -2277,7 +2246,6 @@ function renderJournal(){
   });
 }
 
-/* ---- PROVERBS ---- */
 function renderProverbs(){
   const random = pickProverb(['sadness','anxiety','hope','love','loneliness'][Math.floor(Math.random()*5)]);
   UI.page.innerHTML = `
@@ -2297,7 +2265,6 @@ function renderProverbs(){
   if(btn) btn.addEventListener('click', () => renderProverbs());
 }
 
-/* ---- SAFETY PLAN ---- */
 function renderPlan(){
   const p = STATE.safetyPlan || { signs:'', coping:'', distract:'', people:'', pro:'', env:'' };
   const fields = [
@@ -2327,9 +2294,7 @@ function renderPlan(){
   `;
   $('#planSave').addEventListener('click', () => {
     const plan = {};
-    $$('[data-plan-field]', UI.page).forEach(ta => {
-      plan[ta.dataset.planField] = ta.value;
-    });
+    $$('[data-plan-field]', UI.page).forEach(ta => { plan[ta.dataset.planField] = ta.value; });
     STATE.safetyPlan = plan;
     persist();
     toast(t('toast.planSaved'));
@@ -2341,7 +2306,6 @@ function renderPlan(){
   });
 }
 
-/* ---- MEMORY ---- */
 function renderMemory(){
   const mem = STATE.memory || [];
   UI.page.innerHTML = `
@@ -2381,7 +2345,6 @@ function renderMemory(){
   });
 }
 
-/* ---- HELP ---- */
 function renderHelp(){
   UI.page.innerHTML = `
     <h1>${t('help.title')}</h1>
@@ -2402,7 +2365,6 @@ function renderHelp(){
   `;
 }
 
-/* ---- SETTINGS ---- */
 function renderSettings(){
   UI.page.innerHTML = `
     <h1>${t('settings.title')}</h1>
@@ -2456,10 +2418,7 @@ function renderSettings(){
     else openAuthModal();
   });
   $$('.theme-btn', UI.page).forEach(b => {
-    b.addEventListener('click', () => {
-      applyTheme(b.dataset.theme);
-      renderSettings();
-    });
+    b.addEventListener('click', () => { applyTheme(b.dataset.theme); renderSettings(); });
   });
   $('#settingsExport').addEventListener('click', exportData);
   const importDrop = $('#importDrop');
@@ -2498,9 +2457,6 @@ function renderSettings(){
   renderSettingsExtras();
 }
 
-/* ============================================================
-   SETTINGS EXTRAS
-============================================================ */
 function renderSettingsExtras(){
   const wrap = $('#settingsExtras');
   if(!wrap) return;
@@ -2612,9 +2568,6 @@ function renderSettingsExtras(){
   }
 }
 
-/* ============================================================
-   EXPORT / IMPORT
-============================================================ */
 function exportData(){
   try{
     const blob = new Blob([JSON.stringify(STATE, null, 2)], {type:'application/json'});
@@ -2649,9 +2602,6 @@ function handleImportFile(file){
   reader.readAsText(file);
 }
 
-/* ============================================================
-   HANDOFF MODAL
-============================================================ */
 function openHandoffModal(){
   const convs = STATE.conversations || [];
   if(!convs.length){ toast(t('toast.handoffEmpty'), true); return; }
@@ -2762,9 +2712,6 @@ function buildHandoffReport(includeConvs, includeExcerpts){
   return lines.join('\n');
 }
 
-/* ============================================================
-   TESTS
-============================================================ */
 function runTests(){
   const results = [];
   const pass = (n) => results.push({ n, ok:true });
@@ -2849,9 +2796,6 @@ function runTests(){
   return results;
 }
 
-/* ============================================================
-   ONBOARDING
-============================================================ */
 const ONBOARD = {
   step: 0,
   steps: ['lang','name','consent','plan'],
@@ -2979,9 +2923,6 @@ const ONBOARD = {
   }
 };
 
-/* ============================================================
-   applyLang (must be defined before ONBOARD.open calls)
-============================================================ */
 function applyLang(lang){
   if(!LANGS.includes(lang)) lang='rw';
   LANG = lang;
@@ -3008,9 +2949,6 @@ function applyLang(lang){
   }
 }
 
-/* ============================================================
-   OFFLINE SYNC
-============================================================ */
 async function syncQueue(){
   if(!navigator.onLine) return;
   const items = await IDB.peekAll();
@@ -3019,7 +2957,6 @@ async function syncQueue(){
   let sent = 0;
   for(const item of items){
     try{
-      // Find conversation, mark message sent
       const conv = STATE.conversations.find(c => c.id === item.convId);
       if(conv){
         const pendingMsg = conv.messages.find(m => m.pending && m.text === item.text);
@@ -3027,7 +2964,7 @@ async function syncQueue(){
       }
       await IDB.dequeue(item.id);
       sent++;
-    }catch(e){ /* keep in queue */ }
+    }catch(e){}
   }
   persist();
   renderMessages();
@@ -3047,18 +2984,12 @@ function hideBanner(){
   if(UI.offlineBanner) UI.offlineBanner.classList.remove('show');
 }
 
-/* ============================================================
-   INPUT AUTO-RESIZE
-============================================================ */
 function autoResizeInput(){
   if(!UI.input) return;
   UI.input.style.height = 'auto';
   UI.input.style.height = Math.min(UI.input.scrollHeight, 120) + 'px';
 }
 
-/* ============================================================
-   PWA INSTALL
-============================================================ */
 function setupInstallPrompt(){
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -3084,21 +3015,15 @@ function setupInstallPrompt(){
   });
 }
 
-/* ============================================================
-   EVENT WIRING
-============================================================ */
 function wireEvents(){
-  // Nav
   $$('.nav-item').forEach(b => {
     b.addEventListener('click', () => showPage(b.dataset.page));
   });
-  // New chat
   UI.newChat.addEventListener('click', () => {
     newConversation();
     renderConvList();
     showPage('chat');
   });
-  // Sidebar toggle
   const toggleLeft = $('#toggleLeft');
   if(toggleLeft) toggleLeft.addEventListener('click', () => {
     UI.app.classList.toggle('left-hidden');
@@ -3107,7 +3032,6 @@ function wireEvents(){
   if(v9menu) v9menu.addEventListener('click', () => UI.app.classList.remove('left-hidden'));
   const backdrop = $('#sidebarBackdrop');
   if(backdrop) backdrop.addEventListener('click', () => UI.app.classList.add('left-hidden'));
-  // Composer
   UI.input.addEventListener('input', () => {
     UI.composer.classList.toggle('has-text', !!UI.input.value.trim());
     autoResizeInput();
@@ -3122,7 +3046,6 @@ function wireEvents(){
     e.preventDefault();
     sendMessage(UI.input.value);
   });
-  // Suggestions
   $$('.suggestion').forEach(s => {
     s.addEventListener('click', () => {
       const key = s.dataset.textKey + '.text';
@@ -3132,18 +3055,12 @@ function wireEvents(){
       UI.input.focus();
     });
   });
-  // Mic
   const micBtn = $('#micButton');
   if(micBtn) micBtn.addEventListener('click', toggleRecording);
-  // Voice call
   const vcBtn = $('#voiceCall');
-  if(vcBtn) vcBtn.addEventListener('click', () => {
-    toast(t('toast.attachSoon'));
-  });
-  // Attach
+  if(vcBtn) vcBtn.addEventListener('click', () => toast(t('toast.attachSoon')));
   const attBtn = $('#attachButton');
   if(attBtn) attBtn.addEventListener('click', () => toast(t('toast.attachSoon')));
-  // TTS toggle
   if(UI.ttsToggle) UI.ttsToggle.addEventListener('click', () => {
     ttsEnabled = !ttsEnabled;
     STATE.settings.tts = ttsEnabled;
@@ -3151,7 +3068,6 @@ function wireEvents(){
     UI.ttsToggle.setAttribute('aria-pressed', ttsEnabled ? 'true' : 'false');
     toast(ttsEnabled ? t('toast.ttsOn') : t('toast.ttsOff'));
   });
-  // Clear chat
   if(UI.clearChat) UI.clearChat.addEventListener('click', () => {
     if(!confirm(t('confirm.clear'))) return;
     const conv = getActiveConv();
@@ -3161,12 +3077,10 @@ function wireEvents(){
     renderConvList();
     toast(t('toast.cleared'));
   });
-  // Auth modal
   const authSkip = $('#authSkip');
   if(authSkip) authSkip.addEventListener('click', skipAuth);
   const authSign = $('#authSignIn');
   if(authSign) authSign.addEventListener('click', signInPuter);
-  // Online/offline
   window.addEventListener('online', () => {
     toast(t('toast.online'));
     updateStatus('ready');
@@ -3176,7 +3090,6 @@ function wireEvents(){
     toast(t('toast.offline'));
     updateStatus('offline');
   });
-  // Keyboard shortcut
   window.addEventListener('keydown', (e) => {
     if(e.key === 'Escape'){
       if(UI.authModal && !UI.authModal.hidden) closeAuthModal();
@@ -3184,9 +3097,6 @@ function wireEvents(){
   });
 }
 
-/* ============================================================
-   BOOT
-============================================================ */
 function boot(){
   applyTheme(STATE.settings.theme || 'dark');
   applyFontSize(STATE.settings.fontSize || 'md');
@@ -3207,7 +3117,6 @@ function boot(){
   }
 }
 boot();
-
 });
 </script>
 </body>
