@@ -7,12 +7,19 @@
 <meta name="description" content="TYAZA — Igisubizo kindimo. Umufasha w'ubuzima bwo mu mutwe mu Kinyarwanda nyakuri.">
 <title>TYAZA — Igisubizo kindimo</title>
 
-<!-- Favicon & Home Screen Icons -->
-<link rel="icon" type="image/png" href="tyaza-icon.png">
-<link rel="apple-touch-icon" href="tyaza-icon.png">
+<!-- Favicon: force browsers to use tyaza-icon.png -->
+<link rel="icon" type="image/png" sizes="512x512" href="tyaza-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tyaza-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="tyaza-icon.png">
+<link rel="shortcut icon" type="image/png" href="tyaza-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="tyaza-icon.png">
+<link rel="mask-icon" href="tyaza-icon.png" color="#8d38ff">
+<link rel="manifest" href="manifest.json">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TYAZA">
+<meta name="application-name" content="TYAZA">
 
 <script src="https://js.puter.com/v2/"></script>
 <style>
@@ -43,19 +50,18 @@ button{cursor:pointer}
 .sidebar{border:1px solid var(--line);background:rgba(16,10,39,.9);border-radius:var(--radius);padding:18px 13px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
 .brand{text-align:center;padding:4px 8px 8px}
 
-/* Logo fit — transparent PNG, no box, no stretch */
+/* Logo — only tyaza-icon.png, transparent, no box, no stretch */
 .brand-mark{
   width:64px;height:64px;margin:0 auto 8px;
   display:grid;place-items:center;
   background:transparent;
   border:0;
-  box-shadow:0 0 28px rgba(141,56,255,.45);
-  border-radius:18px;
+  box-shadow:none;
   overflow:visible;
 }
 .brand-mark img{
   width:100%;height:100%;object-fit:contain;display:block;
-  filter:drop-shadow(0 4px 14px rgba(141,56,255,.45));
+  filter:drop-shadow(0 4px 16px rgba(141,56,255,.5));
 }
 
 .brand-name{font-size:22px;font-weight:900;letter-spacing:2px}
@@ -80,7 +86,7 @@ button{cursor:pointer}
 .chat-head{display:flex;align-items:center;gap:12px;padding:0 14px;height:52px;border-bottom:1px solid var(--line);flex:none}
 .assistant-status{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 
-/* Chat header icon fit */
+/* Chat header icon — only tyaza-icon.png */
 .status-mark{
   width:34px;height:34px;flex:none;
   display:grid;place-items:center;
@@ -170,7 +176,7 @@ button{cursor:pointer}
 .v9breath.inhale{transform:scale(1.25)}
 .v9breath.exhale{transform:scale(.85)}
 
-/* Home hero logo */
+/* Home hero icon (only tyaza-icon.png) */
 .home-logo-wrap{
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   padding:18px 20px;border:1px solid var(--line);border-radius:18px;
@@ -178,7 +184,7 @@ button{cursor:pointer}
   margin:16px 0 8px;
 }
 .home-logo-wrap img{
-  width:96px;height:96px;object-fit:contain;display:block;flex:none;
+  width:84px;height:84px;object-fit:contain;display:block;flex:none;
   filter:drop-shadow(0 8px 24px rgba(141,56,255,.5));
 }
 .home-logo-wrap .hl-txt strong{display:block;font-size:22px;font-weight:900;letter-spacing:.5px}
@@ -231,7 +237,7 @@ button{cursor:pointer}
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-mark">
-        <img src="tyaza-icon.png" alt="TYAZA Logo" onerror="this.style.display='none';this.parentNode.textContent='T';this.parentNode.style.background='linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9)';this.parentNode.style.fontSize='38px';this.parentNode.style.fontWeight='950'">
+        <img src="tyaza-icon.png" alt="TYAZA Logo">
       </div>
       <div><div class="brand-name">TYAZA</div><div class="brand-tag">Igisubizo kindimo</div></div>
     </div>
@@ -262,7 +268,7 @@ button{cursor:pointer}
         <button class="icon-btn" id="toggleLeft" aria-label="Urutonde">☰</button>
         <div class="assistant-status">
           <div class="status-mark">
-            <img src="tyaza-icon.png" alt="TYAZA" onerror="this.style.display='none';this.parentNode.textContent='T';this.parentNode.style.background='linear-gradient(145deg,#e44cff,#8d38ff)';this.parentNode.style.fontWeight='900'">
+            <img src="tyaza-icon.png" alt="TYAZA">
           </div>
           <div><strong>TYAZA</strong><small id="statusLine">● Yiteguye kukumva</small></div>
         </div>
@@ -307,7 +313,7 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
 
 <div class="modal" id="authModal" hidden>
   <div class="modal-card">
-    <img class="modal-logo" src="tyaza-icon.png" alt="TYAZA" onerror="this.style.display='none'">
+    <img class="modal-logo" src="tyaza-icon.png" alt="TYAZA">
     <h2>Murakaza neza kuri TYAZA</h2>
     <p>TYAZA ikoresha Puter. Ubutumwa bwawe bujya kuri Google Gemini. Nta API key ikenewe — ariko ukeneye konti ya Puter.</p>
     <div class="modal-actions">
@@ -542,8 +548,7 @@ async function handleSend(e) {
 const PAGES = {
   home: () => `
     <div class="home-logo-wrap">
-      <img src="tyaza-logo.png" alt="TYAZA — Igisubizo kindimo"
-           onerror="this.style.display='none'">
+      <img src="tyaza-icon.png" alt="TYAZA — Igisubizo kindimo">
       <div class="hl-txt">
         <strong>TYAZA</strong>
         <small>Igisubizo kindimo · Umufasha w'ubuzima bwo mu mutwe</small>
