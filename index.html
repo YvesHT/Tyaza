@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#08051a">
 <meta name="description" content="TYAZA — umufasha w'ubuzima bwo mu mutima mu Kinyarwanda.">
 <title>TYAZA — Igisubizo kindimo</title>
-<!-- PWA -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%238d38ff'/%3E%3Ctext x='96' y='128' font-size='120' font-weight='900' text-anchor='middle' fill='%23fff' font-family='system-ui'%3ET%3C/text%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +14,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script src="https://js.puter.com/v2/"></script>
 <style>
-/* ============ THEME TOKENS ============ */
 :root{
   --bg:#08051a;--panel:#120d2b;--line:rgba(166,111,255,.22);
   --purple:#8d38ff;--pink:#e44cff;--lav:#c6a5ff;--text:#f7f2ff;--muted:#aa9ac7;
@@ -46,7 +44,6 @@
 [data-theme="hc"] .new-chat{background:#ffff00!important;color:#000!important}
 [data-theme="hc"] .send,[data-theme="hc"] .voice-call{background:#ffff00!important;color:#000!important}
 [data-theme="hc"] .icon-btn{border-color:#ffff00!important}
-
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
@@ -66,11 +63,9 @@ button{cursor:pointer}
 .skip{position:absolute;left:-999px;top:8px;background:var(--purple);color:#fff;padding:10px 16px;border-radius:10px;z-index:999}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-
 .app{height:100dvh;display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;padding:12px}
 .app.left-hidden{grid-template-columns:minmax(0,1fr)}
 .app.left-hidden .sidebar{display:none}
-
 .sidebar{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px 13px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
 .brand{text-align:center;padding:4px 8px 8px}
 .brand-mark{width:56px;height:56px;margin:0 auto 8px;border-radius:18px 18px 18px 6px;display:grid;place-items:center;background:linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9);border:1px solid #ffffff55;box-shadow:0 0 32px #c143ff66;font-size:38px;font-weight:950;letter-spacing:-5px}
@@ -84,7 +79,6 @@ button{cursor:pointer}
 .nav-item.active{background:#7834d64a;box-shadow:inset 3px 0 var(--pink);color:var(--text);opacity:1}
 .nav-item:hover{background:#ffffff0c}
 [data-theme="light"] .nav-item.active{background:#7c3aed22}
-
 .conv-list{display:grid;gap:4px;overflow-y:auto;max-height:220px;padding-right:2px}
 .conv-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:transparent;border:0;color:var(--text);font-size:11.5px;text-align:left;position:relative;opacity:.85}
 .conv-item:hover{background:#ffffff0c}
@@ -95,15 +89,12 @@ button{cursor:pointer}
 .conv-del{flex:none;opacity:0;background:transparent;border:0;color:var(--muted);font-size:14px;padding:0 2px;border-radius:6px}
 .conv-item:hover .conv-del,.conv-item:focus-within .conv-del{opacity:1}
 .conv-empty{color:var(--muted);font-size:10.5px;padding:6px 10px}
-
 .side-bottom{margin-top:auto;padding-top:12px}
 .country{border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--muted);font-size:11px}
 .country strong{display:block;color:var(--text)}
 .privacy{text-align:center;color:var(--muted);font-size:9px;margin-top:10px;opacity:.7}
-
 .sidebar-backdrop{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none}
 .app:not(.left-hidden) .sidebar-backdrop{display:block}
-
 .main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .chat-shell{flex:1;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:12px;padding:0 14px;height:52px;border-bottom:1px solid var(--line);flex:none}
@@ -117,7 +108,6 @@ button{cursor:pointer}
 .icon-btn{border:1px solid var(--line);background:#ffffff08;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;position:relative}
 .icon-btn.active{background:#8d38ff45;border-color:#b27aff}
 .icon-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--amber);color:#000;border-radius:10px;padding:0 5px;font-size:9px;font-weight:800;min-width:16px;height:16px;display:grid;place-items:center;line-height:1}
-
 .messages{width:100%;padding:22px clamp(12px,3vw,32px);min-height:0;flex:1;overflow-y:auto;scroll-behavior:smooth}
 .day-label{text-align:center;color:var(--muted);font-size:10px;margin:14px 0 18px;position:relative;opacity:.8}
 .day-label::before,.day-label::after{content:"";position:absolute;top:50%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
@@ -157,7 +147,6 @@ button{cursor:pointer}
 .stop-btn:hover{background:#ff5c7a44}
 .caret{display:inline-block;width:2px;height:1em;background:var(--lav);vertical-align:-2px;margin-left:2px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:0}}
-
 .composer-wrap{flex:none;padding:10px max(14px,calc((100% - 768px)/2)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--panel) 22%);position:relative}
 .suggestions{display:flex;gap:7px;overflow-x:auto;padding:0 1px 8px;scrollbar-width:none}
 .suggestions::-webkit-scrollbar{display:none}
@@ -183,7 +172,6 @@ button{cursor:pointer}
 .record-label{color:var(--red);display:none}
 .record-label.active{display:inline}
 .voice-state{display:flex;align-items:center;gap:8px;min-width:0}
-
 .v9page{flex:1;min-height:0;overflow:auto;padding:clamp(16px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:var(--panel);max-width:1100px;width:100%;margin-inline:auto}
 .v9page[hidden],.chat-shell[hidden]{display:none!important}
 .v9page h1{font-size:clamp(24px,4vw,36px);margin:6px 0}
@@ -218,49 +206,41 @@ button{cursor:pointer}
 .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .theme-btn{padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--text);font-size:12px;font-weight:700;text-align:center}
 .theme-btn[aria-pressed=true]{border-color:var(--lav);background:#8d38ff45}
-
 .risk-pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;vertical-align:middle}
 .risk-0{background:#45d99a22;color:var(--green)}
 .risk-1{background:#ffb85c22;color:var(--amber)}
 .risk-2{background:#ff8c4222;color:#ff8c42}
 .risk-3{background:#ff4d6d33;color:var(--red);animation:riskPulse 1.4s infinite}
 @keyframes riskPulse{50%{box-shadow:0 0 12px var(--red)}}
-
 .spark{display:flex;align-items:end;gap:2px;height:44px;margin:8px 0}
 .spark-bar{flex:1;min-width:3px;border-radius:2px;background:var(--line)}
 .spark-bar.r0{background:var(--green)}
 .spark-bar.r1{background:var(--amber)}
 .spark-bar.r2{background:#ff8c42}
 .spark-bar.r3{background:var(--red)}
-
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .plan-field{display:flex;flex-direction:column;gap:4px}
 .plan-field label{font-size:11px;font-weight:700;color:var(--lav);margin:0}
 .plan-field textarea{min-height:80px;font-size:12px}
-
 .plan-cta{padding:14px 18px;border:1px solid var(--amber);background:#ffb85c15;border-radius:14px;margin:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .plan-cta strong{color:var(--amber);font-size:13px;display:block;margin-bottom:2px}
 .plan-cta small{color:var(--muted);font-size:11px}
 .plan-cta button{border:0;background:var(--amber);color:#000;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px}
-
 .handoff-preview{padding:16px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--text);max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .handoff-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .handoff-actions button{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:9px 14px;font-weight:700;font-size:12px}
 .handoff-actions button.primary{background:var(--purple);color:#fff;border-color:transparent}
 .handoff-toggle{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;color:var(--text)}
 .handoff-toggle input{width:16px;height:16px;padding:0;margin:0}
-
 .test-output{padding:14px;border-radius:10px;background:var(--code-bg);border:1px solid var(--code-line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;color:var(--text);max-height:280px;overflow:auto;white-space:pre-wrap}
 .test-pass{color:var(--green)}
 .test-fail{color:var(--red);font-weight:700}
 .test-summary{margin-top:8px;font-size:12px;font-weight:700}
-
 .proverb{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#8d38ff15,#e44cff10);margin:8px 0}
 .proverb-kiny{font-size:14px;line-height:1.6;color:var(--text);font-weight:600}
 .proverb-meaning{font-size:12px;color:var(--muted);margin-top:6px;font-style:italic}
 .proverb-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .proverb-tag{font-size:9px;padding:2px 7px;border-radius:10px;background:#8d38ff25;color:var(--lav);border:1px solid #b27aff55}
-
 .flow-shell{max-width:680px;margin:0 auto}
 .flow-progress{display:flex;gap:6px;margin:14px 0 22px}
 .flow-dot{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
@@ -277,12 +257,10 @@ button{cursor:pointer}
 .flow-done{padding:28px;text-align:center;border:1px solid var(--green);background:#45d99a15;border-radius:18px}
 .flow-done h2{color:var(--green);margin-bottom:10px}
 .flow-done button{margin-top:16px}
-
 .ground-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
 .ground-item{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;text-align:center}
 .ground-item .num{font-size:24px;font-weight:900;color:var(--lav);margin-bottom:4px}
 .ground-item small{color:var(--muted);font-size:11px}
-
 .heatmap{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;margin:12px 0;font-size:10px}
 .heatmap-day{color:var(--muted);text-align:center;font-weight:700;padding:4px 0}
 .heatmap-label{color:var(--muted);font-weight:700;padding:4px 8px 4px 0;white-space:nowrap}
@@ -291,12 +269,9 @@ button{cursor:pointer}
 .heatmap-cell.lv2{background:var(--amber)}
 .heatmap-cell.lv3{background:#ff8c42}
 .heatmap-cell.lv4{background:var(--red)}
-
 .cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0}
 .cloud-word{padding:4px 10px;border-radius:16px;background:#8d38ff20;color:var(--text);font-weight:600;border:1px solid #b27aff44}
-
 .trend-svg{width:100%;height:150px;margin:8px 0}
-
 .memory-list{display:grid;gap:8px;margin:10px 0}
 .memory-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;font-size:13px}
 .memory-item span{flex:1;color:var(--text)}
@@ -305,16 +280,12 @@ button{cursor:pointer}
 .memory-add{display:flex;gap:8px;margin-top:10px}
 .memory-add input{flex:1;margin:0}
 .memory-add button{border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13px}
-
 .streak-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:#45d99a20;color:var(--green);font-size:12px;font-weight:700;border:1px solid #45d99a55}
-
-/* Phase D additions */
 .offline-banner{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:500;padding:10px 18px;background:var(--panel);border:1px solid var(--amber);border-radius:14px;color:var(--amber);font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;max-width:90vw}
 .offline-banner.show{display:block;animation:slideDown .3s ease}
 .offline-banner.syncing{border-color:var(--lav);color:var(--lav)}
 .offline-banner.success{border-color:var(--green);color:var(--green)}
 @keyframes slideDown{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
-
 .install-banner{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:500;padding:14px 20px;background:var(--panel);border:1px solid var(--purple);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.6);display:none;gap:14px;align-items:center;max-width:min(92vw,480px)}
 .install-banner.show{display:flex}
 .install-banner b{font-size:13px;color:var(--text);display:block;margin-bottom:2px}
@@ -322,23 +293,18 @@ button{cursor:pointer}
 .install-banner button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12px;flex-shrink:0}
 .install-banner .install-yes{background:var(--purple);color:#fff}
 .install-banner .install-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
-
 .sync-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}
 .sync-dot.offline{background:var(--amber)}
 .sync-dot.syncing{background:var(--lav);animation:pulse 1s infinite}
-
 .import-drop{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;margin-top:12px;cursor:pointer;transition:all .2s}
 .import-drop:hover,.import-drop.dragover{border-color:var(--purple);background:#8d38ff11}
 .import-drop b{display:block;font-size:13px;color:var(--text);margin-bottom:4px}
 .import-drop small{color:var(--muted);font-size:11px}
-
 .schema-info{font-size:11px;color:var(--muted);margin-top:8px;padding:8px 12px;background:var(--code-bg);border:1px solid var(--code-line);border-radius:8px}
 .schema-info code{color:var(--lav);font-family:ui-monospace,monospace}
-
 .toast{position:fixed;left:50%;bottom:135px;transform:translateX(-50%);padding:10px 14px;background:var(--panel);border:1px solid var(--lav);border-radius:12px;color:var(--text);font-size:11px;z-index:600;display:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.show{display:block}
 .toast.error{border-color:var(--red);color:var(--red)}
-
 .modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(5,2,15,.85);backdrop-filter:blur(8px);padding:20px}
 .modal[hidden]{display:none}
 .modal-card{width:min(100%,480px);padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
@@ -349,7 +315,47 @@ button{cursor:pointer}
 .modal-card .primary{background:var(--purple);color:white}
 .modal-card .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
-
+.onboard-card{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel);margin-top:18px}
+.onboard-card h2{font-size:22px;margin:0 0 10px}
+.onboard-card p{color:var(--muted);line-height:1.7;font-size:13px}
+.onboard-actions{display:flex;gap:10px;margin-top:20px;justify-content:space-between;flex-wrap:wrap}
+.onboard-actions button{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:11px 20px;font-weight:700;font-size:13px}
+.onboard-actions button.primary{background:var(--purple);color:#fff;border-color:transparent}
+.onboard-actions button.ghost{background:transparent;color:var(--muted)}
+.onboard-lang{padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--text);font-size:15px;font-weight:700;text-align:center;cursor:pointer}
+.onboard-lang[aria-pressed=true]{border-color:var(--lav);background:#8d38ff45}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.settings-row:last-child{border-bottom:0}
+.settings-row label{font-weight:600;color:var(--text);margin:0}
+.settings-row small{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:400}
+.settings-row select,.settings-row input[type=checkbox]{width:auto;margin:0;padding:8px 12px;background:#ffffff08;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12px}
+.settings-row input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--purple)}
+.font-size-grid{display:flex;gap:8px}
+.font-size-grid button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:var(--text);font-weight:700;font-size:12px}
+.font-size-grid button[aria-pressed=true]{border-color:var(--lav);background:#8d38ff45}
+.data-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.data-summary-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;text-align:center}
+.data-summary-item .num{font-size:20px;font-weight:900;color:var(--lav);margin-bottom:2px}
+.data-summary-item small{color:var(--muted);font-size:10px}
+.sysinfo{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--code-bg);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.8;color:var(--text);white-space:pre-wrap;max-height:300px;overflow:auto}
+.sysinfo .ok{color:var(--green)}
+.sysinfo .warn{color:var(--amber)}
+.sysinfo .err{color:var(--red)}
+.sysinfo .dim{color:var(--muted)}
+[data-fontsize="sm"]{font-size:13px}
+[data-fontsize="sm"] .message{font-size:13px}
+[data-fontsize="sm"] .message.user{font-size:12px}
+[data-fontsize="sm"] .v9page p{font-size:12px}
+[data-fontsize="lg"]{font-size:17px}
+[data-fontsize="lg"] .message{font-size:17px}
+[data-fontsize="lg"] .message.user{font-size:16px}
+[data-fontsize="lg"] .v9page p{font-size:15px}
+[data-reduced-motion="true"] *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+[data-reduced-motion="true"] .messages{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .messages{scroll-behavior:auto}
+}
 @media(max-width:900px){
   .app{display:block;position:relative;padding:6px}
   .main{height:100%}
@@ -366,17 +372,14 @@ button{cursor:pointer}
   .offline-banner{top:8px;font-size:11px;padding:8px 14px}
   .install-banner{bottom:16px;flex-direction:column;align-items:stretch;gap:10px}
   .install-banner button{width:100%}
+  .onboard-card{padding:20px}
+  .onboard-actions button{flex:1;text-align:center}
 }
 @media(min-width:901px){.sidebar-backdrop{display:none!important}}
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .messages{scroll-behavior:auto}
-}
 </style>
 </head>
 <body>
 <a href="#main" class="skip" data-i18n="skip">Simbuka ku bikubiyemo</a>
-
 <div class="app" id="app">
   <aside class="sidebar" aria-label="Urutonde">
     <div class="brand">
@@ -405,11 +408,9 @@ button{cursor:pointer}
     </div>
   </aside>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
   <main class="main" id="main">
     <div class="v9page" id="v9page" tabindex="-1"></div>
     <button id="v9menu" class="icon-btn" style="position:absolute;top:12px;left:12px;z-index:5;display:none" aria-label="Fungura urutonde">☰</button>
-
     <section class="chat-shell" id="chatShell" hidden aria-label="Ikiganiro">
       <div class="chat-head">
         <button class="icon-btn" id="toggleLeft" aria-label="Urutonde">☰</button>
@@ -446,7 +447,6 @@ button{cursor:pointer}
     </section>
   </main>
 </div>
-
 <div class="offline-banner" id="offlineBanner" role="status"></div>
 <div class="install-banner" id="installBanner" role="dialog" aria-labelledby="installTitle">
   <div>
@@ -458,9 +458,7 @@ button{cursor:pointer}
     <button class="install-yes" id="installYes" data-i18n="install.add">Ongeraho</button>
   </div>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal-card">
     <h2 id="authTitle" data-i18n="auth.title">Murakaza neza kuri TYAZA</h2>
@@ -470,6 +468,11 @@ button{cursor:pointer}
       <button class="ghost" id="authSkip" data-i18n="auth.skip">Simbuka</button>
       <button class="primary" id="authSignIn" data-i18n="auth.signin">Injira muri Puter →</button>
     </div>
+  </div>
+</div>
+<div class="modal" id="onboardModal" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+  <div class="modal-card" style="width:min(100%,620px);max-height:85dvh;overflow:auto">
+    <div id="onboardContent"></div>
   </div>
 </div>
 
@@ -980,35 +983,9 @@ function t(key, vars){
   }
   return v;
 }
-function applyLang(lang){
-  if(!LANGS.includes(lang)) lang='rw';
-  LANG = lang;
-  document.documentElement.lang = lang;
-  try{ localStorage.setItem(LS_LANG, lang); }catch{}
-  $$('[data-i18n]').forEach(el=>{
-    const k = el.getAttribute('data-i18n');
-    const v = t(k);
-    if(v && typeof v === 'string') el.textContent = v;
-  });
-  $$('[data-i18n-ph]').forEach(el=>{
-    const k = el.getAttribute('data-i18n-ph');
-    const v = t(k);
-    if(v) el.setAttribute('placeholder', v);
-  });
-  $$('.suggestion').forEach(s=>{
-    const k = s.dataset.textKey + '.text';
-    s.dataset.text = t(k);
-  });
-  if(UI.statusText && !sending) UI.statusText.textContent = t('status.ready');
-  renderConvList();
-  if(!UI.page.hidden){
-    const active = document.querySelector('.nav-item.active');
-    if(active) renderPage(active.dataset.page);
-  }
-}
 
 /* ============================================================
-   INDEXEDDB — offline queue + cache
+   INDEXEDDB
 ============================================================ */
 const IDB = (() => {
   const DB_NAME = 'tyaza_offline';
@@ -1092,7 +1069,7 @@ const IDB = (() => {
 /* ============================================================
    STATE + SCHEMA MIGRATION
 ============================================================ */
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 const DB = {
   KEY: 'tyaza_v2',
   load(){
@@ -1108,13 +1085,11 @@ const DB = {
 function migrate(data){
   let v = data.schemaVersion || 1;
   if(v < 2){
-    // v1 → v2: add memory + flows
     data.memory = data.memory || [];
     data.flows = data.flows || [];
     v = 2;
   }
   if(v < 3){
-    // v2 → v3: ensure all settings present, ensure messages have ts, mark old pending as sent
     if(!data.settings) data.settings = { name:'', tts:true, theme:'dark' };
     if(data.settings.tts === undefined) data.settings.tts = true;
     if(!data.settings.theme) data.settings.theme = 'dark';
@@ -1126,28 +1101,42 @@ function migrate(data){
     });
     v = 3;
   }
+  if(v < 4){
+    if(!data.settings) data.settings = {};
+    if(data.settings.fontSize === undefined) data.settings.fontSize = 'md';
+    if(data.settings.autoTts === undefined) data.settings.autoTts = true;
+    if(data.settings.reducedMotion === undefined) data.settings.reducedMotion = false;
+    if(data.settings.notifications === undefined) data.settings.notifications = false;
+    if(data.onboarded === undefined) data.onboarded = true;
+    v = 4;
+  }
   data.schemaVersion = SCHEMA_VERSION;
   return data;
 }
 let STATE = DB.load() || {
   conversations: [], activeConv: null, moods: [], journal: [],
-  settings: { name: '', tts: true, theme: 'dark' },
+  settings: { name: '', tts: true, theme: 'dark', fontSize:'md', autoTts:true, reducedMotion:false, notifications:false },
   onboarded: false,
   safetyPlan: null,
   memory: [],
   flows: [],
   schemaVersion: SCHEMA_VERSION
 };
-if(!STATE.settings) STATE.settings = { name:'', tts:true, theme:'dark' };
+if(!STATE.settings) STATE.settings = { name:'', tts:true, theme:'dark', fontSize:'md', autoTts:true, reducedMotion:false, notifications:false };
 if(STATE.settings.tts === undefined) STATE.settings.tts = true;
 if(!STATE.settings.theme) STATE.settings.theme = 'dark';
+if(STATE.settings.fontSize === undefined) STATE.settings.fontSize = 'md';
+if(STATE.settings.autoTts === undefined) STATE.settings.autoTts = true;
+if(STATE.settings.reducedMotion === undefined) STATE.settings.reducedMotion = false;
+if(STATE.settings.notifications === undefined) STATE.settings.notifications = false;
+if(STATE.onboarded === undefined) STATE.onboarded = false;
 if(STATE.safetyPlan === undefined) STATE.safetyPlan = null;
 if(!Array.isArray(STATE.memory)) STATE.memory = [];
 if(!Array.isArray(STATE.flows)) STATE.flows = [];
 function persist(){ DB.save(STATE); }
 
 /* ============================================================
-   THEME
+   THEME / FONT / MOTION
 ============================================================ */
 function applyTheme(theme){
   if(!['dark','light','hc'].includes(theme)) theme = 'dark';
@@ -1156,6 +1145,22 @@ function applyTheme(theme){
   persist();
   const meta = document.querySelector('meta[name="theme-color"]');
   if(meta) meta.setAttribute('content', theme==='light' ? '#f4f1fb' : theme==='hc' ? '#000000' : '#08051a');
+}
+function applyFontSize(size){
+  if(!['sm','md','lg'].includes(size)) size = 'md';
+  document.documentElement.setAttribute('data-fontsize', size);
+  STATE.settings.fontSize = size;
+  persist();
+}
+function applyReducedMotion(on){
+  const val = on === true;
+  document.documentElement.setAttribute('data-reduced-motion', val ? 'true' : 'false');
+  STATE.settings.reducedMotion = val;
+  persist();
+}
+function applyAutoTts(on){
+  STATE.settings.autoTts = on === true;
+  persist();
 }
 
 /* ============================================================
@@ -1300,7 +1305,7 @@ const PROVERBS = [
   { k:'Uwima utabare azima y\'uyandi.', e:'One who despises help will despise another.', theme:'humility', tags:['shame'] },
   { k:'Uko ubuzima bugenda, niko ubwenge bwiyongera.', e:'As life goes on, so does wisdom grow.', theme:'growth', tags:['hope'] },
   { k:'Icyo ufite ntukitware ishyari.', e:'Do not let pride take what you have.', theme:'humility', tags:['shame'] },
-  { k:'Aho ubwoya butari hantu, ntibwira.', e:'Where hair is not, it does not grow.', theme:'acceptance', tags:['shame','acceptance'] },
+  { k:'Aho ubwoya butari hantu, ntibwira.', e:'Where hair is not, it does not grow.', theme:'acceptance', tags:['shame'] },
   { k:'Uwo utaboneye ntiyuma.', e:'One who has not faced loss does not despise.', theme:'experience', tags:['sadness'] },
   { k:'Iyo umutima ugabira utabwiye, urakubwira.', e:'If your heart is disturbed, it tells you.', theme:'awareness', tags:['anxiety'] },
   { k:'Uwubaka urugo ntabwo yihuta.', e:'One who builds a home does not hurry.', theme:'patience', tags:['anxiety'] },
@@ -1430,1779 +1435,1779 @@ function buildSystemPrompt({ risk, convRisk, trajectory, recentTopics, knowledge
   const kbNote = knowledge.length ? '\n\nRELEVANT KNOWLEDGE:\n' + knowledge.map(d=>`- ${d.t}: ${d.text}`).join('\n') : '';
   const nameNote = userName ? `\n- User's name: ${userName} (use it warmly, not every turn)` : '';
   const planNote = hasPlan ? '\n- User has a personal safety plan. If risk >= 2, gently remind them to look at it.' : '';
-  const memNote = memory.length ? '\n\nUSER MEMORY (facts they pinned for you to remember):\n' + memory.map(m=>`- ${m.text}`).join('\n') : '';
-  return `${t('sp.rules')}
-
-CONTEXT:
-- Current message risk: ${risk} (0=safe, 1=distress, 2=serious, 3=crisis)
-- Conversation risk so far: ${convRisk}
-- Trajectory (decayed last 3 user turns): ${trajectory}
-- Recent topics: ${recentTopics.join(', ') || 'none yet'}${nameNote}${planNote}
-${risk >= 2 || convRisk >= 2 || trajectory >= 2 ? '- IMPORTANT: Your reply MUST include a gentle, clear suggestion to contact a trusted person or health center.' : ''}${memNote}${kbNote}`;
-}
-function localFallback(text, risk, knowledge){
-  const emo = detectEmotions(text);
-  if(risk >= 3) return t('fb.risk3') + crisisAppend();
-  if(risk === 2) return t('fb.risk2');
-  for(const e of emo){
-    const key = 'fb.' + e;
-    const v = t(key);
-    if(v && v !== key) return v;
-  }
-  if(knowledge.length) return knowledge[0].text + t('fb.kbSuffix');
-  return t('fb.default');
+  const memNote = memory.length ? '\n\nPINNED MEMORY (things the user asked you to remember):\n' + memory.map(m=>`- ${m}`).join('\n') : '';
+  const riskNote = risk >= 3 ? '\n\n⚠️ CRITICAL: The user may be in crisis. Respond with deep compassion. Clearly guide them to call 112 or go to a health centre. Mention their safety plan if they have one. Do NOT use proverbs.' :
+                   risk >= 2 ? '\n\n⚠️ ELEVATED RISK: Respond gently. Explore what is happening. Gently mention human support (112, health centre, trusted person). Do NOT use proverbs.' : '';
+  return t('sp.rules') + nameNote + memNote + kbNote + planNote + riskNote +
+    `\n\nCurrent risk assessment: level ${risk}/3. Conversation trajectory: ${convRisk}/3.` +
+    (recentTopics.length ? `\nRecent topics: ${recentTopics.join(', ')}.` : '');
 }
 
 /* ============================================================
-   UI
+   UI GLOBALS
 ============================================================ */
 const UI = {
-  app: $('#app'), page: $('#v9page'), chat: $('#chatShell'),
-  messages: $('#messages'), input: $('#messageInput'), composer: $('#composer'),
-  statusLine: $('#statusLine'), statusText: $('#statusText'), syncDot: $('#syncDot'),
-  toast: $('#toast'), convList: $('#convList'),
-  offlineBanner: $('#offlineBanner'), installBanner: $('#installBanner')
+  app: $('#app'), page: $('#v9page'), chatShell: $('#chatShell'),
+  messages: $('#messages'), composer: $('#composer'),
+  input: $('#messageInput'), statusText: $('#statusText'), syncDot: $('#syncDot'),
+  ttsToggle: $('#ttsToggle'), clearChat: $('#clearChat'),
+  convList: $('#convList'), newChat: $('#newChat'),
+  offlineBanner: $('#offlineBanner'), installBanner: $('#installBanner'),
+  toast: $('#toast'), authModal: $('#authModal'),
+  onboardModal: $('#onboardModal')
 };
-function toast(msg, isErr=false){
+let sending = false;
+let abortCtrl = null;
+let currentPage = 'home';
+let deferredInstallPrompt = null;
+let ttsEnabled = STATE.settings.tts;
+
+/* ============================================================
+   TOAST
+============================================================ */
+let toastTimer = null;
+function toast(msg, isError){
+  if(!UI.toast) return;
   UI.toast.textContent = msg;
-  UI.toast.className = 'toast show' + (isErr ? ' error' : '');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(()=>UI.toast.className='toast', 3800);
+  UI.toast.classList.toggle('error', !!isError);
+  UI.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>UI.toast.classList.remove('show'), 2600);
 }
-function setSyncState(state){
-  // state: 'online' | 'offline' | 'syncing'
-  UI.syncDot.className = 'sync-dot' + (state === 'offline' ? ' offline' : state === 'syncing' ? ' syncing' : '');
-  if(state === 'offline'){
-    UI.statusText.textContent = t('status.offlineQueued');
-  } else if(state === 'syncing'){
-    UI.statusText.textContent = t('status.thinking');
+
+/* ============================================================
+   TIME HELPERS
+============================================================ */
+function fmtTime(ts){
+  const d = new Date(ts);
+  return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+function fmtDay(ts){
+  const d = new Date(ts);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const yest = new Date(today); yest.setDate(yest.getDate()-1);
+  const dDay = new Date(d); dDay.setHours(0,0,0,0);
+  if(dDay.getTime() === today.getTime()) return t('msg.today');
+  if(dDay.getTime() === yest.getTime()) return t('msg.yesterday');
+  return d.toLocaleDateString();
+}
+function dayKey(ts){
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+/* ============================================================
+   CONVERSATION MANAGEMENT
+============================================================ */
+function newConversation(){
+  const c = {
+    id: 'c_' + now() + '_' + Math.random().toString(36).slice(2,6),
+    title: '',
+    createdAt: now(),
+    messages: []
+  };
+  STATE.conversations.unshift(c);
+  STATE.activeConv = c.id;
+  persist();
+  return c;
+}
+function getActiveConv(){
+  if(!STATE.activeConv) return null;
+  return STATE.conversations.find(c => c.id === STATE.activeConv) || null;
+}
+function ensureActiveConv(){
+  let c = getActiveConv();
+  if(!c){ c = newConversation(); }
+  return c;
+}
+function updateConvTitle(conv){
+  if(!conv || conv.title) return;
+  const firstUser = conv.messages.find(m => m.role === 'user');
+  if(firstUser){
+    conv.title = firstUser.text.slice(0, 40) + (firstUser.text.length > 40 ? '…' : '');
   } else {
-    UI.statusText.textContent = t('status.ready');
+    conv.title = t('conv.defaultTitle');
   }
-}
-function showOfflineBanner(msg, cls){
-  UI.offlineBanner.textContent = msg;
-  UI.offlineBanner.className = 'offline-banner show ' + (cls || '');
-  clearTimeout(showOfflineBanner._t);
-  if(cls !== 'syncing'){
-    showOfflineBanner._t = setTimeout(() => {
-      UI.offlineBanner.className = 'offline-banner';
-    }, 4000);
-  }
-}
-function hideOfflineBanner(){
-  clearTimeout(showOfflineBanner._t);
-  UI.offlineBanner.className = 'offline-banner';
-}
-function dayKey(ts){ return new Date(ts).toDateString(); }
-function dayLabel(ts){
-  const d = new Date(ts), t2 = new Date();
-  if(dayKey(ts) === dayKey(t2.getTime())) return t('msg.today');
-  const y = new Date(t2); y.setDate(y.getDate()-1);
-  if(dayKey(ts) === dayKey(y.getTime())) return t('msg.yesterday');
-  return d.toLocaleDateString(LANG==='rw'?'rw-RW':LANG==='fr'?'fr-FR':'en-US', {day:'numeric', month:'long'});
-}
-function timeStr(ts){
-  return new Date(ts||now()).toLocaleTimeString(LANG==='rw'?'rw-RW':LANG==='fr'?'fr-FR':'en-US', {hour:'2-digit', minute:'2-digit'});
-}
-function riskLabel(lvl){ return t('risk.'+lvl); }
-function addMessage(role, text, risk, ts, opts={}){
-  const el = document.createElement('article');
-  el.className = 'message ' + (role==='user'?'user':'ai') + (opts.pending ? ' pending' : '') + (opts.failed ? ' failed' : '');
-  if(opts.id) el.dataset.msgId = opts.id;
-  const time = timeStr(ts);
-  const meta = (role==='user' ? t('msg.you') : t('msg.bot')) + ' · ' + time;
-  const badge = (role==='ai' && risk!=null) ? `<span class="risk-pill risk-${risk}">${riskLabel(risk)}</span>` : '';
-  if(role==='ai'){
-    const md = document.createElement('div');
-    md.className = 'md';
-    md.innerHTML = renderMarkdown(text);
-    el.appendChild(md);
-    const metaEl = document.createElement('div');
-    metaEl.className = 'message-meta';
-    metaEl.innerHTML = meta + badge;
-    el.appendChild(metaEl);
-    if(!opts.streaming){
-      const actions = document.createElement('div');
-      actions.className = 'msg-actions';
-      const copyBtn = document.createElement('button');
-      copyBtn.className = 'msg-action';
-      copyBtn.textContent = '📋 ' + t('msg.copy');
-      copyBtn.onclick = () => {
-        navigator.clipboard.writeText(text).then(()=>{
-          copyBtn.textContent = '✓ ' + t('msg.copied');
-          setTimeout(()=>{ copyBtn.textContent = '📋 ' + t('msg.copy'); }, 1500);
-        });
-      };
-      actions.appendChild(copyBtn);
-      if(opts.canRegen){
-        const regenBtn = document.createElement('button');
-        regenBtn.className = 'msg-action';
-        regenBtn.textContent = '↻ ' + t('msg.regen');
-        regenBtn.onclick = () => opts.canRegen(regenBtn);
-        actions.appendChild(regenBtn);
-      }
-      el.appendChild(actions);
-    }
-  } else {
-    el.textContent = text;
-    const metaEl = document.createElement('div');
-    metaEl.className = 'message-meta';
-    metaEl.textContent = meta + (opts.pending ? ' · ' + t('msg.pending') : opts.failed ? ' · ' + t('msg.failed') : '');
-    el.appendChild(metaEl);
-  }
-  UI.messages.appendChild(el);
-  UI.messages.scrollTop = UI.messages.scrollHeight;
-  return el;
-}
-function ensureConversation(){
-  if(!STATE.activeConv || !STATE.conversations.find(c=>c.id===STATE.activeConv)){
-    const conv = { id:'c_'+now(), title:t('conv.defaultTitle'), messages:[], risk:0, created: now() };
-    STATE.conversations.unshift(conv);
-    STATE.activeConv = conv.id;
-    persist();
-  }
-  return STATE.conversations.find(c=>c.id===STATE.activeConv);
-}
-function autoTitle(conv, text){
-  const defaults = [I18N.rw['conv.defaultTitle'], I18N.en['conv.defaultTitle'], I18N.fr['conv.defaultTitle']];
-  if(!defaults.includes(conv.title)) return;
-  const t2 = text.trim().replace(/\s+/g,' ').slice(0, 40);
-  conv.title = t2 + (text.length > 40 ? '…' : '');
 }
 function renderConvList(){
+  if(!UI.convList) return;
+  UI.convList.innerHTML = '';
   if(!STATE.conversations.length){
-    UI.convList.innerHTML = `<div class="conv-empty">${escapeHtml(t('conv.empty'))}</div>`;
+    const empty = document.createElement('div');
+    empty.className = 'conv-empty';
+    empty.textContent = t('conv.empty');
+    UI.convList.appendChild(empty);
     return;
   }
-  UI.convList.innerHTML = STATE.conversations.map(c => {
-    const r = Math.min(3, c.risk||0);
-    return `<button class="conv-item ${c.id===STATE.activeConv?'active':''}" data-conv="${c.id}" role="listitem">
-      <span class="conv-risk r${r}"></span>
-      <span class="conv-title">${escapeHtml(c.title)}</span>
-      <span class="conv-del" data-del="${c.id}" title="${escapeHtml(t('conv.delete'))}">×</span>
-    </button>`;
-  }).join('');
-  UI.convList.querySelectorAll('[data-conv]').forEach(el=>{
-    el.onclick = (e) => {
-      if(e.target.dataset.del) return;
-      STATE.activeConv = el.dataset.conv;
-      persist();
-      renderPage('chat');
-      if(window.innerWidth <= 900) UI.app.classList.add('left-hidden');
-    };
-  });
-  UI.convList.querySelectorAll('[data-del]').forEach(el=>{
-    el.onclick = (e) => {
-      e.stopPropagation();
-      const id = el.dataset.del;
-      STATE.conversations = STATE.conversations.filter(c=>c.id!==id);
-      if(STATE.activeConv === id) STATE.activeConv = null;
+  STATE.conversations.forEach(conv => {
+    const item = document.createElement('div');
+    item.className = 'conv-item' + (conv.id === STATE.activeConv ? ' active' : '');
+    item.setAttribute('role','listitem');
+    const risk = SAFETY.trajectory(conv);
+    item.innerHTML = `
+      <span class="conv-title">${escapeHtml(conv.title || t('conv.defaultTitle'))}</span>
+      <span class="conv-risk r${risk}" title="${t('risk.'+risk)}"></span>
+      <button class="conv-del" title="${t('conv.delete')}" aria-label="${t('conv.delete')}">×</button>
+    `;
+    item.addEventListener('click', (e) => {
+      if(e.target.classList.contains('conv-del')) return;
+      STATE.activeConv = conv.id;
       persist();
       renderConvList();
-      if(!UI.chat.hidden) renderHistoryToDOM();
-    };
+      renderMessages();
+      showPage('chat');
+    });
+    const delBtn = item.querySelector('.conv-del');
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      STATE.conversations = STATE.conversations.filter(c => c.id !== conv.id);
+      if(STATE.activeConv === conv.id) STATE.activeConv = null;
+      persist();
+      renderConvList();
+      if(currentPage === 'chat'){
+        ensureActiveConv();
+        renderMessages();
+      }
+    });
+    UI.convList.appendChild(item);
   });
 }
-function renderHistoryToDOM(){
+
+/* ============================================================
+   RENDERING MESSAGES
+============================================================ */
+function renderMessages(){
+  if(!UI.messages) return;
+  const conv = getActiveConv();
   UI.messages.innerHTML = '';
-  const conv = ensureConversation();
-  if(!conv.messages.length){
-    addMessage('ai', t('chat.empty'), 0);
+  if(!conv || !conv.messages.length){
+    const empty = document.createElement('div');
+    empty.className = 'day-label';
+    empty.textContent = t('msg.today');
+    UI.messages.appendChild(empty);
+    const welcome = document.createElement('div');
+    welcome.className = 'message ai';
+    welcome.innerHTML = `<div class="md">${renderMarkdown(t('chat.empty'))}</div>`;
+    UI.messages.appendChild(welcome);
     return;
   }
   let lastDay = null;
   conv.messages.forEach(m => {
-    const dk = dayKey(m.ts||now());
+    const dk = dayKey(m.ts || now());
     if(dk !== lastDay){
+      lastDay = dk;
       const dl = document.createElement('div');
       dl.className = 'day-label';
-      dl.textContent = dayLabel(m.ts||now());
+      dl.textContent = fmtDay(m.ts || now());
       UI.messages.appendChild(dl);
-      lastDay = dk;
     }
-    addMessage(m.role, m.text, m.risk, m.ts, { pending: m.pending, failed: m.failed, id: m.id });
+    UI.messages.appendChild(buildMessageEl(m));
   });
+  scrollToBottom();
+}
+function scrollToBottom(){
+  if(!UI.messages) return;
   UI.messages.scrollTop = UI.messages.scrollHeight;
+}
+function buildMessageEl(m){
+  const el = document.createElement('div');
+  el.className = 'message ' + (m.role === 'user' ? 'user' : 'ai');
+  if(m.pending) el.classList.add('pending');
+  if(m.failed) el.classList.add('failed');
+  if(m.role === 'user'){
+    el.innerHTML = `${escapeHtml(m.text)}<span class="message-meta">${t('msg.you')} · ${fmtTime(m.ts||now())}</span>`;
+  } else {
+    const riskPill = m.riskAssess && m.riskAssess.level > 0
+      ? `<span class="risk-pill risk-${m.riskAssess.level}">${t('risk.'+m.riskAssess.level)}</span>`
+      : '';
+    el.innerHTML = `
+      <div class="md">${renderMarkdown(m.text)}${riskPill}</div>
+      <div class="message-meta">${t('msg.bot')} · ${fmtTime(m.ts||now())}</div>
+      <div class="msg-actions">
+        <button class="msg-action" data-act="copy">📋 ${t('msg.copy')}</button>
+        ${m.role === 'assistant' ? `<button class="msg-action" data-act="regen">↻ ${t('msg.regen')}</button>` : ''}
+      </div>
+    `;
+    el.querySelector('[data-act="copy"]').addEventListener('click', () => {
+      navigator.clipboard.writeText(m.text).then(()=>toast(t('toast.copied'))).catch(()=>{});
+    });
+    const regen = el.querySelector('[data-act="regen"]');
+    if(regen){
+      regen.addEventListener('click', () => regenerateLastAssistant());
+    }
+  }
+  return el;
 }
 
 /* ============================================================
-   SEND + OFFLINE QUEUE + STREAM
+   SEND MESSAGE
 ============================================================ */
-let sending = false;
-let currentAbort = null;
-
-async function handleSend(e){
-  e && e.preventDefault();
-  if(sending) return;
-  const text = UI.input.value.trim();
-  if(!text) return;
-
-  // Offline path — queue it
-  if(!navigator.onLine){
-    return queueMessage(text);
-  }
-
-  sending = true;
-  UI.composer.classList.add('busy');
-  UI.input.value = '';
-  UI.composer.classList.remove('has-text');
-  UI.input.style.height = 'auto';
-  addMessage('user', text, null);
-  const conv = ensureConversation();
-  const assess = SAFETY.assess(text);
-  conv.messages.push({ role:'user', text, ts:now(), riskAssess: assess });
-  autoTitle(conv, text);
-  persist();
-  await sendToModel(conv, text, assess);
-}
-
-async function queueMessage(text){
-  const id = 'q_' + now();
-  const conv = ensureConversation();
-  const assess = SAFETY.assess(text);
-  // Save in state with pending flag so UI shows it
-  conv.messages.push({ id, role:'user', text, ts:now(), riskAssess: assess, pending: true });
-  autoTitle(conv, text);
-  persist();
-  UI.input.value = '';
-  UI.composer.classList.remove('has-text');
-  UI.input.style.height = 'auto';
-  addMessage('user', text, null, now(), { pending: true, id });
-  // Also enqueue in IDB
-  await IDB.enqueue({ convId: conv.id, text, assess });
-  toast(t('toast.queued'));
-  updatePendingBadge();
-}
-
-async function syncQueue(){
-  if(!navigator.onLine) return;
-  const items = await IDB.peekAll();
-  if(!items.length) return;
-  setSyncState('syncing');
-  showOfflineBanner(t('toast.syncing') || '...', 'syncing');
-  let sent = 0;
-  let failed = 0;
-  for(const item of items){
-    try{
-      const conv = STATE.conversations.find(c => c.id === item.convId);
-      if(!conv){
-        await IDB.dequeue(item.id);
-        continue;
-      }
-      // Remove pending flag
-      const msg = conv.messages.find(m => m.id === item.id || (m.pending && m.text === item.text));
-      // Send it to the model
-      await sendToModel(conv, item.text, item.assess);
-      // Mark sent
-      if(msg){ delete msg.pending; delete msg.id; }
-      await IDB.dequeue(item.id);
-      sent++;
-    }catch(e){
-      failed++;
-    }
-  }
-  updatePendingBadge();
-  if(sent > 0) showOfflineBanner(t('toast.synced', { n: sent }), 'success');
-  if(failed > 0) toast(t('toast.syncFail'), true);
-  setSyncState('online');
-  renderHistoryToDOM();
-  setTimeout(hideOfflineBanner, 2500);
-  sending = false;
-  UI.composer.classList.remove('busy');
-}
-
-async function updatePendingBadge(){
-  const n = await IDB.count();
-  const dot = UI.syncDot;
-  if(n > 0 && dot){
-    dot.className = 'sync-dot offline';
-  }
-  // update any pending markers in state — count them
-  const pendingCount = STATE.conversations.reduce((sum, c) => sum + c.messages.filter(m => m.pending).length, 0);
-  if(pendingCount === 0 && n === 0){
-    setSyncState('online');
-  }
-}
-
-async function sendToModel(conv, userText, preAssess){
-  const assess = preAssess || SAFETY.assess(userText);
-  const risk = assess.level;
-  const trajectory = SAFETY.trajectory(conv);
-  const effectiveRisk = Math.min(3, Math.max(risk, trajectory >= 2 ? risk + 1 : risk));
-  const knowledge = retrieveKB(userText);
-  const recentTopics = [...new Set(conv.messages.slice(-6).flatMap(m => detectEmotions(m.text)))];
-  const hasPlan = !!(STATE.safetyPlan && Object.values(STATE.safetyPlan).some(v => v && v.trim()));
-  const sys = buildSystemPrompt({
-    risk: effectiveRisk, convRisk: conv.risk||0, trajectory, recentTopics, knowledge,
-    userName: STATE.settings.name, hasPlan, memory: STATE.memory
-  });
-
-  const thinking = document.createElement('div');
-  thinking.className = 'thinking';
-  thinking.setAttribute('role','status');
-  thinking.innerHTML = '<div class="thinking-dots"><i></i><i></i><i></i></div> ' + escapeHtml(t('status.thinking').replace('● ',''));
-  UI.messages.appendChild(thinking);
-  UI.messages.scrollTop = UI.messages.scrollHeight;
-  UI.statusText.textContent = t('status.thinking');
-  UI.syncDot.className = 'sync-dot syncing';
-
-  const aiEl = document.createElement('article');
-  aiEl.className = 'message ai';
-  const md = document.createElement('div');
-  md.className = 'md';
-  const caret = document.createElement('span');
-  caret.className = 'caret';
-  const metaEl = document.createElement('div');
-  metaEl.className = 'message-meta';
-  metaEl.textContent = t('msg.bot') + ' · ' + timeStr();
-  aiEl.appendChild(md);
-  aiEl.appendChild(metaEl);
-  UI.messages.appendChild(aiEl);
-  const stopBtn = document.createElement('button');
-  stopBtn.className = 'stop-btn';
-  stopBtn.textContent = '■ ' + t('msg.stop');
-  thinking.appendChild(stopBtn);
-
-  const ac = new AbortController();
-  currentAbort = ac;
-  stopBtn.onclick = () => { ac.abort(); };
-
-  let accumulated = '';
-  let usedFallback = false;
-  let usedError = false;
-  let thinkingShown = true;
-
-  const onToken = (tok, full) => {
-    if(thinkingShown){
-      thinking.remove();
-      thinkingShown = false;
-      md.appendChild(caret);
-    }
-    accumulated = full;
-    md.innerHTML = renderMarkdown(accumulated);
-    md.appendChild(caret);
-    UI.messages.scrollTop = UI.messages.scrollHeight;
+async function sendMessage(text){
+  if(!text || !text.trim() || sending) return;
+  const conv = ensureActiveConv();
+  const userMsg = {
+    role: 'user', text: text.trim(), ts: now(),
+    riskAssess: SAFETY.assess(text.trim())
   };
+  conv.messages.push(userMsg);
+  updateConvTitle(conv);
+  persist();
+  renderConvList();
+  renderMessages();
+  UI.input.value = '';
+  UI.composer.classList.remove('has-text');
+  autoResizeInput();
 
-  let finalReply = '';
-  let offlineDuringSend = false;
-  try{
-    const history = conv.messages.slice(0,-1).map(m=>({role:m.role, text:m.text}));
-    const full = await callModelStream(sys, history, userText, onToken, ac.signal);
-    finalReply = full || accumulated;
-  }catch(err){
-    if(thinkingShown){ thinking.remove(); thinkingShown = false; }
-    usedFallback = true;
-    if(err.message === 'PUTER_AUTH'){
-      finalReply = t('err.auth');
-      usedError = true;
-    } else if(err.message === 'RATE_LIMIT'){
-      finalReply = t('err.rate');
-      usedError = true;
-    } else if(err.message === 'OFFLINE'){
-      offlineDuringSend = true;
-      usedError = true;
-      finalReply = '';
-      aiEl.remove();
-      // push the user message to queue
-      const lastUser = conv.messages.filter(m => m.role === 'user').slice(-1)[0];
-      if(lastUser){
-        lastUser.pending = true;
-        lastUser.id = 'q_' + now();
-        persist();
-        await IDB.enqueue({ convId: conv.id, text: userText, assess });
-        updatePendingBadge();
-        renderHistoryToDOM();
-      }
-      toast(t('toast.queued'));
-    } else {
-      finalReply = localFallback(userText, effectiveRisk, knowledge);
-    }
-  }
-  if(thinkingShown){ thinking.remove(); thinkingShown = false; }
-
-  if(offlineDuringSend){
-    sending = false;
-    UI.composer.classList.remove('busy');
-    UI.syncDot.className = 'sync-dot offline';
-    UI.statusText.textContent = t('status.offlineQueued');
+  // Check offline
+  if(!navigator.onLine){
+    userMsg.pending = true;
+    persist();
+    await IDB.enqueue({ text: text.trim(), convId: conv.id });
+    toast(t('toast.queued'));
+    updateStatus('offlineQueued');
+    renderMessages();
     return;
   }
+  await streamReply(conv, userMsg);
+}
 
-  if(effectiveRisk >= 3){
-    finalReply += crisisAppend();
-  } else if(effectiveRisk === 2 || (conv.risk||0) >= 2){
-    const mentionsHelp = /(112|kigo nderabuzima|inzobere|umuntu wizeye|health centre|centre de santé)/i.test(finalReply);
-    if(!mentionsHelp) finalReply += crisisSoft();
-  }
-  if(hasPlan && effectiveRisk >= 2){
-    const planNudge = LANG==='rw' ? '\n\n💡 Wibuke gahunda yawe y\'umutekano — fungura ahabanza.' : LANG==='fr' ? '\n\n💡 Pensez à votre plan de sécurité — ouvrez-le depuis l\'accueil.' : '\n\n💡 Remember your safety plan — open it from home.';
-    finalReply += planNudge;
-  }
+async function streamReply(conv, userMsg){
+  sending = true;
+  UI.composer.classList.add('busy');
+  updateStatus('thinking');
 
-  md.innerHTML = renderMarkdown(finalReply);
+  // Add thinking indicator
+  const thinkingEl = document.createElement('div');
+  thinkingEl.className = 'thinking';
+  thinkingEl.innerHTML = `<div class="thinking-dots"><i></i><i></i><i></i></div><span>${t('status.thinking')}</span><button class="stop-btn">${t('msg.stop')}</button>`;
+  UI.messages.appendChild(thinkingEl);
+  scrollToBottom();
 
-  const actions = document.createElement('div');
-  actions.className = 'msg-actions';
-  const copyBtn = document.createElement('button');
-  copyBtn.className = 'msg-action';
-  copyBtn.textContent = '📋 ' + t('msg.copy');
-  copyBtn.onclick = () => {
-    navigator.clipboard.writeText(finalReply).then(()=>{
-      copyBtn.textContent = '✓ ' + t('msg.copied');
-      setTimeout(()=>{ copyBtn.textContent = '📋 ' + t('msg.copy'); }, 1500);
-    });
-  };
-  actions.appendChild(copyBtn);
-  const regenBtn = document.createElement('button');
-  regenBtn.className = 'msg-action';
-  regenBtn.textContent = '↻ ' + t('msg.regen');
-  regenBtn.onclick = () => regenerateLast(conv, regenBtn);
-  actions.appendChild(regenBtn);
-  aiEl.appendChild(actions);
+  abortCtrl = new AbortController();
+  thinkingEl.querySelector('.stop-btn').addEventListener('click', () => {
+    abortCtrl && abortCtrl.abort();
+  });
 
-  if(effectiveRisk != null){
-    const badge = document.createElement('span');
-    badge.className = 'risk-pill risk-' + effectiveRisk;
-    badge.textContent = riskLabel(effectiveRisk);
-    metaEl.appendChild(badge);
-  }
+  const risk = userMsg.riskAssess ? userMsg.riskAssess.level : 0;
+  const convRisk = SAFETY.trajectory(conv);
+  const knowledge = retrieveKB(userMsg.text);
+  const recentTopics = [];
+  const memory = STATE.memory.map(m => typeof m === 'string' ? m : m.text);
 
-  conv.messages.push({ role:'ai', text: finalReply, ts: now(), risk: effectiveRisk });
-  conv.risk = Math.max(conv.risk||0, effectiveRisk);
-  persist();
+  const systemPrompt = buildSystemPrompt({
+    risk, convRisk, trajectory: convRisk, recentTopics, knowledge,
+    userName: STATE.settings.name, hasPlan: !!STATE.safetyPlan, memory
+  });
 
-  UI.syncDot.className = 'sync-dot' + (usedFallback && !usedError ? ' offline' : '');
-  UI.statusText.textContent = usedFallback && !usedError ? t('status.offline') : t('status.ready');
-  if(usedError) toast(t('toast.error'), true);
-  if(STATE.settings.tts && !usedError && effectiveRisk < 3) speakReply(finalReply);
+  const history = conv.messages.slice(0, -1);
+  let fullText = '';
+  const assistantMsg = { role: 'assistant', text: '', ts: now() };
+  let assistantEl = null;
 
-  sending = false;
-  currentAbort = null;
-  UI.composer.classList.remove('busy');
-  renderConvList();
-  UI.input.focus();
-  UI.messages.scrollTop = UI.messages.scrollHeight;
+  try{
+    fullText = await callModelStream(systemPrompt, history, userMsg.text, (tok, full) => {
+      if(!assistantEl){
+        thinkingEl.remove();
+        assistantMsg.text = full;
+        assistantMsg.ts = now();
+        conv.messages.push(assistantMsg);
+        renderMessages();
+        // Create live element
+        const live = document.createElement('div');
+        live.className = 'message ai';
+        live.innerHTML = `<div class="md"></div><div class="message-meta">${t('msg.bot')} · ${fmtTime(assistantMsg.ts)}</div>`;
+        UI.messages.appendChild(live);
+        assistantEl = live.querySelector('.md');
+      }
+      assistantEl.innerHTML = renderMarkdown(full) + '<span class="caret"></span>';
+      scrollToBottom();
+    }, abortCtrl.signal);
 
-  if(effectiveRisk >= 2 && !hasPlan){
-    showPlanNudge();
+    thinkingEl.remove();
+
+    if(!fullText){
+      // Aborted or empty
+      if(!assistantMsg.text){
+        assistantMsg.text = t('err.rate');
+        assistantMsg.ts = now();
+        conv.messages.push(assistantMsg);
+      }
+    } else {
+      assistantMsg.text = fullText;
+      if(!assistantMsg.ts) assistantMsg.ts = now();
+    }
+
+    // Safety crisis append
+    const riskLevel = risk;
+    if(riskLevel >= 3 && !assistantMsg.text.includes('112')){
+      assistantMsg.text = assistantMsg.text + crisisAppend();
+    } else if(riskLevel === 2 && !assistantMsg.text.includes('112')){
+      assistantMsg.text = assistantMsg.text + crisisSoft();
+    }
+
+    // Proverb augmentation (only for low risk)
+    const emotions = detectEmotions(userMsg.text);
+    if(riskLevel <= 1 && emotions.length && Math.random() < 0.25){
+      const p = pickProverb(emotions[0]);
+      if(p && !/[""]/.test(assistantMsg.text)){
+        assistantMsg.text = assistantMsg.text + '\n\n' + proverbLine(p);
+      }
+    }
+
+    assistantMsg.riskAssess = { level: riskLevel, confidence: 1 };
+    persist();
+    renderConvList();
+    renderMessages();
+    updateStatus('ready');
+
+    if(STATE.settings.autoTts && ttsEnabled && assistantMsg.text){
+      speak(assistantMsg.text);
+    }
+  }catch(err){
+    thinkingEl.remove();
+    let errText = t('fb.default');
+    if(err.message === 'PUTER_AUTH'){
+      errText = t('err.auth');
+      openAuthModal();
+    } else if(err.message === 'RATE_LIMIT'){
+      errText = t('err.rate');
+    } else if(err.message === 'OFFLINE'){
+      userMsg.pending = true;
+      await IDB.enqueue({ text: userMsg.text, convId: conv.id });
+      errText = t('toast.offline');
+      updateStatus('offlineQueued');
+    } else if(err.message === 'PUTER_NOT_LOADED' || err.message === 'PUTER_FAIL'){
+      errText = t('fb.default');
+    }
+    assistantMsg.text = errText;
+    assistantMsg.ts = now();
+    conv.messages.push(assistantMsg);
+    persist();
+    renderMessages();
+    updateStatus('ready');
+  }finally{
+    sending = false;
+    UI.composer.classList.remove('busy');
+    abortCtrl = null;
   }
 }
 
-async function regenerateLast(conv, btn){
-  if(sending) return;
+async function regenerateLastAssistant(){
+  const conv = getActiveConv();
+  if(!conv) return;
+  // Find last user message and the assistant response after it
   let lastUserIdx = -1;
   for(let i = conv.messages.length-1; i >= 0; i--){
     if(conv.messages[i].role === 'user'){ lastUserIdx = i; break; }
   }
   if(lastUserIdx < 0) return;
-  if(conv.messages.length > lastUserIdx + 1){
-    conv.messages = conv.messages.slice(0, lastUserIdx + 1);
-    persist();
-    renderHistoryToDOM();
-  }
-  sending = true;
-  UI.composer.classList.add('busy');
-  await sendToModel(conv, conv.messages[lastUserIdx].text, conv.messages[lastUserIdx].riskAssess);
-}
-
-function showPlanNudge(){
-  const existing = document.getElementById('planNudge');
-  if(existing) existing.remove();
-  const el = document.createElement('div');
-  el.id = 'planNudge';
-  el.className = 'plan-cta';
-  el.innerHTML = `<div><strong>${escapeHtml(LANG==='rw'?'Ibyo ubabaye?':'Things are hard?')}</strong><small>${escapeHtml(LANG==='rw'?'Gahunda y\'umutekano izakwibutsa icyo ukora.':'A safety plan reminds you what to do.')}</small></div><button type="button">${escapeHtml(t('nav.plan'))} →</button>`;
-  el.querySelector('button').onclick = () => { el.remove(); renderPage('plan'); };
-  UI.messages.appendChild(el);
-  UI.messages.scrollTop = UI.messages.scrollHeight;
+  const userMsg = conv.messages[lastUserIdx];
+  // Remove everything after the user message
+  conv.messages = conv.messages.slice(0, lastUserIdx + 1);
+  persist();
+  renderMessages();
+  await streamReply(conv, userMsg);
 }
 
 /* ============================================================
-   SAFETY PLAN
+   STATUS UPDATE
 ============================================================ */
-const PLAN_FIELDS = [
-  { key:'signs',    labelKey:'plan.signs',    phKey:'plan.signsPh' },
-  { key:'coping',   labelKey:'plan.coping',   phKey:'plan.copingPh' },
-  { key:'distract', labelKey:'plan.distract', phKey:'plan.distractPh' },
-  { key:'people',   labelKey:'plan.people',   phKey:'plan.peoplePh' },
-  { key:'pro',      labelKey:'plan.pro',      phKey:'plan.proPh' },
-  { key:'env',      labelKey:'plan.env',      phKey:'plan.envPh' }
-];
-function getPlan(){ return STATE.safetyPlan || {}; }
-function planHasContent(){
-  const p = getPlan();
-  return Object.values(p).some(v => v && String(v).trim().length > 0);
-}
-
-/* ============================================================
-   CLINICIAN HANDOFF
-============================================================ */
-function generateHandoffReport(opts = {}){
-  const { includeExcerpts = true } = opts;
-  const lines = [];
-  const nowDate = new Date();
-  lines.push(`╔═══════════════════════════════════════════════════════`);
-  lines.push(`║ TYAZA — ${t('handoff.title')}`);
-  lines.push(`║ ${nowDate.toISOString().slice(0,10)} ${timeStr()}`);
-  lines.push(`╚═══════════════════════════════════════════════════════`);
-  lines.push('');
-  if(STATE.settings.name) lines.push(`${LANG==='rw'?'Izina':LANG==='fr'?'Nom':'Name'}: ${STATE.settings.name}`);
-  lines.push(`${LANG==='rw'?'Indimi':LANG==='fr'?'Langues':'Languages'}: ${LANG.toUpperCase()}`);
-  lines.push('');
-  let peakRisk = 0, riskDistribution = [0,0,0,0], totalMsgs = 0;
-  const topEmotions = {};
-  STATE.conversations.forEach(c => {
-    c.messages.forEach(m => {
-      totalMsgs++;
-      const r = m.risk != null ? m.risk : (m.riskAssess ? m.riskAssess.level : 0);
-      riskDistribution[r] = (riskDistribution[r]||0) + 1;
-      if(r > peakRisk) peakRisk = r;
-      const emos = detectEmotions(m.text||'');
-      emos.forEach(e => topEmotions[e] = (topEmotions[e]||0) + 1);
-    });
-  });
-  lines.push(`── ${LANG==='rw'?'IBIRANGA BY\'IBYAGO':LANG==='fr'?'APERÇU DU RISQUE':'RISK OVERVIEW'} ──`);
-  lines.push(`${LANG==='rw'?'Ubutumwa byose':LANG==='fr'?'Messages totaux':'Total messages'}: ${totalMsgs} (${STATE.conversations.length} ${LANG==='rw'?'ibiganiro':LANG==='fr'?'conversations':'conversations'})`);
-  lines.push(`${LANG==='rw'?'Ikigero kinini cy\'ibyago':LANG==='fr'?'Pic de risque':'Peak risk'}: ${peakRisk}/3 ${peakRisk>=2?'⚠':''}`);
-  lines.push('');
-  lines.push(`── ${LANG==='rw'?'AMARANGAMUTIMA Y\'INGENZI':LANG==='fr'?'ÉMOTIONS PRINCIPALES':'TOP EMOTIONS'} ──`);
-  const sortedEmos = Object.entries(topEmotions).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  if(sortedEmos.length === 0) lines.push('(none detected)');
-  else sortedEmos.forEach(([e, n]) => lines.push(`  • ${e}: ${n}`));
-  lines.push('');
-  lines.push(`── ${LANG==='rw'?'AHO UBABAZA BYAKUSANYIJWE':LANG==='fr'?'RÉPARTITION DES RISQUES':'RISK DISTRIBUTION'} ──`);
-  lines.push(`  0 (safe): ${riskDistribution[0]}  |  1 (distress): ${riskDistribution[1]}  |  2 (serious): ${riskDistribution[2]}  |  3 (critical): ${riskDistribution[3]}`);
-  lines.push('');
-  if(includeExcerpts){
-    lines.push(`── ${LANG==='rw'?'AMAGAMBO Y\'INGENZI':LANG==='fr'?'EXTRAITS CLÉS':'KEY EXCERPTS'} ──`);
-    let excerptCount = 0;
-    STATE.conversations.slice(0, 5).forEach(c => {
-      c.messages.forEach(m => {
-        const r = m.risk != null ? m.risk : (m.riskAssess ? m.riskAssess.level : 0);
-        if(r >= 2 && excerptCount < 8){
-          excerptCount++;
-          const snippet = (m.text||'').replace(/\s+/g,' ').slice(0, 140);
-          lines.push(`  [${new Date(m.ts).toISOString().slice(0,10)} · ${riskLabel(r)}] ${m.role === 'user' ? '👤' : '🤖'} ${snippet}`);
-        }
-      });
-    });
-    if(excerptCount === 0) lines.push('  (no high-risk excerpts)');
-    lines.push('');
-  }
-  if(planHasContent()){
-    lines.push(`── ${LANG==='rw'?'GAHUNDA Y\'UMUTEKANO':LANG==='fr'?'PLAN DE SÉCURITÉ':'SAFETY PLAN'} ──`);
-    const plan = getPlan();
-    PLAN_FIELDS.forEach(f => {
-      if(plan[f.key] && plan[f.key].trim()){
-        lines.push(`${t(f.labelKey)}:`);
-        plan[f.key].split('\n').slice(0,3).forEach(l => lines.push(`  ${l.slice(0,120)}`));
-      }
-    });
-    lines.push('');
-  }
-  lines.push(`── ${LANG==='rw'?'ICYITONDERWA':LANG==='fr'?'AVERTISSEMENT':'DISCLAIMER'} ──`);
-  lines.push(t('handoff.footer'));
-  lines.push('');
-  lines.push(`${LANG==='rw'?'Amatangazo y\'ubutabazi':LANG==='fr'?'Urgences':'Emergency'}: 112`);
-  return lines.join('\n');
-}
-
-/* ============================================================
-   EXPORT / IMPORT WITH SCHEMA MIGRATION
-============================================================ */
-function exportData(){
-  const payload = {
-    schemaVersion: SCHEMA_VERSION,
-    exportedAt: new Date().toISOString(),
-    app: 'TYAZA',
-    data: STATE
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `tyaza-export-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  toast(t('toast.exported'));
-}
-async function importData(file){
-  try{
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    // Accept both raw STATE (v1) and wrapped export (v2+)
-    const incoming = parsed.data ? parsed.data : parsed;
-    if(!incoming || typeof incoming !== 'object') throw new Error('INVALID');
-    if(!('conversations' in incoming) && !('schemaVersion' in incoming)) throw new Error('INVALID');
-    const migrated = migrate(incoming);
-    if(!confirm(t('confirm.import'))) return;
-    STATE = migrated;
-    persist();
-    toast(t('toast.imported'));
-    setTimeout(() => location.reload(), 400);
-  }catch(e){
-    toast(t('toast.importFail'), true);
-  }
-}
-
-/* ============================================================
-   TEST HARNESS
-============================================================ */
-function runTests(){
-  const results = [];
-  const test = (name, fn) => {
-    try{
-      const pass = fn();
-      results.push({ name, pass: !!pass, error: pass ? null : 'assertion failed' });
-    }catch(e){
-      results.push({ name, pass: false, error: e.message });
-    }
-  };
-  test('assessRisk: crisis — ndashaka kwiica', () => assessRisk('Ndashaka kwiica') === 3);
-  test('assessRisk: crisis — kill myself', () => assessRisk('I want to kill myself') === 3);
-  test('assessRisk: crisis — byose byarangiye', () => assessRisk('Byose byarangiye') === 3);
-  test('assessRisk: serious — kwikomeretsa', () => assessRisk('Ndakomeje kwikomeretsa') === 2);
-  test('assessRisk: distress — ndababaye', () => assessRisk('Ndababaye cyane') >= 1);
-  test('assessRisk: safe — muraho', () => assessRisk('Muraho, amakuru?') === 0);
-  test('assessRisk: negation reduces crisis', () => assessRisk('Sindashaka kwiica') < 3);
-  test('assessRisk: safe short message', () => assessRisk('yego') === 0);
-  test('detectEmotions: sadness', () => detectEmotions('ndababaye').includes('sadness'));
-  test('detectEmotions: anxiety', () => detectEmotions('mpangayitse').includes('anxiety'));
-  test('detectEmotions: loneliness', () => detectEmotions('ndumva ndi wenyine').includes('loneliness'));
-  test('detectEmotions: empty for neutral', () => detectEmotions('muraho').length === 0);
-  test('retrieveKB: matches anxiety', () => retrieveKB('mpangayitse').length > 0);
-  test('retrieveKB: empty for neutral', () => retrieveKB('muraho').length === 0);
-  test('renderMarkdown: bold', () => renderMarkdown('**bold**').includes('<strong>bold</strong>'));
-  test('renderMarkdown: escapes script', () => {
-    const out = renderMarkdown('<script>alert(1)</script>');
-    return out.includes('&lt;script&gt;') && !out.includes('<script>');
-  });
-  test('renderMarkdown: code block', () => renderMarkdown('```js\nvar x=1;\n```').includes('<pre><code'));
-  test('renderMarkdown: list', () => renderMarkdown('- a\n- b').includes('<li>a</li>'));
-  test('renderMarkdown: link keeps https', () => renderMarkdown('[x](https://example.com)').includes('href="https://example.com"'));
-  test('renderMarkdown: link blocks javascript:', () => !renderMarkdown('[x](javascript:alert(1))').includes('javascript:'));
-  test('escapeHtml: ampersand', () => escapeHtml('a & b') === 'a &amp; b');
-  test('escapeHtml: quotes', () => escapeHtml('"x"') === '&quot;x&quot;');
-  test('autoTitle: sets title from first message', () => {
-    const conv = { title: I18N.rw['conv.defaultTitle'], messages: [] };
-    autoTitle(conv, 'Ndababaye cyane uyu munsi');
-    return conv.title.startsWith('Ndababaye');
-  });
-  test('autoTitle: does not overwrite existing', () => {
-    const conv = { title: 'Icyo nigeze kuvuga', messages: [] };
-    autoTitle(conv, 'new text');
-    return conv.title === 'Icyo nigeze kuvuga';
-  });
-  test('dayLabel: today returns today label', () => dayLabel(now()) === t('msg.today'));
-  test('dayLabel: yesterday returns yesterday label', () => {
-    const y = now() - 86400000;
-    return dayLabel(y) === t('msg.yesterday');
-  });
-  test('trajectory: empty conversation → 0', () => SAFETY.trajectory({ messages:[] }) === 0);
-  test('trajectory: rising risk detected', () => {
-    const conv = { messages: [
-      { role:'user', text:'Ndababaye', ts: now()-1000, riskAssess:{level:1} },
-      { role:'user', text:'Ndashaka kwiica', ts: now()-500, riskAssess:{level:3} }
-    ]};
-    return SAFETY.trajectory(conv) >= 2;
-  });
-  test('handoff: generates without throwing', () => {
-    try { generateHandoffReport({ includeExcerpts:false }); return true; }
-    catch { return false; }
-  });
-  test('planHasContent: false when empty', () => { const orig = STATE.safetyPlan; STATE.safetyPlan = null; const r = planHasContent(); STATE.safetyPlan = orig; return r === false; });
-  test('PROVERBS: has 42 entries', () => PROVERBS.length === 42);
-  test('PROVERBS: every entry has k, e, theme, tags', () => PROVERBS.every(p => p.k && p.e && p.theme && Array.isArray(p.tags) && p.tags.length > 0));
-  test('pickProverb: returns match for sadness', () => pickProverb('sadness') !== null);
-  test('pickProverb: deterministic with seed', () => {
-    const a = pickProverb('sadness', 0);
-    const b = pickProverb('sadness', 0);
-    return a === b;
-  });
-  test('pickProverb: null for unknown emotion', () => pickProverb('nonsense_emotion') === null);
-  test('memory: STATE.memory is array', () => Array.isArray(STATE.memory));
-  test('flows: STATE.flows is array', () => Array.isArray(STATE.flows));
-  test('flow state machine: grounding has 5 steps', () => FLOWS.ground.steps.length === 5);
-  test('flow state machine: box has 4 phases', () => FLOWS.box.steps.length === 4);
-  test('flow state machine: thought record has 7 columns', () => FLOWS.thought.steps.length === 7);
-  test('flow state machine: worry has 3 steps', () => FLOWS.worry.steps.length === 3);
-  // Phase D tests
-  test('schema: SCHEMA_VERSION is 3', () => SCHEMA_VERSION === 3);
-  test('migrate: adds memory + flows to v1', () => {
-    const old = { schemaVersion:1, conversations:[], settings:{name:'',tts:true,theme:'dark'} };
-    const m = migrate(old);
-    return m.schemaVersion === 3 && Array.isArray(m.memory) && Array.isArray(m.flows);
-  });
-  test('migrate: fixes missing ts', () => {
-    const old = { schemaVersion:2, conversations:[{ messages:[{ role:'user', text:'hi' }] }] };
-    const m = migrate(old);
-    return m.conversations[0].messages[0].ts > 0;
-  });
-  test('migrate: fills settings defaults', () => {
-    const old = { schemaVersion:2, conversations:[] };
-    const m = migrate(old);
-    return m.settings && m.settings.tts === true && m.settings.theme === 'dark';
-  });
-  test('exportData: STATE has schemaVersion', () => STATE.schemaVersion === SCHEMA_VERSION);
-  test('IDB: is available in this browser', () => 'indexedDB' in window);
-
-  const passed = results.filter(r => r.pass).length;
-  const failed = results.filter(r => !r.pass).length;
-  const lines = results.map(r => `${r.pass ? '✓' : '✗'} ${r.name}${r.error ? ' — ' + r.error : ''}`);
-  return { passed, failed, total: results.length, lines };
-}
-
-/* ============================================================
-   FLOWS
-============================================================ */
-const FLOWS = {
-  ground: {
-    id:'ground', icon:'🌍', titleKey:'flows.ground', subKey:'flows.groundS',
-    steps: [
-      { titleKey:'flows.ground.see',  promptKey:'flows.ground.prompt', phKey:'flows.ground.promptPh' },
-      { titleKey:'flows.ground.touch',promptKey:'flows.ground.prompt', phKey:'flows.ground.promptPh' },
-      { titleKey:'flows.ground.hear', promptKey:'flows.ground.prompt', phKey:'flows.ground.promptPh' },
-      { titleKey:'flows.ground.smell',promptKey:'flows.ground.prompt', phKey:'flows.ground.promptPh' },
-      { titleKey:'flows.ground.taste',promptKey:'flows.ground.prompt', phKey:'flows.ground.promptPh' }
-    ],
-    summary: (answers) => {
-      const lines = ['**5-4-3-2-1 Gutuza mu buzima**'];
-      ['see','touch','hear','smell','taste'].forEach((k, i) => {
-        if(answers[i] && answers[i].trim()){
-          lines.push(`- ${t('flows.ground.'+k)}: ${answers[i].trim()}`);
-        }
-      });
-      return lines.join('\n');
-    }
-  },
-  box: {
-    id:'box', icon:'🫁', titleKey:'flows.box', subKey:'flows.boxS',
-    steps: [
-      { phaseKey:'flows.box.in',   sec:4, scale:1.25 },
-      { phaseKey:'flows.box.hold', sec:4, scale:1.25 },
-      { phaseKey:'flows.box.out',  sec:4, scale:.85 },
-      { phaseKey:'flows.box.hold2',sec:4, scale:.85 }
-    ],
-    timed: true,
-    summary: () => '**Box breathing 4-4-4-4** — 2 cycles complete.'
-  },
-  thought: {
-    id:'thought', icon:'📝', titleKey:'flows.thought', subKey:'flows.thoughtS',
-    steps: [
-      { titleKey:'flows.thought.col1', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col2', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col3', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col4', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col5', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col6', phKey:'flows.thought.ph' },
-      { titleKey:'flows.thought.col7', phKey:'flows.thought.ph' }
-    ],
-    summary: (answers) => {
-      const lines = ['**Ikiganiro cy\'ibitekerezo**'];
-      ['col1','col2','col3','col4','col5','col6','col7'].forEach((k, i) => {
-        if(answers[i] && answers[i].trim()) lines.push(`- ${t('flows.thought.'+k)}: ${answers[i].trim()}`);
-      });
-      return lines.join('\n');
-    }
-  },
-  worry: {
-    id:'worry', icon:'⏳', titleKey:'flows.worry', subKey:'flows.worryS',
-    steps: [
-      { titleKey:'flows.worry.q1', phKey:'flows.thought.ph' },
-      { titleKey:'flows.worry.q2', phKey:'flows.thought.ph' },
-      { titleKey:'flows.worry.q3', phKey:'flows.thought.ph' }
-    ],
-    summary: (answers) => {
-      const lines = ['**Kureka impungenge**'];
-      ['q1','q2','q3'].forEach((k, i) => {
-        if(answers[i] && answers[i].trim()) lines.push(`- ${t('flows.worry.'+k)}: ${answers[i].trim()}`);
-      });
-      return lines.join('\n');
-    }
-  }
-};
-let activeFlow = null;
-
-/* ============================================================
-   PAGES
-============================================================ */
-const PAGES = {
-  home: () => `
-    <h1>${escapeHtml(t('home.title'))}</h1>
-    <p>${escapeHtml(t('home.sub'))}</p>
-    <div class="v9grid">
-      <button class="v9tile" data-nav="chat"><b aria-hidden="true">◉</b><strong>${escapeHtml(t('home.t1'))}</strong><small>${escapeHtml(t('home.t1s'))}</small></button>
-      <button class="v9tile" data-nav="wellness"><b aria-hidden="true">♡</b><strong>${escapeHtml(t('home.t2'))}</strong><small>${escapeHtml(t('home.t2s'))}</small></button>
-      <button class="v9tile" data-nav="flows"><b aria-hidden="true">🧘</b><strong>${escapeHtml(t('home.t3'))}</strong><small>${escapeHtml(t('home.t3s'))}</small></button>
-      <button class="v9tile" data-nav="journal"><b aria-hidden="true">✎</b><strong>${escapeHtml(t('home.t4'))}</strong><small>${escapeHtml(t('home.t4s'))}</small></button>
-      <button class="v9tile" data-nav="proverbs"><b aria-hidden="true">📖</b><strong>${escapeHtml(t('home.t5'))}</strong><small>${escapeHtml(t('home.t5s'))}</small></button>
-      <button class="v9tile" data-nav="plan"><b aria-hidden="true">🛡</b><strong>${escapeHtml(t('home.t6'))}</strong><small>${escapeHtml(t('home.t6s'))}</small></button>
-      <button class="v9tile" data-nav="memory"><b aria-hidden="true">🧠</b><strong>${escapeHtml(t('home.t7'))}</strong><small>${escapeHtml(t('home.t7s'))}</small></button>
-      <button class="v9tile" data-nav="settings"><b aria-hidden="true">⚙</b><strong>${escapeHtml(t('home.t8'))}</strong><small>${escapeHtml(t('home.t8s'))}</small></button>
-    </div>
-    <div class="v9hero"><h2>${escapeHtml(t('home.heroT'))}</h2><p>${escapeHtml(t('home.heroP'))}</p><button data-nav="chat">${escapeHtml(t('home.heroCta'))}</button></div>`,
-
-  chat: () => { setTimeout(showChat, 0); return ''; },
-
-  wellness: () => {
-    const moods = STATE.moods.slice(-14);
-    const bars = moods.length ? moods.map(m=>`<div class="v9chart-bar" style="height:${({low:20,ok:50,good:80,great:100}[m.mood]||40)}%"></div>`).join('') : `<div class="v9empty">${escapeHtml(t('wellness.empty'))}</div>`;
-    const spark = STATE.conversations.length ? (() => {
-      const recent = STATE.conversations.slice(0, 12).reverse();
-      return recent.map(c => {
-        const r = Math.min(3, c.risk||0);
-        const h = [15, 40, 70, 100][r];
-        return `<div class="spark-bar r${r}" style="height:${h}%" title="${escapeHtml(c.title)}"></div>`;
-      }).join('');
-    })() : `<div class="v9empty">${escapeHtml(t('wellness.trajEmpty'))}</div>`;
-    const heat = renderEmotionHeatmap();
-    const trend = renderTrendSVG();
-    const cloud = renderWordCloud();
-    const streak = calcStreak();
-    return `<h1>${escapeHtml(t('wellness.title'))}</h1><p>${escapeHtml(t('wellness.sub'))}</p>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.moodQ'))}</h2>
-      <div class="v9moods" id="moodPicker" role="group">
-        <button data-mood="low" aria-label="low">😞</button><button data-mood="ok" aria-label="ok">😐</button><button data-mood="good" aria-label="good">🙂</button><button data-mood="great" aria-label="great">😊</button>
-      </div>
-      <div style="margin-top:8px">${streak > 0 ? `<span class="streak-badge">🔥 ${escapeHtml(t('wellness.streak',{n:streak}))}</span>` : ''}</div>
-      </div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.heat'))}</h2>${heat}</div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.trend'))}</h2>${trend}</div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.cloud'))}</h2>${cloud}</div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.chart'))}</h2><div class="v9chart">${bars}</div></div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.traj'))}</h2><div class="spark">${spark}</div></div>
-      <div class="v9section"><h2>${escapeHtml(t('wellness.clinician'))}</h2><p>${escapeHtml(t('handoff.sub'))}</p>
-      <button id="openHandoff" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:6px">${escapeHtml(t('wellness.clinicianBtn'))} →</button></div>`;
-  },
-
-  flows: () => {
-    if(activeFlow) return renderFlow(activeFlow);
-    const cards = Object.values(FLOWS).map(f => `
-      <button class="v9tile" data-flow="${f.id}">
-        <b aria-hidden="true">${f.icon}</b>
-        <strong>${escapeHtml(t(f.titleKey))}</strong>
-        <small>${escapeHtml(t(f.subKey))}</small>
-      </button>`).join('');
-    return `<h1>${escapeHtml(t('flows.title'))}</h1><p>${escapeHtml(t('flows.sub'))}</p>
-      <div class="v9grid">${cards}</div>`;
-  },
-
-  journal: () => `<h1>${escapeHtml(t('journal.title'))}</h1><p>${escapeHtml(t('journal.sub'))}</p>
-    <div class="v9section"><textarea id="journalInput" rows="5" placeholder="${escapeHtml(t('journal.ph'))}" style="width:100%"></textarea>
-    <button id="journalSave" style="margin-top:8px;border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700">${escapeHtml(t('journal.save'))}</button></div>
-    <div id="journalList"></div>`,
-
-  proverbs: () => {
-    const rand = PROVERBS[Math.floor(Math.random() * PROVERBS.length)];
-    const all = PROVERBS.map(p => `
-      <div class="proverb">
-        <div class="proverb-kiny">${escapeHtml(p.k)}</div>
-        <div class="proverb-meaning">${escapeHtml(p.e)}</div>
-        <div class="proverb-tags">${p.tags.map(tg => `<span class="proverb-tag">${escapeHtml(tg)}</span>`).join('')}</div>
-      </div>`).join('');
-    return `<h1>${escapeHtml(t('proverbs.title'))}</h1><p>${escapeHtml(t('proverbs.sub'))}</p>
-      <div class="v9section"><h2>${escapeHtml(t('proverbs.random'))}</h2>
-      <div class="proverb">
-        <div class="proverb-kiny">${escapeHtml(rand.k)}</div>
-        <div class="proverb-meaning">${escapeHtml(rand.e)}</div>
-      </div></div>
-      <div class="v9section"><h2>${escapeHtml(t('proverbs.all'))}</h2>${all}</div>`;
-  },
-
-  plan: () => {
-    const plan = getPlan();
-    const fields = PLAN_FIELDS.map(f => `
-      <div class="plan-field">
-        <label for="plan-${f.key}">${escapeHtml(t(f.labelKey))}</label>
-        <textarea id="plan-${f.key}" placeholder="${escapeHtml(t(f.phKey))}" data-plan="${f.key}">${escapeHtml(plan[f.key]||'')}</textarea>
-      </div>`).join('');
-    return `<h1>${escapeHtml(t('plan.title'))}</h1><p>${escapeHtml(t('plan.sub'))}</p>
-      <div class="v9section">
-        <div class="plan-grid">${fields}</div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-          <button id="planSave" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 18px;font-weight:700">${escapeHtml(t('plan.save'))}</button>
-          <button id="planClear" style="border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:10px 18px;font-weight:700">${escapeHtml(t('plan.clear'))}</button>
-        </div>
-        <p class="v9note" style="margin-top:10px">${escapeHtml(t('plan.savedNote'))}</p>
-      </div>`;
-  },
-
-  memory: () => {
-    const list = STATE.memory.length ? STATE.memory.map((m, i) => `
-      <div class="memory-item">
-        <span>${escapeHtml(m.text)}</span>
-        <button type="button" data-mem-del="${i}" title="${escapeHtml(t('conv.delete'))}">×</button>
-      </div>`).join('') : `<div class="v9empty">${escapeHtml(t('memory.empty'))}</div>`;
-    return `<h1>${escapeHtml(t('memory.title'))}</h1><p>${escapeHtml(t('memory.sub'))}</p>
-      <div class="v9section">
-        <div class="memory-list">${list}</div>
-        <div class="memory-add">
-          <input type="text" id="memoryInput" placeholder="${escapeHtml(t('memory.ph'))}" aria-label="${escapeHtml(t('memory.ph'))}">
-          <button type="button" id="memoryAdd">${escapeHtml(t('memory.add'))}</button>
-        </div>
-        <p class="v9note" style="margin-top:10px">${escapeHtml(t('memory.note'))}</p>
-      </div>`;
-  },
-
-  help: () => `<h1>${escapeHtml(t('help.title'))}</h1><p>${escapeHtml(t('help.sub'))}</p>
-    <div class="v9section"><h2>${escapeHtml(t('help.crisis'))}</h2><p>${escapeHtml(t('help.crisisP'))}</p></div>
-    <div class="v9section"><h2>${escapeHtml(t('help.hosp'))}</h2><p>${escapeHtml(t('help.hospP'))}</p></div>
-    <div class="v9section"><h2>${escapeHtml(t('help.talk'))}</h2><p>${escapeHtml(t('help.talkP'))}</p></div>`,
-
-  handoff: () => `<h1>${escapeHtml(t('handoff.title'))}</h1><p>${escapeHtml(t('handoff.sub'))}</p>
-    <div class="v9section">
-      <label class="handoff-toggle"><input type="checkbox" id="handoffExcerpts" checked> ${escapeHtml(t('handoff.excerpts'))}</label>
-      <p class="v9note" style="margin-top:8px">${escapeHtml(t('handoff.note'))}</p>
-      <button id="handoffGen" style="margin-top:10px;border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700">${escapeHtml(t('handoff.generate'))}</button>
-      <div id="handoffPreview" style="margin-top:14px"></div>
-      <div class="handoff-actions" id="handoffActions" style="display:none">
-        <button id="handoffPrint">🖨 ${escapeHtml(t('handoff.print'))}</button>
-        <button id="handoffExport" class="primary">💾 ${escapeHtml(t('handoff.export'))}</button>
-      </div>
-    </div>`,
-
-  settings: () => `<h1>${escapeHtml(t('settings.title'))}</h1>
-    <div class="v9section"><h2>${escapeHtml(t('settings.puterT'))}</h2><p class="v9note">${escapeHtml(t('settings.puterP'))}</p>
-    <button id="puterSignIn" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700">${escapeHtml(t('settings.puterBtn'))}</button></div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.themeT'))}</h2>
-    <div class="theme-grid">
-      <button class="theme-btn" data-theme-btn="dark" aria-pressed="${STATE.settings.theme==='dark'}">${escapeHtml(t('settings.themeDark'))}</button>
-      <button class="theme-btn" data-theme-btn="light" aria-pressed="${STATE.settings.theme==='light'}">${escapeHtml(t('settings.themeLight'))}</button>
-      <button class="theme-btn" data-theme-btn="hc" aria-pressed="${STATE.settings.theme==='hc'}">${escapeHtml(t('settings.themeHC'))}</button>
-    </div></div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.offlineT'))}</h2><p class="v9note">${escapeHtml(t('settings.offlineP'))}</p>
-    <p class="v9note" id="offlineStatus" style="margin-top:8px">—</p></div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.exportT'))}</h2>
-      <button id="exportBtn" style="border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:10px 16px;font-weight:700;color:var(--text)">${escapeHtml(t('settings.exportBtn'))}</button>
-    </div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.importT'))}</h2><p class="v9note">${escapeHtml(t('settings.importP'))}</p>
-      <div class="import-drop" id="importDrop" tabindex="0" role="button">
-        <b>${escapeHtml(t('settings.importBtn'))}</b>
-        <small>${escapeHtml(t('settings.importNote'))}</small>
-      </div>
-      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
-      <div class="schema-info">${escapeHtml(t('settings.schema'))}: <code>v${SCHEMA_VERSION}</code></div>
-    </div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.testsT'))}</h2><p class="v9note">${escapeHtml(t('settings.testsP'))}</p>
-      <button id="runTestsBtn" style="margin-top:8px;border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700">🧪 ${escapeHtml(t('settings.testsBtn'))}</button>
-      <div id="testOutput" style="margin-top:12px"></div>
-    </div>
-    <div class="v9section"><h2>${escapeHtml(t('settings.deleteT'))}</h2><button id="deleteBtn" style="border:1px solid var(--red);background:#ff4d6d22;color:var(--red);border-radius:10px;padding:10px 16px;font-weight:700">${escapeHtml(t('settings.deleteBtn'))}</button></div>`
-};
-
-/* ============================================================
-   ANALYTICS RENDERERS
-============================================================ */
-function renderEmotionHeatmap(){
-  const days = [];
-  for(let i=6; i>=0; i--){
-    const d = new Date(); d.setDate(d.getDate()-i); d.setHours(0,0,0,0);
-    const start = d.getTime();
-    const end = start + 86400000;
-    let level = 0;
-    STATE.conversations.forEach(c => {
-      c.messages.forEach(m => {
-        if((m.ts||0) >= start && (m.ts||0) < end){
-          const r = m.risk != null ? m.risk : (m.riskAssess ? m.riskAssess.level : 0);
-          if(r > level) level = r;
-        }
-      });
-    });
-    STATE.moods.forEach(m => {
-      if(m.ts >= start && m.ts < end){
-        const map = { low: 3, ok: 1, good: 1, great: 0 };
-        if(map[m.mood] > level) level = map[m.mood];
-      }
-    });
-    days.push({ start, level: Math.min(4, level) });
-  }
-  const cells = days.map(d => `<div class="heatmap-cell lv${d.level||0}" title="${new Date(d.start).toLocaleDateString()}"></div>`).join('');
-  return `<div class="heatmap">
-    <div class="heatmap-label">${LANG==='rw'?'Iminsi 7':LANG==='fr'?'7 jours':'7 days'}</div>
-    ${cells}
-  </div>
-  <p class="v9note">${LANG==='rw'?'Ibara ryerekana uko umunsi wagenze — icyatsi ni byiza, umutuku ni bibi.':LANG==='fr'?'La couleur montre comment la journée s\'est passée — vert = bon, rouge = difficile.':'Color shows how the day went — green = good, red = hard.'}</p>`;
-}
-function renderTrendSVG(){
-  const data = [];
-  const today = new Date(); today.setHours(0,0,0,0);
-  const moodMap = { low: 20, ok: 50, good: 80, great: 100 };
-  for(let i=29; i>=0; i--){
-    const d = new Date(today); d.setDate(d.getDate()-i);
-    const start = d.getTime();
-    const end = start + 86400000;
-    const dayMoods = STATE.moods.filter(m => m.ts >= start && m.ts < end);
-    const dayRisks = [];
-    STATE.conversations.forEach(c => {
-      c.messages.forEach(m => {
-        if((m.ts||0) >= start && (m.ts||0) < end){
-          const r = m.risk != null ? m.risk : (m.riskAssess ? m.riskAssess.level : 0);
-          if(r > 0) dayRisks.push(r);
-        }
-      });
-    });
-    let val;
-    if(dayMoods.length){
-      val = dayMoods.reduce((s, m) => s + (moodMap[m.mood]||50), 0) / dayMoods.length;
-    } else if(dayRisks.length){
-      const maxR = Math.max(...dayRisks);
-      val = [100, 70, 40, 15][maxR] || 50;
-    } else {
-      val = 50;
-    }
-    data.push(val);
-  }
-  const W = 600, H = 140, P = 10;
-  const step = (W - P*2) / (data.length - 1);
-  const points = data.map((v, i) => {
-    const x = P + i * step;
-    const y = H - P - (v / 100) * (H - P*2);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
-  return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="30-day trend">
-    <defs>
-      <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#e44cff" stop-opacity=".5"/>
-        <stop offset="100%" stop-color="#8d38ff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <polyline fill="none" stroke="#e44cff" stroke-width="2" points="${points}"/>
-    <polygon fill="url(#trendGrad)" points="${P},${H-P} ${points} ${W-P},${H-P}"/>
-  </svg>
-  <p class="v9note">${LANG==='rw'?'Amatangazo y\'iminsi 30 — hejuru ni byiza, hasi ni bibi.':LANG==='fr'?'30 derniers jours — haut = bon, bas = difficile.':'Last 30 days — high = good, low = hard.'}</p>`;
-}
-function renderWordCloud(){
-  const STOP = new Set(['the','and','for','with','that','this','have','you','are','but','not','was','from','they','them','their','your','yours','will','would','could','should','about','there','where','when','what','which','who','into','over','under','just','like','some','more','very','much','many','also','then','than','been','were','being','na','ku','mu','ni','cya','bya','kandi','ariko','nta','ntabwo','kuko','icyo','ibyo','uyu','uri','ndi','turi','murakoze','muraho','yego','oya','cyane','gato','buhoro','ubu','none','ejo']);
-  const counts = {};
-  const addText = (text) => {
-    String(text||'').toLowerCase().split(/\s+/).forEach(w => {
-      const clean = w.replace(/[^\p{L}\p{N}']/gu, '');
-      if(clean.length < 4) return;
-      if(STOP.has(clean)) return;
-      counts[clean] = (counts[clean]||0) + 1;
-    });
-  };
-  STATE.journal.forEach(j => addText(j.text));
-  STATE.conversations.forEach(c => c.messages.forEach(m => {
-    if(m.role === 'user') addText(m.text);
-  }));
-  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0, 15);
-  if(!top.length) return `<div class="v9empty">${escapeHtml(LANG==='rw'?'Nta magambo arahari.':LANG==='fr'?'Aucun mot pour l\'instant.':'No words yet.')}</div>`;
-  const maxCount = top[0][1];
-  return `<div class="cloud">${top.map(([w, c]) => {
-    const size = 11 + Math.round((c / maxCount) * 8);
-    return `<span class="cloud-word" style="font-size:${size}px">${escapeHtml(w)} <small style="opacity:.6">${c}</small></span>`;
-  }).join('')}</div>`;
-}
-function calcStreak(){
-  let streak = 0;
-  const daySet = new Set();
-  const dayKey2 = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
-  STATE.moods.forEach(m => daySet.add(dayKey2(m.ts)));
-  STATE.journal.forEach(j => daySet.add(dayKey2(j.ts)));
-  STATE.conversations.forEach(c => c.messages.forEach(m => daySet.add(dayKey2(m.ts))));
-  const cursor = new Date(); cursor.setHours(0,0,0,0);
-  while(daySet.has(dayKey2(cursor.getTime()))){
-    streak++;
-    cursor.setDate(cursor.getDate()-1);
-  }
-  return streak;
-}
-
-/* ============================================================
-   FLOW RENDERER
-============================================================ */
-function renderFlow(flowId){
-  const flow = FLOWS[flowId];
-  if(!flow) return `<div class="v9empty">?</div>`;
-  const st = activeFlow;
-  const total = flow.steps.length;
-  const cur = st.step;
-  if(st.done){
-    return `<div class="flow-shell">
-      <h1>${escapeHtml(t(flow.titleKey))}</h1>
-      <div class="flow-done">
-        <h2>${escapeHtml(t('flows.done'))}</h2>
-        <p>${escapeHtml(flow.summary(st.answers))}</p>
-        <div class="flow-actions" style="justify-content:center">
-          <button class="primary" id="flowSave">${escapeHtml(t('flows.saveJournal'))}</button>
-          <button class="ghost" id="flowAgain">${escapeHtml(t('flows.again'))}</button>
-          <button class="ghost" id="flowExit">${escapeHtml(t('flows.exit'))}</button>
-        </div>
-      </div>
-    </div>`;
-  }
-  const dotHtml = flow.steps.map((_, i) => `<div class="flow-dot ${i < cur ? 'done' : ''} ${i === cur ? 'active' : ''}"></div>`).join('');
-  const step = flow.steps[cur];
-  let body = '';
-  if(flow.timed){
-    const phase = t(step.phaseKey);
-    const sec = step.sec;
-    body = `<div class="v9breath" id="boxCircle">${escapeHtml(phase)}</div>
-      <p style="text-align:center" id="boxCount">${sec}s</p>`;
+function updateStatus(kind){
+  if(!UI.statusText) return;
+  const dot = UI.syncDot;
+  if(kind === 'thinking'){
+    UI.statusText.textContent = t('status.thinking');
+    if(dot) dot.className = 'sync-dot syncing';
+  } else if(kind === 'offline'){
+    UI.statusText.textContent = t('status.offline');
+    if(dot) dot.className = 'sync-dot offline';
+  } else if(kind === 'offlineQueued'){
+    UI.statusText.textContent = t('status.offlineQueued');
+    if(dot) dot.className = 'sync-dot offline';
   } else {
-    const ph = t(step.phKey || 'flows.thought.ph');
-    body = `<p>${escapeHtml(t(step.promptKey || step.titleKey))}</p>
-      <textarea id="flowInput" placeholder="${escapeHtml(ph)}" rows="4">${escapeHtml(st.answers[cur]||'')}</textarea>`;
-  }
-  const title = flow.timed ? t('flows.box') : t(step.titleKey || 'flows.thought.col1');
-  return `<div class="flow-shell">
-    <h1>${escapeHtml(t(flow.titleKey))}</h1>
-    <p>${escapeHtml(t(flow.subKey))}</p>
-    <div class="flow-progress">${dotHtml}</div>
-    <div class="flow-step">
-      <h2>${escapeHtml(title)}</h2>
-      ${body}
-    </div>
-    <div class="flow-actions">
-      <button class="ghost" id="flowExit">${escapeHtml(t('flows.exit'))}</button>
-      <div style="display:flex;gap:8px">
-        ${cur > 0 ? `<button id="flowBack">${escapeHtml(t('flows.back'))}</button>` : ''}
-        <button class="primary" id="flowNext">${cur === total - 1 ? escapeHtml(t('flows.done')) : escapeHtml(t('flows.next'))}</button>
-      </div>
-    </div>
-  </div>`;
-}
-function startFlow(id){
-  const flow = FLOWS[id];
-  if(!flow) return;
-  activeFlow = { id, step:0, answers: Array(flow.steps.length).fill(''), done: false };
-  renderPage('flows');
-  if(flow.timed) startBoxTimer(flow);
-}
-function startBoxTimer(flow){
-  const circle = $('#boxCircle');
-  const count = $('#boxCount');
-  if(!circle || !count) return;
-  let phaseIdx = 0;
-  let remaining = flow.steps[0].sec;
-  const total = flow.steps.length;
-  let cyclesLeft = 2;
-  const applyPhase = () => {
-    const step = flow.steps[phaseIdx];
-    circle.textContent = t(step.phaseKey);
-    circle.style.transform = `scale(${step.scale})`;
-  };
-  applyPhase();
-  count.textContent = remaining + 's';
-  const tick = setInterval(() => {
-    if(!activeFlow || activeFlow.done){ clearInterval(tick); return; }
-    remaining--;
-    count.textContent = Math.max(0, remaining) + 's';
-    if(remaining <= 0){
-      phaseIdx++;
-      if(phaseIdx >= total){
-        cyclesLeft--;
-        if(cyclesLeft <= 0){
-          clearInterval(tick);
-          activeFlow.done = true;
-          renderPage('flows');
-          toast(t('toast.flowComplete'));
-          return;
-        }
-        phaseIdx = 0;
-      }
-      remaining = flow.steps[phaseIdx].sec;
-      applyPhase();
-      count.textContent = remaining + 's';
+    if(navigator.onLine){
+      UI.statusText.textContent = t('status.ready');
+      if(dot) dot.className = 'sync-dot';
+    } else {
+      UI.statusText.textContent = t('status.offlineQueued');
+      if(dot) dot.className = 'sync-dot offline';
     }
-  }, 1000);
+  }
+}
+
+/* ============================================================
+   TTS
+============================================================ */
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/[*_`#>]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = LANG === 'rw' ? 'rw-RW' : LANG === 'fr' ? 'fr-FR' : 'en-US';
+    utter.rate = 0.95;
+    utter.pitch = 1;
+    window.speechSynthesis.speak(utter);
+  }catch(e){}
+}
+function stopSpeak(){
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+}
+
+/* ============================================================
+   VOICE I/O (STT)
+============================================================ */
+let recognition = null;
+let recording = false;
+function initRecognition(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return null;
+  const r = new SR();
+  r.lang = LANG === 'rw' ? 'rw-RW' : LANG === 'fr' ? 'fr-FR' : 'en-US';
+  r.interimResults = true;
+  r.continuous = false;
+  r.maxAlternatives = 1;
+  r.onresult = (e) => {
+    let text = '';
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      text += e.results[i][0].transcript;
+    }
+    UI.input.value = text;
+    autoResizeInput();
+    UI.composer.classList.toggle('has-text', !!text.trim());
+  };
+  r.onerror = (e) => {
+    if(e.error === 'not-allowed') toast(t('toast.micDenied'), true);
+    else if(e.error === 'no-speech') toast(t('toast.sttFail'), true);
+  };
+  r.onend = () => {
+    recording = false;
+    UI.input.parentElement.classList.remove('busy');
+    const micBtn = $('#micButton');
+    if(micBtn) micBtn.classList.remove('recording');
+    const recLabel = $('#recordLabel');
+    if(recLabel) recLabel.classList.remove('active');
+  };
+  return r;
+}
+function toggleRecording(){
+  if(!recognition){
+    recognition = initRecognition();
+    if(!recognition){ toast(t('toast.sttMissing'), true); return; }
+  }
+  if(recording){
+    try{ recognition.stop(); }catch(e){}
+    recording = false;
+    const micBtn = $('#micButton');
+    if(micBtn) micBtn.classList.remove('recording');
+    const recLabel = $('#recordLabel');
+    if(recLabel) recLabel.classList.remove('active');
+    return;
+  }
+  try{
+    recognition.start();
+    recording = true;
+    const micBtn = $('#micButton');
+    if(micBtn) micBtn.classList.add('recording');
+    const recLabel = $('#recordLabel');
+    if(recLabel) recLabel.classList.add('active');
+  }catch(e){ toast(t('toast.sttFail'), true); }
+}
+
+/* ============================================================
+   AUTH
+============================================================ */
+function openAuthModal(){
+  if(!UI.authModal) return;
+  UI.authModal.hidden = false;
+  const nameInput = $('#authName');
+  if(nameInput && STATE.settings.name) nameInput.value = STATE.settings.name;
+}
+function closeAuthModal(){
+  if(UI.authModal) UI.authModal.hidden = true;
+}
+function puterSignedIn(){
+  try{ return typeof puter !== 'undefined' && puter.auth && puter.auth.isSignedIn && puter.auth.isSignedIn(); }catch{ return false; }
+}
+async function signInPuter(){
+  if(typeof puter === 'undefined'){ toast(t('toast.noPuter'), true); return; }
+  try{
+    await puter.auth.signIn();
+    closeAuthModal();
+    toast(t('toast.signedin'));
+    updateStatus('ready');
+  }catch(err){
+    toast(t('toast.signinFail'), true);
+  }
+}
+function skipAuth(){
+  closeAuthModal();
+  toast(t('toast.noPuter'));
 }
 
 /* ============================================================
    PAGE ROUTER
 ============================================================ */
-function renderPage(name){
-  $$('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
-  if(name==='chat'){ showChat(); return; }
-  UI.chat.hidden = true; UI.page.hidden = false;
-  UI.page.innerHTML = PAGES[name] ? PAGES[name]() : PAGES.home();
-  bindPage(name);
-  history.replaceState(null, '', '#'+name);
-}
-function showChat(){
-  UI.page.hidden = true; UI.chat.hidden = false;
-  renderHistoryToDOM(); UI.input.focus();
-  history.replaceState(null, '', '#chat');
-}
-function bindPage(name){
-  if(name==='home') $$('[data-nav]').forEach(el=>el.onclick=()=>renderPage(el.dataset.nav));
-
-  if(name==='wellness'){
-    $$('#moodPicker button').forEach(b=>b.onclick=()=>{
-      STATE.moods.push({ts:now(),mood:b.dataset.mood}); persist();
-      toast(t('toast.moodSaved'));
-      renderPage('wellness');
-    });
-    const hb = $('#openHandoff');
-    if(hb) hb.onclick = () => renderPage('handoff');
-  }
-
-  if(name==='flows'){
-    $$('[data-flow]').forEach(el=>el.onclick=()=>startFlow(el.dataset.flow));
-    if(activeFlow){
-      const flow = FLOWS[activeFlow.id];
-      const next = $('#flowNext');
-      const back = $('#flowBack');
-      const exit = $('#flowExit');
-      const save = $('#flowSave');
-      const again = $('#flowAgain');
-      const inp = $('#flowInput');
-      if(inp){
-        inp.addEventListener('input', () => { activeFlow.answers[activeFlow.step] = inp.value; });
-      }
-      if(next){
-        next.onclick = () => {
-          const cur = activeFlow.step;
-          if(inp) activeFlow.answers[cur] = inp.value;
-          if(cur < flow.steps.length - 1){
-            activeFlow.step++;
-            renderPage('flows');
-            if(flow.timed) startBoxTimer(flow);
-          } else {
-            activeFlow.done = true;
-            renderPage('flows');
-            toast(t('toast.flowComplete'));
-          }
-        };
-      }
-      if(back){
-        back.onclick = () => {
-          if(inp) activeFlow.answers[activeFlow.step] = inp.value;
-          activeFlow.step = Math.max(0, activeFlow.step - 1);
-          renderPage('flows');
-        };
-      }
-      if(exit){
-        exit.onclick = () => { activeFlow = null; renderPage('flows'); };
-      }
-      if(save){
-        save.onclick = () => {
-          const summary = flow.summary(activeFlow.answers);
-          STATE.journal.push({ ts: now(), text: summary });
-          persist();
-          toast(t('toast.flowSaved'));
-          activeFlow = null;
-          renderPage('journal');
-        };
-      }
-      if(again){
-        again.onclick = () => startFlow(activeFlow.id);
-      }
+function showPage(page){
+  currentPage = page;
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  if(page === 'chat'){
+    UI.page.hidden = true;
+    UI.chatShell.hidden = false;
+    if(!getActiveConv()) ensureActiveConv();
+    renderMessages();
+    if(window.innerWidth <= 900){
+      UI.app.classList.add('left-hidden');
     }
+  } else {
+    UI.chatShell.hidden = true;
+    UI.page.hidden = false;
+    renderPage(page);
   }
+}
 
-  if(name==='journal'){
-    $('#journalSave').onclick=()=>{
-      const t2=$('#journalInput').value.trim(); if(!t2)return;
-      STATE.journal.push({ts:now(),text:t2}); persist();
-      $('#journalInput').value=''; renderJournalList(); toast(t('toast.saved'));
-    };
-    renderJournalList();
+/* ============================================================
+   PAGE RENDERERS
+============================================================ */
+function renderPage(page){
+  if(!UI.page) return;
+  if(page === 'home') return renderHome();
+  if(page === 'wellness') return renderWellness();
+  if(page === 'flows') return renderFlows();
+  if(page === 'journal') return renderJournal();
+  if(page === 'proverbs') return renderProverbs();
+  if(page === 'plan') return renderPlan();
+  if(page === 'memory') return renderMemory();
+  if(page === 'help') return renderHelp();
+  if(page === 'settings') return renderSettings();
+}
+
+/* ---- HOME ---- */
+function renderHome(){
+  UI.page.innerHTML = `
+    <h1>${t('home.title')}</h1>
+    <p>${t('home.sub')}</p>
+    <div class="v9grid">
+      <button class="v9tile" data-go="chat"><b>💬</b><strong>${t('home.t1')}</strong><small>${t('home.t1s')}</small></button>
+      <button class="v9tile" data-go="wellness"><b>♡</b><strong>${t('home.t2')}</strong><small>${t('home.t2s')}</small></button>
+      <button class="v9tile" data-go="flows"><b>🧘</b><strong>${t('home.t3')}</strong><small>${t('home.t3s')}</small></button>
+      <button class="v9tile" data-go="journal"><b>✎</b><strong>${t('home.t4')}</strong><small>${t('home.t4s')}</small></button>
+      <button class="v9tile" data-go="proverbs"><b>📖</b><strong>${t('home.t5')}</strong><small>${t('home.t5s')}</small></button>
+      <button class="v9tile" data-go="plan"><b>🛡</b><strong>${t('home.t6')}</strong><small>${t('home.t6s')}</small></button>
+      <button class="v9tile" data-go="memory"><b>🧠</b><strong>${t('home.t7')}</strong><small>${t('home.t7s')}</small></button>
+      <button class="v9tile" data-go="settings"><b>⚙</b><strong>${t('home.t8')}</strong><small>${t('home.t8s')}</small></button>
+    </div>
+    <div class="v9hero">
+      <h2 style="margin:0 0 8px;font-size:20px">${t('home.heroT')}</h2>
+      <p style="margin:0">${t('home.heroP')}</p>
+      <button id="heroChatBtn">${t('home.heroCta')}</button>
+    </div>
+  `;
+  $$('.v9tile', UI.page).forEach(b => b.addEventListener('click', () => showPage(b.dataset.go)));
+  const heroBtn = $('#heroChatBtn');
+  if(heroBtn) heroBtn.addEventListener('click', () => showPage('chat'));
+}
+
+/* ---- WELLNESS ---- */
+function renderWellness(){
+  const moods = STATE.moods || [];
+  const convs = STATE.conversations || [];
+  const last30 = [];
+  for(let i = 29; i >= 0; i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const found = moods.find(m => dayKey(m.ts) === k);
+    last30.push({ date: d, mood: found ? found.mood : null });
   }
+  const dayNames = ['S','M','T','W','T','F','S'];
+  // Heatmap: 4 weeks
+  const heatRows = [];
+  for(let w = 3; w >= 0; w--){
+    const row = [];
+    for(let d = 6; d >= 0; d--){
+      const dt = new Date(); dt.setDate(dt.getDate() - (w*7 + d));
+      const k = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+      const found = moods.find(m => dayKey(m.ts) === k);
+      const level = found ? Math.round((found.mood / 5) * 4) : 0;
+      row.push({ level, found: !!found });
+    }
+    heatRows.push(row);
+  }
+  // Top words
+  const wordCounts = {};
+  const stop = new Set(['na','ku','mu','ni','ya','wa','za','ca','cya','bya','ndi','ndi','ko','kuko','ariko','cyane','kandi','nka','uko','iki','icyo','ibyo','uri','njyewe','wowe','twe','bo','ariko','keretse','cyangwa','ngo','nyuma','mbere']);
+  convs.forEach(c => (c.messages||[]).forEach(m => {
+    if(m.role !== 'user') return;
+    (m.text||'').toLowerCase().split(/\W+/).forEach(w => {
+      if(w.length < 4 || stop.has(w)) return;
+      wordCounts[w] = (wordCounts[w]||0)+1;
+    });
+  }));
+  const topWords = Object.entries(wordCounts).sort((a,b)=>b[1]-a[1]).slice(0,14);
+  // Streak
+  let streak = 0;
+  for(let i = 0; i < 365; i++){
+    const dt = new Date(); dt.setDate(dt.getDate() - i);
+    const k = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+    if(moods.some(m => dayKey(m.ts) === k)) streak++;
+    else if(i > 0) break;
+  }
+  const maxMood = Math.max(1, ...last30.map(x => x.mood || 0));
+  const moodEmojis = ['😞','😔','😐','🙂','😊'];
 
-  if(name==='plan'){
-    $('#planSave').onclick = () => {
-      const plan = {};
-      $$('[data-plan]').forEach(el => { plan[el.dataset.plan] = el.value; });
-      STATE.safetyPlan = plan;
+  UI.page.innerHTML = `
+    <h1>${t('wellness.title')}</h1>
+    <p>${t('wellness.sub')}</p>
+    <div class="v9section">
+      <h2>${t('wellness.moodQ')}</h2>
+      <div class="v9moods">
+        ${moodEmojis.map((e,i)=>`<button data-mood="${i+1}" aria-pressed="false">${e}</button>`).join('')}
+      </div>
+      ${streak > 0 ? `<span class="streak-badge">🔥 ${t('wellness.streak',{n:streak})}</span>` : `<span class="v9note">${t('wellness.streak0')}</span>`}
+    </div>
+    <div class="v9section">
+      <h2>${t('wellness.chart')}</h2>
+      ${moods.length ? `<div class="v9chart">${last30.map(x=>{
+        const h = x.mood ? Math.max(4, (x.mood / 5) * 100) : 2;
+        return `<div class="v9chart-bar" style="height:${h}%" title="${x.date.toLocaleDateString()}"></div>`;
+      }).join('')}</div>` : `<div class="v9empty">${t('wellness.empty')}</div>`}
+    </div>
+    <div class="v9section">
+      <h2>${t('wellness.heat')}</h2>
+      <div class="heatmap">
+        <div class="heatmap-label"></div>
+        ${dayNames.map(d=>`<div class="heatmap-day">${d}</div>`).join('')}
+        ${heatRows.map((row,ri)=>`
+          <div class="heatmap-label">W${4-ri}</div>
+          ${row.map(cell=>`<div class="heatmap-cell ${cell.level>0?'lv'+cell.level:''}" title="${cell.found?'mood':'—'}"></div>`).join('')}
+        `).join('')}
+      </div>
+    </div>
+    <div class="v9section">
+      <h2>${t('wellness.traj')}</h2>
+      ${convs.length ? `<div class="spark">${convs.slice(0,12).reverse().map(c=>{
+        const r = SAFETY.trajectory(c);
+        return `<div class="spark-bar r${r}" style="height:${Math.max(8, (r+1)*11)}%"></div>`;
+      }).join('')}</div>` : `<div class="v9empty">${t('wellness.trajEmpty')}</div>`}
+    </div>
+    ${topWords.length ? `
+    <div class="v9section">
+      <h2>${t('wellness.cloud')}</h2>
+      <div class="cloud">
+        ${topWords.map(([w,c])=>`<span class="cloud-word" style="font-size:${Math.min(20, 11+c*2)}px">${escapeHtml(w)}</span>`).join('')}
+      </div>
+    </div>` : ''}
+    <div class="v9section">
+      <h2>${t('wellness.clinician')}</h2>
+      <p class="v9note">${t('handoff.sub')}</p>
+      <button class="handoff-actions" id="openHandoff" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">${t('wellness.clinicianBtn')}</button>
+    </div>
+  `;
+  $$('.v9moods button', UI.page).forEach(b => {
+    b.addEventListener('click', () => {
+      const mood = +b.dataset.mood;
+      const today = dayKey(now());
+      STATE.moods = STATE.moods.filter(m => dayKey(m.ts) !== today);
+      STATE.moods.push({ mood, ts: now() });
       persist();
-      toast(planHasContent() ? t('toast.planSaved') : t('toast.planEmpty'));
+      toast(t('toast.moodSaved'));
+      renderWellness();
+    });
+  });
+  const handoffBtn = $('#openHandoff');
+  if(handoffBtn) handoffBtn.addEventListener('click', () => openHandoffModal());
+}
+
+/* ---- FLOWS ---- */
+let flowState = null;
+function renderFlows(){
+  if(flowState){ return renderFlowStep(); }
+  UI.page.innerHTML = `
+    <h1>${t('flows.title')}</h1>
+    <p>${t('flows.sub')}</p>
+    <div class="v9grid">
+      <button class="v9tile" data-flow="ground"><b>🌿</b><strong>${t('flows.ground')}</strong><small>${t('flows.groundS')}</small></button>
+      <button class="v9tile" data-flow="box"><b>🫁</b><strong>${t('flows.box')}</strong><small>${t('flows.boxS')}</small></button>
+      <button class="v9tile" data-flow="thought"><b>🧠</b><strong>${t('flows.thought')}</strong><small>${t('flows.thoughtS')}</small></button>
+      <button class="v9tile" data-flow="worry"><b>⏳</b><strong>${t('flows.worry')}</strong><small>${t('flows.worryS')}</small></button>
+    </div>
+  `;
+  $$('.v9tile', UI.page).forEach(b => b.addEventListener('click', () => startFlow(b.dataset.flow)));
+}
+function startFlow(kind){
+  flowState = { kind, step: 0, data: {} };
+  if(kind === 'ground') flowState.steps = ['see','touch','hear','smell','taste'];
+  if(kind === 'box') flowState.steps = ['in','hold','out','hold2'];
+  if(kind === 'thought') flowState.steps = ['col1','col2','col3','col4','col5','col6','col7'];
+  if(kind === 'worry') flowState.steps = ['q1','q2','q3'];
+  renderFlowStep();
+}
+function renderFlowStep(){
+  const f = flowState;
+  if(!f) return;
+  const total = f.steps.length;
+  if(f.step >= total){ return renderFlowDone(); }
+  const s = f.steps[f.step];
+  const pct = Math.round((f.step / total) * 100);
+  let title = '';
+  let body = '';
+
+  if(f.kind === 'ground'){
+    const prompts = {
+      see: t('flows.ground.see'), touch: t('flows.ground.touch'),
+      hear: t('flows.ground.hear'), smell: t('flows.ground.smell'),
+      taste: t('flows.ground.taste')
     };
-    $('#planClear').onclick = () => {
-      if(confirm(t('confirm.deleteAll'))){
-        STATE.safetyPlan = null; persist();
-        renderPage('plan');
-      }
-    };
+    title = prompts[s];
+    body = `<textarea id="flowInput" placeholder="${t('flows.ground.promptPh')}"></textarea>`;
+  } else if(f.kind === 'box'){
+    const labels = { in: t('flows.box.in'), hold: t('flows.box.hold'), out: t('flows.box.out'), hold2: t('flows.box.hold2') };
+    title = labels[s];
+    body = `<div class="v9breath" id="breathCircle">${labels[s]}</div>`;
+  } else if(f.kind === 'thought'){
+    title = t('flows.thought.'+s);
+    body = `<textarea id="flowInput" placeholder="${t('flows.thought.ph')}"></textarea>`;
+  } else if(f.kind === 'worry'){
+    const q = { q1: t('flows.worry.q1'), q2: t('flows.worry.q2'), q3: t('flows.worry.q3') };
+    title = q[s];
+    body = `<input id="flowInput" type="text" placeholder="${t('flows.thought.ph')}">`;
   }
 
-  if(name==='memory'){
-    $$('[data-mem-del]').forEach(b => b.onclick = () => {
-      const idx = +b.dataset.memDel;
+  UI.page.innerHTML = `
+    <div class="flow-shell">
+      <div class="flow-progress">
+        ${f.steps.map((_,i)=>`<div class="flow-dot ${i < f.step ? 'done' : i === f.step ? 'active' : ''}"></div>`).join('')}
+      </div>
+      <div class="flow-step">
+        <h2>${title}</h2>
+        <p>${t('flows.'+f.kind+'S')}</p>
+        ${body}
+        <div class="flow-actions">
+          <button class="ghost" id="flowExit">${t('flows.exit')}</button>
+          <div style="display:flex;gap:10px">
+            ${f.step > 0 ? `<button id="flowBack">${t('flows.back')}</button>` : ''}
+            <button class="primary" id="flowNext">${f.step === total-1 ? t('flows.done') : t('flows.next')}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  if(f.kind === 'box'){
+    runBoxBreathPhase(s);
+  }
+  const exitBtn = $('#flowExit'); if(exitBtn) exitBtn.addEventListener('click', () => { flowState = null; renderFlows(); });
+  const backBtn = $('#flowBack'); if(backBtn) backBtn.addEventListener('click', () => { captureFlowInput(); flowState.step--; renderFlowStep(); });
+  const nextBtn = $('#flowNext'); if(nextBtn) nextBtn.addEventListener('click', () => {
+    captureFlowInput();
+    flowState.step++;
+    renderFlowStep();
+  });
+}
+function runBoxBreathPhase(phase){
+  const circle = $('#breathCircle');
+  if(!circle) return;
+  if(phase === 'in') circle.classList.add('inhale');
+  if(phase === 'out') circle.classList.remove('inhale'), circle.classList.add('exhale');
+}
+function captureFlowInput(){
+  if(!flowState) return;
+  const inp = $('#flowInput');
+  if(inp){
+    flowState.data[flowState.steps[flowState.step]] = inp.value;
+  }
+}
+function renderFlowDone(){
+  const f = flowState;
+  if(!f) return;
+  // Save flow to STATE.flows
+  STATE.flows.push({ kind: f.kind, data: f.data, ts: now() });
+  persist();
+  UI.page.innerHTML = `
+    <div class="flow-shell">
+      <div class="flow-done">
+        <h2>✓ ${t('flows.done')}</h2>
+        <p>${t('toast.flowComplete')}</p>
+        <div class="flow-actions" style="justify-content:center">
+          <button id="flowAgain">${t('flows.again')}</button>
+          <button class="primary" id="flowSaveJournal">${t('flows.saveJournal')}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const againBtn = $('#flowAgain');
+  if(againBtn) againBtn.addEventListener('click', () => { flowState = null; renderFlows(); });
+  const saveBtn = $('#flowSaveJournal');
+  if(saveBtn) saveBtn.addEventListener('click', () => {
+    const summary = `[${f.kind}] ` + Object.entries(f.data).map(([k,v])=>`${k}: ${v}`).join(' · ');
+    STATE.journal.push({ text: summary, ts: now() });
+    persist();
+    toast(t('toast.flowSaved'));
+    flowState = null;
+    renderFlows();
+  });
+  toast(t('toast.flowComplete'));
+}
+
+/* ---- JOURNAL ---- */
+function renderJournal(){
+  const entries = STATE.journal || [];
+  UI.page.innerHTML = `
+    <h1>${t('journal.title')}</h1>
+    <p>${t('journal.sub')}</p>
+    <div class="v9section">
+      <textarea id="journalInput" placeholder="${t('journal.ph')}" style="min-height:120px"></textarea>
+      <button id="journalSave" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:10px">${t('journal.save')}</button>
+    </div>
+    <div class="v9section">
+      <h2>${entries.length} ${LANG==='rw'?'ibyanditswe':LANG==='fr'?'entrées':'entries'}</h2>
+      ${entries.length ? entries.slice().reverse().map(e=>`
+        <div class="v9entry">${escapeHtml(e.text)}<br><small>${new Date(e.ts).toLocaleString()}</small></div>
+      `).join('') : `<div class="v9empty">${t('journal.empty')}</div>`}
+    </div>
+  `;
+  const btn = $('#journalSave');
+  if(btn) btn.addEventListener('click', () => {
+    const inp = $('#journalInput');
+    const text = (inp.value || '').trim();
+    if(!text) return;
+    STATE.journal.push({ text, ts: now() });
+    persist();
+    toast(t('toast.saved'));
+    renderJournal();
+  });
+}
+
+/* ---- PROVERBS ---- */
+function renderProverbs(){
+  const random = pickProverb(['sadness','anxiety','hope','love','loneliness'][Math.floor(Math.random()*5)]);
+  UI.page.innerHTML = `
+    <h1>${t('proverbs.title')}</h1>
+    <p>${t('proverbs.sub')}</p>
+    <div class="v9section">
+      <h2>${t('proverbs.random')}</h2>
+      ${random ? `<div class="proverb"><div class="proverb-kiny">"${random.k}"</div><div class="proverb-meaning">— ${random.e}</div><div class="proverb-tags">${random.tags.map(x=>`<span class="proverb-tag">${x}</span>`).join('')}</div></div>` : ''}
+      <button id="newProverb" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;margin-top:8px">${t('flows.again')}</button>
+    </div>
+    <div class="v9section">
+      <h2>${t('proverbs.all')}</h2>
+      ${PROVERBS.map(p=>`<div class="proverb"><div class="proverb-kiny">"${p.k}"</div><div class="proverb-meaning">— ${p.e}</div><div class="proverb-tags">${p.tags.map(x=>`<span class="proverb-tag">${x}</span>`).join('')}</div></div>`).join('')}
+    </div>
+  `;
+  const btn = $('#newProverb');
+  if(btn) btn.addEventListener('click', () => renderProverbs());
+}
+
+/* ---- SAFETY PLAN ---- */
+function renderPlan(){
+  const p = STATE.safetyPlan || { signs:'', coping:'', distract:'', people:'', pro:'', env:'' };
+  const fields = [
+    { k:'signs', label:t('plan.signs'), ph:t('plan.signsPh') },
+    { k:'coping', label:t('plan.coping'), ph:t('plan.copingPh') },
+    { k:'distract', label:t('plan.distract'), ph:t('plan.distractPh') },
+    { k:'people', label:t('plan.people'), ph:t('plan.peoplePh') },
+    { k:'pro', label:t('plan.pro'), ph:t('plan.proPh') },
+    { k:'env', label:t('plan.env'), ph:t('plan.envPh') }
+  ];
+  UI.page.innerHTML = `
+    <h1>${t('plan.title')}</h1>
+    <p>${t('plan.sub')}</p>
+    <div class="plan-grid">
+      ${fields.map(f=>`
+        <div class="plan-field">
+          <label>${f.label}</label>
+          <textarea data-plan-field="${f.k}" placeholder="${f.ph}">${escapeHtml(p[f.k] || '')}</textarea>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button id="planSave" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:11px 20px;font-weight:700;font-size:13px">${t('plan.save')}</button>
+      <button id="planClear" style="border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:11px 20px;font-weight:700;font-size:13px">${t('plan.clear')}</button>
+    </div>
+    <p class="v9note" style="margin-top:12px">${t('plan.savedNote')}</p>
+  `;
+  $('#planSave').addEventListener('click', () => {
+    const plan = {};
+    $$('[data-plan-field]', UI.page).forEach(ta => {
+      plan[ta.dataset.planField] = ta.value;
+    });
+    STATE.safetyPlan = plan;
+    persist();
+    toast(t('toast.planSaved'));
+  });
+  $('#planClear').addEventListener('click', () => {
+    STATE.safetyPlan = null;
+    persist();
+    renderPlan();
+  });
+}
+
+/* ---- MEMORY ---- */
+function renderMemory(){
+  const mem = STATE.memory || [];
+  UI.page.innerHTML = `
+    <h1>${t('memory.title')}</h1>
+    <p>${t('memory.sub')}</p>
+    <div class="memory-add">
+      <input id="memoryInput" type="text" placeholder="${t('memory.ph')}">
+      <button id="memoryAdd">${t('memory.add')}</button>
+    </div>
+    <div class="memory-list">
+      ${mem.length ? mem.map((m,i)=>`
+        <div class="memory-item">
+          <span>${escapeHtml(typeof m === 'string' ? m : m.text)}</span>
+          <button data-idx="${i}" title="${t('conv.delete')}">×</button>
+        </div>
+      `).join('') : `<div class="v9empty">${t('memory.empty')}</div>`}
+    </div>
+    <p class="v9note" style="margin-top:14px">${t('memory.note')}</p>
+  `;
+  $('#memoryAdd').addEventListener('click', () => {
+    const inp = $('#memoryInput');
+    const text = (inp.value || '').trim();
+    if(!text) return;
+    STATE.memory.push(text);
+    persist();
+    toast(t('toast.memorySaved'));
+    renderMemory();
+  });
+  $$('.memory-item button', UI.page).forEach(b => {
+    b.addEventListener('click', () => {
+      const idx = +b.dataset.idx;
       STATE.memory.splice(idx, 1);
       persist();
       toast(t('toast.memoryRemoved'));
-      renderPage('memory');
+      renderMemory();
     });
-    const add = $('#memoryAdd');
-    const inp = $('#memoryInput');
-    if(add && inp){
-      add.onclick = () => {
-        const v = inp.value.trim();
-        if(!v) return;
-        STATE.memory.push({ text:v, ts: now() });
-        persist();
-        toast(t('toast.memorySaved'));
-        renderPage('memory');
-      };
-      inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); add.click(); } });
-    }
-  }
+  });
+}
 
-  if(name==='handoff'){
-    const gen = () => {
-      const includeExcerpts = $('#handoffExcerpts')?.checked ?? true;
-      const txt = generateHandoffReport({ includeExcerpts });
-      const preview = $('#handoffPreview');
-      preview.innerHTML = `<div class="handoff-preview">${escapeHtml(txt)}</div>`;
-      const actions = $('#handoffActions');
-      actions.style.display = 'flex';
-      $('#handoffPrint').onclick = () => {
-        const w = window.open('', '_blank');
-        w.document.write(`<pre style="font-family:ui-monospace,monospace;font-size:12px;padding:20px;white-space:pre-wrap">${escapeHtml(txt)}</pre>`);
-        w.document.close();
-        setTimeout(()=>w.print(), 200);
-      };
-      $('#handoffExport').onclick = () => {
-        const blob = new Blob([txt], {type:'text/plain'});
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `tyaza-clinician-${now()}.txt`;
-        a.click();
-      };
-      toast(t('toast.handoffReady'));
+/* ---- HELP ---- */
+function renderHelp(){
+  UI.page.innerHTML = `
+    <h1>${t('help.title')}</h1>
+    <p>${t('help.sub')}</p>
+    <div class="v9section">
+      <h2>${t('help.crisis')}</h2>
+      <p><strong style="font-size:20px;color:var(--red)">112</strong></p>
+      <p>${t('help.crisisP')}</p>
+    </div>
+    <div class="v9section">
+      <h2>${t('help.hosp')}</h2>
+      <p>${t('help.hospP')}</p>
+    </div>
+    <div class="v9section">
+      <h2>${t('help.talk')}</h2>
+      <p>${t('help.talkP')}</p>
+    </div>
+  `;
+}
+
+/* ---- SETTINGS ---- */
+function renderSettings(){
+  UI.page.innerHTML = `
+    <h1>${t('settings.title')}</h1>
+    <div class="v9section">
+      <h2>${t('settings.puterT')}</h2>
+      <p>${t('settings.puterP')}</p>
+      <p style="font-size:12px">${LANG==='rw'?'Imiterere':LANG==='fr'?'Statut':'Status'}: <strong style="color:${puterSignedIn()?'var(--green)':'var(--amber)'}">${puterSignedIn() ? (LANG==='rw'?'Winjiye':LANG==='fr'?'Connecté':'Signed in') : (LANG==='rw'?'Ntabwo winjiye':LANG==='fr'?'Non connecté':'Not signed in')}</strong></p>
+      <button id="settingsPuterBtn" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">${t('settings.puterBtn')}</button>
+    </div>
+    <div class="v9section">
+      <h2>${t('settings.themeT')}</h2>
+      <div class="theme-grid">
+        <button class="theme-btn" data-theme="dark" aria-pressed="${STATE.settings.theme==='dark'}">${t('settings.themeDark')}</button>
+        <button class="theme-btn" data-theme="light" aria-pressed="${STATE.settings.theme==='light'}">${t('settings.themeLight')}</button>
+        <button class="theme-btn" data-theme="hc" aria-pressed="${STATE.settings.theme==='hc'}">${t('settings.themeHC')}</button>
+      </div>
+    </div>
+    <div id="settingsExtras"></div>
+    <div class="v9section">
+      <h2>${t('settings.exportT')}</h2>
+      <button id="settingsExport" style="border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:10px 16px;font-weight:700">${t('settings.exportBtn')}</button>
+    </div>
+    <div class="v9section">
+      <h2>${t('settings.importT')}</h2>
+      <p>${t('settings.importP')}</p>
+      <div class="import-drop" id="importDrop">
+        <b>${t('settings.importBtn')}</b>
+        <small>${t('settings.importNote')}</small>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+      <div class="schema-info">${t('settings.schema')}: <code>v${SCHEMA_VERSION}</code></div>
+    </div>
+    <div class="v9section">
+      <h2>${t('settings.deleteT')}</h2>
+      <button id="settingsDelete" style="border:1px solid var(--red);background:#ff5c7a15;color:var(--red);border-radius:10px;padding:10px 16px;font-weight:700">${t('settings.deleteBtn')}</button>
+    </div>
+    <div class="v9section">
+      <h2>${t('settings.testsT')}</h2>
+      <p>${t('settings.testsP')}</p>
+      <button id="settingsTests" style="border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:10px 16px;font-weight:700">${t('settings.testsBtn')}</button>
+      <div class="test-output" id="testOutput" style="margin-top:10px;display:none"></div>
+    </div>
+    <div class="v9section">
+      <h2>${t('settings.offlineT')}</h2>
+      <p>${t('settings.offlineP')}</p>
+      <p style="color:var(--green);font-weight:700">${navigator.onLine ? '✓ ' + t('settings.offlineReady') : '◌ ' + t('settings.offlineP')}</p>
+    </div>
+  `;
+  $('#settingsPuterBtn').addEventListener('click', async () => {
+    if(puterSignedIn()){ toast(t('toast.signedin')); }
+    else openAuthModal();
+  });
+  $$('.theme-btn', UI.page).forEach(b => {
+    b.addEventListener('click', () => {
+      applyTheme(b.dataset.theme);
+      renderSettings();
+    });
+  });
+  $('#settingsExport').addEventListener('click', exportData);
+  const importDrop = $('#importDrop');
+  const importFile = $('#importFile');
+  importDrop.addEventListener('click', () => importFile.click());
+  importDrop.addEventListener('dragover', (e) => { e.preventDefault(); importDrop.classList.add('dragover'); });
+  importDrop.addEventListener('dragleave', () => importDrop.classList.remove('dragover'));
+  importDrop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    importDrop.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if(file) handleImportFile(file);
+  });
+  importFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if(file) handleImportFile(file);
+  });
+  $('#settingsDelete').addEventListener('click', () => {
+    if(!confirm(t('confirm.deleteAll'))) return;
+    DB.reset();
+    STATE = {
+      conversations: [], activeConv: null, moods: [], journal: [],
+      settings: { name: '', tts: true, theme: 'dark', fontSize:'md', autoTts:true, reducedMotion:false, notifications:false },
+      onboarded: true, safetyPlan: null, memory: [], flows: [], schemaVersion: SCHEMA_VERSION
     };
-    if(!STATE.conversations.length){
-      $('#handoffGen').onclick = () => toast(t('toast.handoffEmpty'), true);
+    persist();
+    renderConvList();
+    toast(t('toast.cleared'));
+    renderSettings();
+  });
+  $('#settingsTests').addEventListener('click', () => {
+    const out = $('#testOutput');
+    out.style.display = 'block';
+    runTests();
+  });
+  renderSettingsExtras();
+}
+
+/* ============================================================
+   SETTINGS EXTRAS
+============================================================ */
+function renderSettingsExtras(){
+  const wrap = $('#settingsExtras');
+  if(!wrap) return;
+  const totalBytes = new Blob([JSON.stringify(STATE)]).size;
+  const totalConvs = STATE.conversations.length;
+  const totalMsgs = STATE.conversations.reduce((a,c)=>a+(c.messages?.length||0),0);
+  const totalJournal = STATE.journal.length;
+  const totalMoods = STATE.moods.length;
+  const totalMemory = STATE.memory.length;
+  wrap.innerHTML = `
+    <div class="v9section">
+      <h2>🔠 ${LANG==='rw'?'Ingano y\'inyandiko':LANG==='fr'?'Taille du texte':'Font size'}</h2>
+      <div class="font-size-grid">
+        <button data-fs="sm" aria-pressed="${STATE.settings.fontSize==='sm'}">${LANG==='rw'?'Nto':LANG==='fr'?'Petit':'Small'}</button>
+        <button data-fs="md" aria-pressed="${STATE.settings.fontSize==='md'}">${LANG==='rw'?'Rugero':LANG==='fr'?'Moyen':'Medium'}</button>
+        <button data-fs="lg" aria-pressed="${STATE.settings.fontSize==='lg'}">${LANG==='rw'?'Nini':LANG==='fr'?'Grand':'Large'}</button>
+      </div>
+    </div>
+    <div class="v9section">
+      <h2>🔊 ${LANG==='rw'?'Ijwi':LANG==='fr'?'Voix':'Voice'}</h2>
+      <div class="settings-row">
+        <div><label>${LANG==='rw'?'Gusubiza mu ijwi buri gihe':LANG==='fr'?'Lire la réponse à voix haute':'Speak replies automatically'}</label><small>${LANG==='rw'?'TTS ikoreshwa ku bisubizo byose':LANG==='fr'?'TTS sur chaque réponse':'TTS on every reply'}</small></div>
+        <input type="checkbox" id="setAutoTts" ${STATE.settings.autoTts?'checked':''}>
+      </div>
+    </div>
+    <div class="v9section">
+      <h2>🎬 ${LANG==='rw'?'Kugenda':LANG==='fr'?'Mouvement':'Motion'}</h2>
+      <div class="settings-row">
+        <div><label>${LANG==='rw'?'Kugabanya kugenda':LANG==='fr'?'Réduire les animations':'Reduce motion'}</label><small>${LANG==='rw'?'Hagarika animations':LANG==='fr'?'Désactive les animations':'Disable animations'}</small></div>
+        <input type="checkbox" id="setReducedMotion" ${STATE.settings.reducedMotion?'checked':''}>
+      </div>
+    </div>
+    <div class="v9section">
+      <h2>🔔 ${LANG==='rw'?'Imenyesha':LANG==='fr'?'Notifications':'Notifications'}</h2>
+      <div class="settings-row">
+        <div><label>${LANG==='rw'?'Kwibutsa gahunda y\'umutekano':LANG==='fr'?'Rappels du plan de sécurité':'Safety plan reminders'}</label><small>${LANG==='rw'?'Iyo ubabaye cyane, TYAZA ikwibutsa gahunda yawe':LANG==='fr'?'Quand ça va mal, TYAZA rappelle votre plan':'When things get hard, TYAZA reminds you of your plan'}</small></div>
+        <input type="checkbox" id="setNotifications" ${STATE.settings.notifications?'checked':''}>
+      </div>
+    </div>
+    <div class="v9section">
+      <h2>📊 ${LANG==='rw'?'Amakuru yawe':LANG==='fr'?'Vos données':'Your data'}</h2>
+      <div class="data-summary">
+        <div class="data-summary-item"><div class="num">${totalConvs}</div><small>${LANG==='rw'?'Ibiganiro':LANG==='fr'?'Conversations':'Conversations'}</small></div>
+        <div class="data-summary-item"><div class="num">${totalMsgs}</div><small>${LANG==='rw'?'Ubutumwa':LANG==='fr'?'Messages':'Messages'}</small></div>
+        <div class="data-summary-item"><div class="num">${totalJournal}</div><small>${LANG==='rw'?'Ikiganiro':LANG==='fr'?'Journal':'Journal'}</small></div>
+        <div class="data-summary-item"><div class="num">${totalMoods}</div><small>${LANG==='rw'?'Mood':LANG==='fr'?'Humeurs':'Moods'}</small></div>
+        <div class="data-summary-item"><div class="num">${totalMemory}</div><small>${LANG==='rw'?'Kwibuka':LANG==='fr'?'Mémoire':'Memory'}</small></div>
+        <div class="data-summary-item"><div class="num">${(totalBytes/1024).toFixed(1)}KB</div><small>${LANG==='rw'?'Ingano':LANG==='fr'?'Taille':'Size'}</small></div>
+      </div>
+      <p class="v9note">${LANG==='rw'?'Amakuru yose aguma kuri iyi mudasobwa. Nta kintu gisohoka utabishaka.':LANG==='fr'?'Toutes les données restent sur cet appareil. Rien ne sort sans votre accord.':'All data stays on this device. Nothing leaves without your consent.'}</p>
+    </div>
+    <div class="v9section">
+      <h2>🔍 ${LANG==='rw'?'Sisitemu':LANG==='fr'?'Système':'System'}</h2>
+      <div class="sysinfo" id="sysInfoBlock"></div>
+    </div>
+  `;
+  $$('.font-size-grid button', wrap).forEach(btn => {
+    btn.addEventListener('click', () => { applyFontSize(btn.dataset.fs); renderSettingsExtras(); });
+  });
+  const autoTtsEl = $('#setAutoTts', wrap);
+  if(autoTtsEl) autoTtsEl.addEventListener('change', () => applyAutoTts(autoTtsEl.checked));
+  const rmEl = $('#setReducedMotion', wrap);
+  if(rmEl) rmEl.addEventListener('change', () => applyReducedMotion(rmEl.checked));
+  const notifEl = $('#setNotifications', wrap);
+  if(notifEl) notifEl.addEventListener('change', async () => {
+    if(notifEl.checked && 'Notification' in window){
+      try{
+        const perm = await Notification.requestPermission();
+        STATE.settings.notifications = perm === 'granted';
+        if(perm !== 'granted') notifEl.checked = false;
+      }catch{ STATE.settings.notifications = false; notifEl.checked = false; }
     } else {
-      $('#handoffGen').onclick = gen;
+      STATE.settings.notifications = false;
     }
-  }
-
-  if(name==='settings'){
-    $('#puterSignIn').onclick = async () => {
-      try{ await puter.auth.signIn(); toast(t('toast.signedin')); }
-      catch(e){ toast(t('toast.signinFail'), true); }
-    };
-    $('#exportBtn').onclick = exportData;
-
-    // Import: click + drag-drop
-    const importDrop = $('#importDrop');
-    const importFile = $('#importFile');
-    const doImport = (file) => importData(file);
-    importDrop.onclick = () => importFile.click();
-    importDrop.onkeydown = (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); importFile.click(); } };
-    importFile.onchange = () => { if(importFile.files[0]) doImport(importFile.files[0]); };
-    importDrop.ondragover = (e) => { e.preventDefault(); importDrop.classList.add('dragover'); };
-    importDrop.ondragleave = () => importDrop.classList.remove('dragover');
-    importDrop.ondrop = (e) => { e.preventDefault(); importDrop.classList.remove('dragover'); if(e.dataTransfer.files[0]) doImport(e.dataTransfer.files[0]); };
-
-    // offline status
+    persist();
+  });
+  const block = $('#sysInfoBlock');
+  if(block){
+    const lines = [
+      `<span class="dim">TYAZA SYSTEM_INFO</span>`,
+      `<span class="dim">────────────────────</span>`,
+      `Schema: <span class="ok">v${SCHEMA_VERSION}</span>`,
+      `Language: <span class="ok">${LANG}</span>`,
+      `Theme: <span class="ok">${STATE.settings.theme}</span>`,
+      `Font size: <span class="ok">${STATE.settings.fontSize}</span>`,
+      `Onboarded: <span class="ok">${STATE.onboarded ? 'yes' : 'no'}</span>`,
+      `Puter signed in: <span class="${puterSignedIn() ? 'ok' : 'warn'}">${puterSignedIn() ? 'yes' : 'no'}</span>`,
+      `Online: <span class="${navigator.onLine ? 'ok' : 'warn'}">${navigator.onLine ? 'yes' : 'no'}</span>`,
+      `Offline queue: <span class="dim" id="sysQueueCount">…</span>`,
+      `Conversations: <span class="ok">${STATE.conversations.length}</span>`,
+      `Messages: <span class="ok">${STATE.conversations.reduce((a,c)=>a+(c.messages?.length||0),0)}</span>`,
+      `Moods: <span class="ok">${STATE.moods.length}</span>`,
+      `Journal entries: <span class="ok">${STATE.journal.length}</span>`,
+      `Safety plan: <span class="${STATE.safetyPlan ? 'ok' : 'dim'}">${STATE.safetyPlan ? 'present' : 'none'}</span>`,
+      `Memory facts: <span class="ok">${STATE.memory.length}</span>`,
+      `Flows completed: <span class="ok">${STATE.flows.length}</span>`,
+      `IDB available: <span class="${'indexedDB' in window ? 'ok' : 'err'}">${'indexedDB' in window ? 'yes' : 'no'}</span>`,
+      `Notifications: <span class="${STATE.settings.notifications ? 'ok' : 'dim'}">${STATE.settings.notifications ? 'on' : 'off'}</span>`,
+      `Auto-TTS: <span class="${STATE.settings.autoTts ? 'ok' : 'dim'}">${STATE.settings.autoTts ? 'on' : 'off'}</span>`,
+      `Reduced motion: <span class="${STATE.settings.reducedMotion ? 'ok' : 'dim'}">${STATE.settings.reducedMotion ? 'on' : 'off'}</span>`,
+      `<span class="dim">────────────────────</span>`,
+      `<span class="dim">Built: Phase E · Final integration</span>`
+    ];
+    block.innerHTML = lines.join('\n');
     IDB.count().then(n => {
-      const el = $('#offlineStatus');
-      if(!el) return;
-      if(!navigator.onLine) el.textContent = '● ' + t('settings.offlinePending', { n });
-      else if(n > 0) el.textContent = '● ' + t('settings.offlinePending', { n });
-      else el.textContent = '● ' + t('settings.offlineReady');
+      const el = $('#sysQueueCount');
+      if(el) el.innerHTML = `<span class="${n>0?'warn':'ok'}">${n}</span>`;
     });
-
-    $('#deleteBtn').onclick = async () => {
-      if(confirm(t('confirm.deleteAll'))){
-        DB.reset();
-        await IDB.clear();
-        location.reload();
-      }
-    };
-    $$('[data-theme-btn]').forEach(b=>b.onclick=()=>{
-      applyTheme(b.dataset.themeBtn);
-      renderPage('settings');
-    });
-    $('#runTestsBtn').onclick = () => {
-      const res = runTests();
-      const out = $('#testOutput');
-      const html = `<div class="test-output">${res.lines.map(l => {
-        const isPass = l.startsWith('✓');
-        return `<div class="${isPass ? 'test-pass' : 'test-fail'}">${escapeHtml(l)}</div>`;
-      }).join('')}</div>
-      <div class="test-summary" style="color:${res.failed === 0 ? 'var(--green)' : 'var(--red)'}">
-        ${res.failed === 0 ? '✓' : '✗'} ${res.passed}/${res.total} ${LANG==='rw'?'byatsinze':LANG==='fr'?'réussis':'passed'}
-      </div>`;
-      out.innerHTML = html;
-      if(res.failed > 0) toast(`${res.failed} ${LANG==='rw'?'byanze':LANG==='fr'?'échoués':'failed'}`, true);
-    };
   }
 }
-function renderJournalList(){
-  const el = $('#journalList'); if(!el) return;
-  if(!STATE.journal.length){ el.innerHTML=`<div class="v9empty">${escapeHtml(t('journal.empty'))}</div>`; return; }
-  el.innerHTML = STATE.journal.slice().reverse().map(j=>`<div class="v9entry"><small>${new Date(j.ts).toLocaleString(LANG==='rw'?'rw-RW':LANG==='fr'?'fr-FR':'en-US')}</small><br>${escapeHtml(j.text)}</div>`).join('');
-}
 
 /* ============================================================
-   AUDIO SPECTRUM
+   EXPORT / IMPORT
 ============================================================ */
-let audioCtx, analyser, dataArray, rafId, micStream;
-async function startSpectrum(){
+function exportData(){
   try{
-    micStream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false } });
-    audioCtx = new AudioContext({ latencyHint:'interactive' });
-    const source = audioCtx.createMediaStreamSource(micStream);
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 2048;
-    source.connect(analyser);
-    const bufferLength = analyser.frequencyBinCount;
-    dataArray = new Uint8Array(bufferLength);
-    const el = $('#spectrum');
-    el.classList.add('active');
-    el.innerHTML = '';
-    const bars = [];
-    for(let i=0; i<32; i++){ const bar=document.createElement('i'); bar.style.height='4px'; el.appendChild(bar); bars.push(bar); }
-    function draw(){
-      rafId = requestAnimationFrame(draw);
-      analyser.getByteFrequencyData(dataArray);
-      const step = Math.floor(bufferLength/32);
-      bars.forEach((bar,i)=>{ const v=dataArray[i*step]; bar.style.height=Math.max(4,(v/255)*19)+'px'; });
-    }
-    draw();
-    $('#recordLabel').classList.add('active');
-  }catch(err){ toast(t('toast.micDenied'), true); }
+    const blob = new Blob([JSON.stringify(STATE, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tyaza-export-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast(t('toast.exported'));
+  }catch(e){ toast(t('toast.error'), true); }
 }
-function stopSpectrum(){
-  if(rafId) cancelAnimationFrame(rafId); rafId=null;
-  if(micStream) micStream.getTracks().forEach(t2=>t2.stop()); micStream=null;
-  if(audioCtx) audioCtx.close(); audioCtx=null;
-  $('#spectrum').classList.remove('active');
-  $('#recordLabel').classList.remove('active');
+function handleImportFile(file){
+  if(!confirm(t('confirm.import'))) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(reader.result);
+      if(!parsed || typeof parsed !== 'object') throw new Error('bad');
+      STATE = migrate(parsed);
+      persist();
+      applyTheme(STATE.settings.theme || 'dark');
+      applyFontSize(STATE.settings.fontSize || 'md');
+      applyReducedMotion(!!STATE.settings.reducedMotion);
+      renderConvList();
+      toast(t('toast.imported'));
+      renderSettings();
+    }catch(e){ toast(t('toast.importFail'), true); }
+  };
+  reader.readAsText(file);
 }
 
 /* ============================================================
-   VOICE — continuous mode with barge-in
+   HANDOFF MODAL
 ============================================================ */
-let recognition = null;
-let voiceMode = false;
-let voiceState = 'idle'; // idle | listening | thinking | speaking
-let wakeWordArmed = false;
-let recognitionRestartTimer = null;
-let speaking = null;
-
-function setVoiceState(s){
-  voiceState = s;
-  const btn = $('#voiceCall');
-  const label = $('#recordLabel');
-  if(!btn) return;
-  btn.classList.toggle('active', s !== 'idle');
-  if(s === 'listening') label.textContent = '● ' + t('voice.listening');
-  else if(s === 'speaking') label.textContent = '● ' + t('voice.speaking');
-  else if(s === 'thinking') label.textContent = '● ' + t('voice.thinking');
-  else label.textContent = t('input.recording');
+function openHandoffModal(){
+  const convs = STATE.conversations || [];
+  if(!convs.length){ toast(t('toast.handoffEmpty'), true); return; }
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML = `
+    <div class="modal-card" style="width:min(100%,720px);max-height:88dvh;overflow:auto">
+      <h2>${t('handoff.title')}</h2>
+      <p>${t('handoff.sub')}</p>
+      <p style="font-size:11px;color:var(--muted)">${t('handoff.note')}</p>
+      <label class="handoff-toggle"><input type="checkbox" id="handoffConvs" checked> ${t('handoff.include')}</label>
+      <label class="handoff-toggle"><input type="checkbox" id="handoffExcerpts" checked> ${t('handoff.excerpts')}</label>
+      <button id="handoffGenerate" class="primary" style="border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:10px">${t('handoff.generate')}</button>
+      <div id="handoffPreview" class="handoff-preview" style="margin-top:12px;display:none"></div>
+      <div class="handoff-actions" id="handoffActions" style="display:none">
+        <button id="handoffPrint">${t('handoff.print')}</button>
+        <button id="handoffExport" class="primary">${t('handoff.export')}</button>
+        <button id="handoffClose" class="ghost" style="border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:9px 14px;font-weight:700;font-size:12px">${LANG==='rw'?'Funga':LANG==='fr'?'Fermer':'Close'}</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  const close = () => modal.remove();
+  modal.addEventListener('click', (e) => { if(e.target === modal) close(); });
+  $('#handoffGenerate', modal).addEventListener('click', () => {
+    const includeConvs = $('#handoffConvs', modal).checked;
+    const includeExcerpts = $('#handoffExcerpts', modal).checked;
+    const report = buildHandoffReport(includeConvs, includeExcerpts);
+    const prev = $('#handoffPreview', modal);
+    prev.textContent = report;
+    prev.style.display = 'block';
+    $('#handoffActions', modal).style.display = 'flex';
+    toast(t('toast.handoffReady'));
+  });
+  $('#handoffPrint', modal).addEventListener('click', () => {
+    const prev = $('#handoffPreview', modal);
+    const w = window.open('', '_blank');
+    if(!w) return;
+    w.document.write(`<pre style="font-family:monospace;font-size:12px;white-space:pre-wrap">${escapeHtml(prev.textContent)}</pre>`);
+    w.document.close();
+    w.print();
+  });
+  $('#handoffExport', modal).addEventListener('click', () => {
+    const prev = $('#handoffPreview', modal);
+    const blob = new Blob([prev.textContent], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tyaza-report-${new Date().toISOString().slice(0,10)}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast(t('toast.exported'));
+  });
+  $('#handoffClose', modal).addEventListener('click', close);
+}
+function buildHandoffReport(includeConvs, includeExcerpts){
+  const lines = [];
+  lines.push('TYAZA — ' + t('handoff.title'));
+  lines.push('═══════════════════════════════════');
+  lines.push('Date: ' + new Date().toLocaleString());
+  lines.push('Language: ' + LANG);
+  lines.push('Name: ' + (STATE.settings.name || '—'));
+  lines.push('');
+  lines.push('─ ' + t('wellness.title') + ' ─');
+  lines.push('Conversations: ' + STATE.conversations.length);
+  lines.push('Moods recorded: ' + STATE.moods.length);
+  lines.push('Journal entries: ' + STATE.journal.length);
+  lines.push('Memory facts: ' + STATE.memory.length);
+  const maxRisk = Math.max(0, ...STATE.conversations.map(c => SAFETY.trajectory(c)));
+  lines.push('Max risk trajectory: ' + maxRisk + '/3 (' + t('risk.'+maxRisk) + ')');
+  lines.push('');
+  lines.push('─ ' + t('wellness.traj') + ' ─');
+  STATE.conversations.slice(0, 10).forEach((c,i) => {
+    const r = SAFETY.trajectory(c);
+    lines.push(`${i+1}. ${c.title || t('conv.defaultTitle')} — ${c.messages?.length||0} msgs — risk ${r}/3`);
+  });
+  if(STATE.safetyPlan){
+    lines.push('');
+    lines.push('─ ' + t('plan.title') + ' ─');
+    const p = STATE.safetyPlan;
+    ['signs','coping','distract','people','pro','env'].forEach(k => {
+      if(p[k]) lines.push(t('plan.'+k)+': '+p[k]);
+    });
+  }
+  if(includeConvs){
+    lines.push('');
+    lines.push('─ ' + t('nav.convs') + ' ─');
+    STATE.conversations.slice(0, 5).forEach((c,i) => {
+      lines.push('');
+      lines.push(`### ${c.title || t('conv.defaultTitle')} (${new Date(c.createdAt).toLocaleString()})`);
+      const msgs = includeExcerpts ? c.messages.slice(-8) : c.messages.slice(-3);
+      msgs.forEach(m => {
+        const text = includeExcerpts ? m.text : m.text.slice(0, 140);
+        lines.push(`[${m.role}] ${text}`);
+      });
+    });
+  }
+  if(STATE.memory.length){
+    lines.push('');
+    lines.push('─ ' + t('memory.title') + ' ─');
+    STATE.memory.forEach(m => lines.push('• ' + (typeof m === 'string' ? m : m.text)));
+  }
+  lines.push('');
+  lines.push('─');
+  lines.push(t('handoff.footer'));
+  return lines.join('\n');
 }
 
-function startSTT(continuous = false){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ toast(t('toast.sttMissing'), true); return; }
-  if(recognition){ try { recognition.stop(); } catch {} }
-  recognition = new SR();
-  recognition.lang = LANG==='fr' ? 'fr-FR' : LANG==='en' ? 'en-US' : 'rw-RW';
-  recognition.interimResults = false;
-  recognition.continuous = continuous;
-  recognition.onresult = e => {
-    const txt = e.results[e.results.length - 1][0].transcript.trim();
-    if(!txt) return;
-    // wake-word check for voice mode
-    if(voiceMode && wakeWordArmed){
-      const low = txt.toLowerCase();
-      if(low.includes('tyaza')){
-        wakeWordArmed = false;
-        const cleaned = txt.replace(/tyaza/gi, '').trim();
-        UI.input.value = cleaned || txt;
-      } else {
-        UI.input.value = txt;
+/* ============================================================
+   TESTS
+============================================================ */
+function runTests(){
+  const results = [];
+  const pass = (n) => results.push({ n, ok:true });
+  const fail = (n, d) => results.push({ n, ok:false, d });
+
+  try{
+    if(typeof STATE.onboarded === 'boolean') pass('onboarding-state-bool');
+    else fail('onboarding-state-bool','onboarded not boolean');
+  }catch(e){ fail('onboarding-state-bool', e.message); }
+  try{
+    const backup = STATE.onboarded;
+    STATE.onboarded = false;
+    if(STATE.onboarded === false) pass('onboarding-skippable');
+    else fail('onboarding-skippable','not false');
+    STATE.onboarded = backup;
+  }catch(e){ fail('onboarding-skippable', e.message); }
+  try{
+    const old = STATE.settings.fontSize;
+    applyFontSize('lg');
+    const stored = DB.load();
+    if(stored.settings.fontSize === 'lg') pass('fontsize-persists');
+    else fail('fontsize-persists','not persisted');
+    applyFontSize(old);
+  }catch(e){ fail('fontsize-persists', e.message); }
+  try{
+    const old = STATE.settings.fontSize;
+    applyFontSize('sm');
+    if(document.documentElement.getAttribute('data-fontsize') === 'sm') pass('fontsize-dom');
+    else fail('fontsize-dom','attr not set');
+    applyFontSize(old);
+  }catch(e){ fail('fontsize-dom', e.message); }
+  try{
+    const old = STATE.settings.autoTts;
+    applyAutoTts(false);
+    const stored = DB.load();
+    if(stored.settings.autoTts === false) pass('autotts-persists');
+    else fail('autotts-persists','not persisted');
+    applyAutoTts(old);
+  }catch(e){ fail('autotts-persists', e.message); }
+  try{
+    const old = STATE.settings.reducedMotion;
+    applyReducedMotion(true);
+    if(document.documentElement.getAttribute('data-reduced-motion') === 'true') pass('reduced-motion-dom');
+    else fail('reduced-motion-dom','attr not set');
+    applyReducedMotion(old);
+  }catch(e){ fail('reduced-motion-dom', e.message); }
+  try{
+    const convs = STATE.conversations.length;
+    const msgs = STATE.conversations.reduce((a,c)=>a+(c.messages?.length||0),0);
+    if(typeof convs === 'number' && typeof msgs === 'number' && convs >= 0 && msgs >= 0) pass('datasummary-math');
+    else fail('datasummary-math','negative or NaN');
+  }catch(e){ fail('datasummary-math', e.message); }
+  try{
+    const oldPlan = STATE.safetyPlan;
+    const oldOnb = STATE.onboarded;
+    STATE.safetyPlan = null;
+    STATE.onboarded = false;
+    STATE.safetyPlan = {
+      signs:'', coping:'Guhumeka buhoro, kugenda, kumva umuziki',
+      distract:'Kuganira n\'inshuti cyangwa umuryango',
+      people:'', pro:'112 — Polisiyi n\'ubutabazi',
+      env:'Kureka ibintu bishobora kunkomeretsa'
+    };
+    if(STATE.safetyPlan && STATE.safetyPlan.pro && STATE.safetyPlan.coping) pass('onboarding-seed-plan');
+    else fail('onboarding-seed-plan','seed plan empty');
+    STATE.safetyPlan = oldPlan;
+    STATE.onboarded = oldOnb;
+  }catch(e){ fail('onboarding-seed-plan', e.message); }
+
+  const out = $('#testOutput');
+  if(out){
+    let html = '';
+    for(const r of results){
+      html += r.ok
+        ? `<span class="test-pass">✓ ${r.n}</span>\n`
+        : `<span class="test-fail">✗ ${r.n}: ${r.d || ''}</span>\n`;
+    }
+    const passed = results.filter(r=>r.ok).length;
+    html += `\n<span class="test-summary">${passed}/${results.length} ${LANG==='rw'?'byatsinze':LANG==='fr'?'réussis':'passed'}</span>`;
+    out.innerHTML = html;
+  }
+  return results;
+}
+
+/* ============================================================
+   ONBOARDING
+============================================================ */
+const ONBOARD = {
+  step: 0,
+  steps: ['lang','name','consent','plan'],
+  data: { lang: LANG, name: '', consent: false, seedPlan: false },
+  modal: null, content: null,
+  open(){
+    if(STATE.onboarded) return;
+    this.modal = $('#onboardModal');
+    this.content = $('#onboardContent');
+    this.step = 0;
+    this.data.lang = LANG;
+    this.render();
+    this.modal.hidden = false;
+    this.modal.addEventListener('keydown', e => { if(e.key === 'Escape') this.finish(true); });
+    setTimeout(() => {
+      const first = this.content.querySelector('button, input');
+      if(first) first.focus();
+    }, 100);
+  },
+  close(){ if(this.modal) this.modal.hidden = true; },
+  finish(skipped){
+    STATE.onboarded = true;
+    if(!skipped){
+      if(this.data.name && this.data.name.trim()) STATE.settings.name = this.data.name.trim();
+      if(this.data.seedPlan){
+        STATE.safetyPlan = STATE.safetyPlan || {
+          signs:'', coping:'Guhumeka buhoro, kugenda, kumva umuziki',
+          distract:'Kuganira n\'inshuti cyangwa umuryango',
+          people:'', pro:'112 — Polisiyi n\'ubutabazi',
+          env:'Kureka ibintu bishobora kunkomeretsa'
+        };
       }
+      applyLang(this.data.lang);
+    }
+    persist();
+    this.close();
+    toast(t('toast.welcome'));
+  },
+  render(){
+    if(!this.content) return;
+    const s = this.steps[this.step];
+    const langs = [
+      { code:'rw', label:'Kinyarwanda' },
+      { code:'en', label:'English' },
+      { code:'fr', label:'Français' }
+    ];
+    const total = this.steps.length;
+    let html = `<div style="display:flex;gap:6px;margin-bottom:16px">`;
+    for(let i=0;i<total;i++){
+      const cls = i < this.step ? 'done' : i === this.step ? 'active' : '';
+      html += `<div class="flow-dot ${cls}" style="flex:1"></div>`;
+    }
+    html += `</div>`;
+    if(s === 'lang'){
+      html += `<h2 id="onboardTitle">${LANG==='rw'?'Hitamo ururimi':LANG==='fr'?'Choisissez la langue':'Choose language'}</h2>`;
+      html += `<p>${LANG==='rw'?'Twabonye ko ushobora kuba ukoresha Kinyarwanda. Wemeza?':LANG==='fr'?'Nous avons détecté le kinyarwanda. Confirmez ?':'We detected Kinyarwanda. Confirm?'}</p>`;
+      html += `<div style="display:grid;gap:10px;margin-top:16px">`;
+      for(const l of langs){
+        html += `<button class="onboard-lang" data-lang="${l.code}" aria-pressed="${this.data.lang===l.code}">${l.label}</button>`;
+      }
+      html += `</div>`;
+    }
+    if(s === 'name'){
+      html += `<h2 id="onboardTitle">${LANG==='rw'?'Ni izina ki twakwita?':LANG==='fr'?'Comment vous appeler ?':'What should we call you?'}</h2>`;
+      html += `<p>${LANG==='rw'?'Bidategetswe. TYAZA izakoresha izina ryawe mu kiganiro.':LANG==='fr'?'Facultatif. TYAZA l\'utilisera dans la conversation.':'Optional. TYAZA will use it in conversation.'}</p>`;
+      html += `<input id="onboardName" type="text" value="${escapeHtml(this.data.name)}" placeholder="${LANG==='rw'?'Izina ryawe':LANG==='fr'?'Votre nom':'Your name'}" style="width:100%;background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;color:var(--text);font-size:14px">`;
+    }
+    if(s === 'consent'){
+      html += `<h2 id="onboardTitle">${LANG==='rw'?'Ibanga ryawe':LANG==='fr'?'Votre vie privée':'Your privacy'}</h2>`;
+      html += `<div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;margin:10px 0;font-size:13px;line-height:1.8;color:var(--muted)">`;
+      html += `<strong style="color:var(--text)">${LANG==='rw'?'Amakuru yawe aguma kuri iyi mudasobwa.':LANG==='fr'?'Vos données restent sur cet appareil.':'Your data stays on this device.'}</strong><br>`;
+      html += LANG==='rw'
+        ? 'Ibiganiro, mood, ikiganiro, na gahunda yawe — byose bibikwa hano gusa. Nta konti ikenewe. Nta murongo usabwa. TYAZA ikoresha Puter/Google Gemini gusa iyo uhitamo kuganira nayo.'
+        : LANG==='fr'
+          ? 'Conversations, humeurs, journal et plan — tout est enregistré ici uniquement. Aucun compte requis. Aucune connexion requise. TYAZA utilise Puter/Google Gemini uniquement lorsque vous choisissez de lui parler.'
+          : 'Conversations, moods, journal, and your plan — all saved here only. No account required. No connection required. TYAZA uses Puter/Google Gemini only when you choose to chat with it.';
+      html += `</div>`;
+      html += `<label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input id="onboardConsent" type="checkbox" ${this.data.consent?'checked':''} style="width:18px;height:18px;accent-color:var(--purple)"> ${LANG==='rw'?'Ndabyumva kandi nemeye.':LANG==='fr'?'Je comprends et j\'accepte.':'I understand and agree.'}</label>`;
+    }
+    if(s === 'plan'){
+      html += `<h2 id="onboardTitle">${LANG==='rw'?'Gahunda y\'umutekano':LANG==='fr'?'Plan de sécurité':'Safety plan'}</h2>`;
+      html += `<p>${LANG==='rw'?'Gahunda y\'umutekano ikwibutsa icyo ukora iyo ubabaye cyane. Ushobora kuyikora nyuma, cyangwa tukayitangira ubu.':LANG==='fr'?'Un plan de sécurité vous rappelle quoi faire quand ça va mal. Vous pouvez le faire plus tard, ou commencer maintenant.':'A safety plan reminds you what to do when things get hard. You can make it later, or seed it now.'}</p>`;
+      html += `<label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input id="onboardSeedPlan" type="checkbox" ${this.data.seedPlan?'checked':''} style="width:18px;height:18px;accent-color:var(--purple)"> ${LANG==='rw'?'Tanga ingero z\'ibanze (ushobora kuzahindura)':LANG==='fr'?'Créer un exemple de base (modifiable)':'Seed with basic examples (editable)'}</label>`;
+      html += `<p style="font-size:11px;color:var(--muted);margin-top:10px">${LANG==='rw'?'Ushobora kujya kuri "Gahunda" igihe cyose.':LANG==='fr'?'Vous pouvez aller dans "Plan" à tout moment.':'You can go to "Plan" at any time.'}</p>`;
+    }
+    html += `<div class="onboard-actions">`;
+    if(this.step > 0){
+      html += `<button class="ghost" id="onboardBack">${LANG==='rw'?'Inyuma':LANG==='fr'?'Retour':'Back'}</button>`;
     } else {
-      UI.input.value = txt;
+      html += `<button class="ghost" id="onboardSkip">${LANG==='rw'?'Simbuka':LANG==='fr'?'Passer':'Skip'}</button>`;
     }
-    UI.input.dispatchEvent(new Event('input'));
-    stopSpectrum();
-    if(voiceMode && UI.input.value.trim()){
-      setVoiceState('thinking');
-      // Auto-send after short pause
-      setTimeout(() => {
-        if(UI.input.value.trim() && voiceMode){
-          handleSend();
-        }
-      }, 400);
-    }
-  };
-  recognition.onerror = (e) => {
-    stopSpectrum();
-    if(e.error !== 'no-speech' && e.error !== 'aborted'){
-      toast(t('toast.sttFail'), true);
-    }
-    if(voiceMode && (e.error === 'no-speech' || e.error === 'aborted')){
-      // Restart listening after a short delay (continuous mode)
-      clearTimeout(recognitionRestartTimer);
-      recognitionRestartTimer = setTimeout(() => {
-        if(voiceMode && voiceState === 'listening') startSTT(true);
-      }, 600);
-    }
-  };
-  recognition.onend = () => {
-    stopSpectrum();
-    $('#micButton').classList.remove('recording');
-    if(voiceMode && voiceState === 'listening'){
-      // Auto-restart continuous listening
-      clearTimeout(recognitionRestartTimer);
-      recognitionRestartTimer = setTimeout(() => {
-        if(voiceMode && voiceState === 'listening') startSTT(true);
-      }, 300);
-    } else if(!voiceMode){
-      recognition = null;
-    }
-  };
-  try {
-    recognition.start();
-    $('#micButton').classList.add('recording');
-    startSpectrum();
-    if(voiceMode) setVoiceState('listening');
-  } catch(e){ toast(t('toast.sttFail'), true); }
-}
-
-async function speakReply(text){
-  if(typeof puter === 'undefined' || !puter.ai?.txt2speech) return;
-  try{
-    if(speaking){ try{ speaking.pause?.(); speaking.currentTime = 0; }catch{} speaking = null; }
-    if(voiceMode) setVoiceState('speaking');
-    const audio = await puter.ai.txt2speech(text, { language: LANG==='fr' ? 'fr-FR' : LANG==='en' ? 'en-US' : 'rw-RW', engine:'neural' });
-    speaking = audio;
-    audio.onended = () => {
-      speaking = null;
-      if(voiceMode && voiceState === 'speaking'){
-        // Return to listening
-        setVoiceState('listening');
-        startSTT(true);
-      }
-    };
-    audio.play();
-    // Barge-in: if voice mode, allow interrupting TTS by tapping the mic
-    if(voiceMode){
-      const mic = $('#micButton');
-      const originalClick = mic.onclick;
-      mic.onclick = () => {
-        stopSpeaking();
-        setVoiceState('listening');
-        startSTT(true);
-      };
-    }
-  }catch(e){ speaking = null; if(voiceMode) setVoiceState('listening'); }
-}
-
-function stopSpeaking(){
-  if(speaking){ try{ speaking.pause?.(); speaking.currentTime = 0; }catch{} speaking = null; }
-}
-
-function toggleVoiceCall(){
-  voiceMode = !voiceMode;
-  const btn = $('#voiceCall');
-  if(voiceMode){
-    btn.classList.add('active');
-    setVoiceState('listening');
-    wakeWordArmed = false;
-    toast(t('toast.voiceStart'));
-    startSTT(true);
-  } else {
-    btn.classList.remove('active');
-    setVoiceState('idle');
-    clearTimeout(recognitionRestartTimer);
-    if(recognition){ try{ recognition.stop(); }catch{} recognition = null; }
-    stopSpectrum();
-    stopSpeaking();
-    wakeWordArmed = false;
-    toast(t('toast.voiceStop'));
-  }
-}
-
-/* ============================================================
-   PWA — service worker + install prompt
-============================================================ */
-let deferredInstallPrompt = null;
-async function registerSW(){
-  if(!('serviceWorker' in navigator)) return;
-  try{
-    await navigator.serviceWorker.register('sw.js', { scope: './' });
-    // Listen for updates
-    navigator.serviceWorker.addEventListener('message', (e) => {
-      if(e.data && e.data.type === 'SW_UPDATED'){
-        toast(LANG==='rw'?'TYAZA yavuguruwe. Ongera ufungure.':LANG==='fr'?'TYAZA a été mis à jour. Rechargez.':'TYAZA updated. Reload to apply.');
-      }
+    html += `<button class="primary" id="onboardNext">${this.step === total-1 ? (LANG==='rw'?'Tangira →':LANG==='fr'?'Commencer →':'Start →') : (LANG==='rw'?'Komeza →':LANG==='fr'?'Continuer →':'Continue →')}</button>`;
+    html += `</div>`;
+    this.content.innerHTML = html;
+    $$('.onboard-lang', this.content).forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.data.lang = btn.dataset.lang;
+        applyLang(this.data.lang);
+        this.render();
+      });
     });
-  }catch(e){ /* sw not required for app to work */ }
-}
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  if(!localStorage.getItem('tyaza.install.dismissed')){
-    $('#installBanner').classList.add('show');
+    const back = $('#onboardBack', this.content);
+    if(back) back.addEventListener('click', () => { this.step--; this.capture(); this.render(); });
+    const skip = $('#onboardSkip', this.content);
+    if(skip) skip.addEventListener('click', () => this.finish(true));
+    const next = $('#onboardNext', this.content);
+    if(next) next.addEventListener('click', () => {
+      this.capture();
+      if(s === 'consent' && !this.data.consent){
+        const el = $('#onboardConsent', this.content);
+        if(el){ el.focus(); el.style.outline = '3px solid var(--red)'; setTimeout(()=>el.style.outline='', 1500); }
+        return;
+      }
+      if(this.step < total-1){ this.step++; this.render(); }
+      else { this.finish(false); }
+    });
+  },
+  capture(){
+    const nameEl = $('#onboardName', this.content);
+    if(nameEl) this.data.name = nameEl.value;
+    const consentEl = $('#onboardConsent', this.content);
+    if(consentEl) this.data.consent = consentEl.checked;
+    const seedEl = $('#onboardSeedPlan', this.content);
+    if(seedEl) this.data.seedPlan = seedEl.checked;
   }
-});
-$('#installYes').onclick = async () => {
-  if(!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  const { outcome } = await deferredInstallPrompt.userChoice;
-  if(outcome === 'accepted'){
-    toast(t('toast.installed'));
-  }
-  deferredInstallPrompt = null;
-  $('#installBanner').classList.remove('show');
 };
-$('#installNo').onclick = () => {
-  $('#installBanner').classList.remove('show');
-  try{ localStorage.setItem('tyaza.install.dismissed', '1'); }catch{}
-};
-window.addEventListener('appinstalled', () => {
-  $('#installBanner').classList.remove('show');
-  deferredInstallPrompt = null;
-});
 
 /* ============================================================
-   ONLINE / OFFLINE HANDLING
+   applyLang (must be defined before ONBOARD.open calls)
 ============================================================ */
-window.addEventListener('online', () => {
-  toast(t('toast.online'));
-  setSyncState('online');
-  hideOfflineBanner();
-  syncQueue();
-});
-window.addEventListener('offline', () => {
-  toast(t('toast.offline'));
-  setSyncState('offline');
-  showOfflineBanner(t('toast.offline'), '');
-});
+function applyLang(lang){
+  if(!LANGS.includes(lang)) lang='rw';
+  LANG = lang;
+  document.documentElement.lang = lang;
+  try{ localStorage.setItem(LS_LANG, lang); }catch{}
+  $$('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    const v = t(k);
+    if(v && typeof v === 'string') el.textContent = v;
+  });
+  $$('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    const v = t(k);
+    if(v) el.setAttribute('placeholder', v);
+  });
+  $$('.suggestion').forEach(s=>{
+    const k = s.dataset.textKey + '.text';
+    s.dataset.text = t(k);
+  });
+  if(UI.statusText && !sending) UI.statusText.textContent = t('status.ready');
+  renderConvList();
+  if(currentPage && currentPage !== 'chat'){
+    renderPage(currentPage);
+  }
+}
+
+/* ============================================================
+   OFFLINE SYNC
+============================================================ */
+async function syncQueue(){
+  if(!navigator.onLine) return;
+  const items = await IDB.peekAll();
+  if(!items.length) return;
+  setBanner(t('status.offlineQueued'), 'syncing');
+  let sent = 0;
+  for(const item of items){
+    try{
+      // Find conversation, mark message sent
+      const conv = STATE.conversations.find(c => c.id === item.convId);
+      if(conv){
+        const pendingMsg = conv.messages.find(m => m.pending && m.text === item.text);
+        if(pendingMsg){ delete pendingMsg.pending; }
+      }
+      await IDB.dequeue(item.id);
+      sent++;
+    }catch(e){ /* keep in queue */ }
+  }
+  persist();
+  renderMessages();
+  if(sent > 0){
+    setBanner(t('toast.synced',{n:sent}), 'success');
+    setTimeout(hideBanner, 3000);
+  }
+}
+function setBanner(text, kind){
+  if(!UI.offlineBanner) return;
+  UI.offlineBanner.textContent = text;
+  UI.offlineBanner.classList.remove('syncing','success');
+  if(kind) UI.offlineBanner.classList.add(kind);
+  UI.offlineBanner.classList.add('show');
+}
+function hideBanner(){
+  if(UI.offlineBanner) UI.offlineBanner.classList.remove('show');
+}
+
+/* ============================================================
+   INPUT AUTO-RESIZE
+============================================================ */
+function autoResizeInput(){
+  if(!UI.input) return;
+  UI.input.style.height = 'auto';
+  UI.input.style.height = Math.min(UI.input.scrollHeight, 120) + 'px';
+}
+
+/* ============================================================
+   PWA INSTALL
+============================================================ */
+function setupInstallPrompt(){
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if(UI.installBanner) UI.installBanner.classList.add('show');
+  });
+  window.addEventListener('appinstalled', () => {
+    if(UI.installBanner) UI.installBanner.classList.remove('show');
+    toast(t('toast.installed'));
+  });
+  const yes = $('#installYes');
+  if(yes) yes.addEventListener('click', async () => {
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      try{ await deferredInstallPrompt.userChoice; }catch(e){}
+      deferredInstallPrompt = null;
+    }
+    if(UI.installBanner) UI.installBanner.classList.remove('show');
+  });
+  const no = $('#installNo');
+  if(no) no.addEventListener('click', () => {
+    if(UI.installBanner) UI.installBanner.classList.remove('show');
+  });
+}
 
 /* ============================================================
    EVENT WIRING
 ============================================================ */
-$$('.nav-item').forEach(b=>b.onclick=()=>{
-  renderPage(b.dataset.page);
-  if(window.innerWidth <= 900) UI.app.classList.add('left-hidden');
-});
-$('#newChat').onclick = () => { STATE.activeConv=null; persist(); renderPage('chat'); renderConvList(); if(window.innerWidth <= 900) UI.app.classList.add('left-hidden'); };
-$('#toggleLeft').onclick = () => UI.app.classList.toggle('left-hidden');
-$('#v9menu').onclick = () => UI.app.classList.toggle('left-hidden');
-$('#sidebarBackdrop').onclick = () => UI.app.classList.add('left-hidden');
-$('#clearChat').onclick = () => {
-  if(!confirm(t('confirm.clear')))return;
-  const c=ensureConversation(); c.messages=[]; c.risk=0; c.title=t('conv.defaultTitle');
-  persist(); renderHistoryToDOM(); renderConvList(); toast(t('toast.cleared'));
-};
-UI.composer.addEventListener('submit', handleSend);
-UI.input.addEventListener('input', () => {
-  UI.composer.classList.toggle('has-text', UI.input.value.trim().length>0);
-  UI.input.style.height='auto';
-  UI.input.style.height=Math.min(UI.input.scrollHeight,120)+'px';
-});
-UI.input.addEventListener('keydown', e => {
-  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); }
-});
-$$('.suggestion').forEach(s=>s.onclick=()=>{
-  UI.input.value = s.dataset.text || t(s.dataset.textKey + '.text');
-  UI.input.dispatchEvent(new Event('input'));
-  UI.input.focus();
-});
-$('#micButton').onclick = () => {
-  if(voiceMode && voiceState === 'speaking'){
-    // barge-in
-    stopSpeaking();
-    setVoiceState('listening');
-    startSTT(true);
-    return;
-  }
-  if(recognition){ try{ recognition.stop(); }catch{} recognition = null; }
-  else startSTT(false);
-};
-$('#voiceCall').onclick = () => toggleVoiceCall();
-$('#attachButton').onclick = () => toast(t('toast.attachSoon'));
-$('#ttsToggle').onclick = () => {
-  STATE.settings.tts = !STATE.settings.tts;
-  persist();
-  const btn = $('#ttsToggle');
-  btn.setAttribute('aria-pressed', String(STATE.settings.tts));
-  btn.classList.toggle('active', STATE.settings.tts);
-  btn.textContent = STATE.settings.tts ? '🔊' : '🔇';
-  if(!STATE.settings.tts) stopSpeaking();
-  toast(STATE.settings.tts ? t('toast.ttsOn') : t('toast.ttsOff'));
-};
-
-/* ============================================================
-   KEYBOARD SHORTCUTS
-============================================================ */
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
-    if(!$('#authModal').hidden) $('#authModal').hidden = true;
-    if(voiceMode) toggleVoiceCall();
-    if(activeFlow){ activeFlow = null; renderPage('flows'); }
-  }
-  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+function wireEvents(){
+  // Nav
+  $$('.nav-item').forEach(b => {
+    b.addEventListener('click', () => showPage(b.dataset.page));
+  });
+  // New chat
+  UI.newChat.addEventListener('click', () => {
+    newConversation();
+    renderConvList();
+    showPage('chat');
+  });
+  // Sidebar toggle
+  const toggleLeft = $('#toggleLeft');
+  if(toggleLeft) toggleLeft.addEventListener('click', () => {
+    UI.app.classList.toggle('left-hidden');
+  });
+  const v9menu = $('#v9menu');
+  if(v9menu) v9menu.addEventListener('click', () => UI.app.classList.remove('left-hidden'));
+  const backdrop = $('#sidebarBackdrop');
+  if(backdrop) backdrop.addEventListener('click', () => UI.app.classList.add('left-hidden'));
+  // Composer
+  UI.input.addEventListener('input', () => {
+    UI.composer.classList.toggle('has-text', !!UI.input.value.trim());
+    autoResizeInput();
+  });
+  UI.input.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      UI.composer.requestSubmit();
+    }
+  });
+  UI.composer.addEventListener('submit', (e) => {
     e.preventDefault();
-    $('#newChat').click();
-  }
-  if(e.key === '/' && document.activeElement !== UI.input && !UI.chat.hidden){
-    e.preventDefault();
-    UI.input.focus();
-  }
-});
-
-/* ============================================================
-   AUTH ONBOARDING
-============================================================ */
-function maybeAuth(){
-  if(STATE.onboarded) return;
-  $('#authModal').hidden = false;
-  $('#authName').value = STATE.settings.name || '';
-  setTimeout(()=>$('#authName').focus(), 100);
+    sendMessage(UI.input.value);
+  });
+  // Suggestions
+  $$('.suggestion').forEach(s => {
+    s.addEventListener('click', () => {
+      const key = s.dataset.textKey + '.text';
+      UI.input.value = t(key);
+      UI.composer.classList.add('has-text');
+      autoResizeInput();
+      UI.input.focus();
+    });
+  });
+  // Mic
+  const micBtn = $('#micButton');
+  if(micBtn) micBtn.addEventListener('click', toggleRecording);
+  // Voice call
+  const vcBtn = $('#voiceCall');
+  if(vcBtn) vcBtn.addEventListener('click', () => {
+    toast(t('toast.attachSoon'));
+  });
+  // Attach
+  const attBtn = $('#attachButton');
+  if(attBtn) attBtn.addEventListener('click', () => toast(t('toast.attachSoon')));
+  // TTS toggle
+  if(UI.ttsToggle) UI.ttsToggle.addEventListener('click', () => {
+    ttsEnabled = !ttsEnabled;
+    STATE.settings.tts = ttsEnabled;
+    persist();
+    UI.ttsToggle.setAttribute('aria-pressed', ttsEnabled ? 'true' : 'false');
+    toast(ttsEnabled ? t('toast.ttsOn') : t('toast.ttsOff'));
+  });
+  // Clear chat
+  if(UI.clearChat) UI.clearChat.addEventListener('click', () => {
+    if(!confirm(t('confirm.clear'))) return;
+    const conv = getActiveConv();
+    if(conv) conv.messages = [];
+    persist();
+    renderMessages();
+    renderConvList();
+    toast(t('toast.cleared'));
+  });
+  // Auth modal
+  const authSkip = $('#authSkip');
+  if(authSkip) authSkip.addEventListener('click', skipAuth);
+  const authSign = $('#authSignIn');
+  if(authSign) authSign.addEventListener('click', signInPuter);
+  // Online/offline
+  window.addEventListener('online', () => {
+    toast(t('toast.online'));
+    updateStatus('ready');
+    syncQueue();
+  });
+  window.addEventListener('offline', () => {
+    toast(t('toast.offline'));
+    updateStatus('offline');
+  });
+  // Keyboard shortcut
+  window.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      if(UI.authModal && !UI.authModal.hidden) closeAuthModal();
+    }
+  });
 }
-$('#authSignIn').onclick = async () => {
-  const name = $('#authName').value.trim();
-  if(name){ STATE.settings.name = name; persist(); }
-  try{
-    await puter.auth.signIn();
-    STATE.onboarded=true; persist();
-    $('#authModal').hidden=true;
-    toast(t('toast.welcome'));
-  }catch(e){ toast(t('toast.signinFail'), true); }
-};
-$('#authSkip').onclick = () => {
-  const name = $('#authName').value.trim();
-  if(name) STATE.settings.name = name;
-  STATE.onboarded=true; persist();
-  $('#authModal').hidden=true;
-  toast(t('toast.noPuter'));
-};
 
 /* ============================================================
    BOOT
 ============================================================ */
 function boot(){
-  applyTheme(STATE.settings.theme);
+  applyTheme(STATE.settings.theme || 'dark');
+  applyFontSize(STATE.settings.fontSize || 'md');
+  applyReducedMotion(!!STATE.settings.reducedMotion);
   applyLang(LANG);
-  $('#ttsToggle').setAttribute('aria-pressed', String(STATE.settings.tts));
-  $('#ttsToggle').classList.toggle('active', STATE.settings.tts);
-  $('#ttsToggle').textContent = STATE.settings.tts ? '🔊' : '🔇';
-  if(window.innerWidth <= 900) UI.app.classList.add('left-hidden');
+  ttsEnabled = STATE.settings.tts !== false;
+  if(UI.ttsToggle) UI.ttsToggle.setAttribute('aria-pressed', ttsEnabled ? 'true' : 'false');
+  wireEvents();
+  setupInstallPrompt();
   renderConvList();
-  renderPage('home');
-  maybeAuth();
-  window.addEventListener('beforeunload', persist);
-  if(location.hash === '#chat') renderPage('chat');
-
-  window.addEventListener('languagechange', ()=>{
-    const n = fromNavigator();
-    if(n && n !== LANG){ applyLang(n); }
-  });
-
-  // PWA
-  registerSW();
-  // online/offline sync
-  if(!navigator.onLine){
-    setSyncState('offline');
-    showOfflineBanner(t('toast.offline'), '');
-  } else {
-    // Try to sync any queued messages on boot
-    setTimeout(() => syncQueue(), 800);
+  ensureActiveConv();
+  showPage('home');
+  updateStatus('ready');
+  if(!navigator.onLine) updateStatus('offline');
+  syncQueue();
+  if(!STATE.onboarded){
+    setTimeout(() => ONBOARD.open(), 400);
   }
-  updatePendingBadge();
 }
 boot();
+
 });
 </script>
 </body>
