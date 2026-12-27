@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08051a">
+<meta name="description" content="TYAZA — Igisubizo kindimo. Umufasha w'ubuzima bwo mu mutwe mu Kinyarwanda nyakuri.">
 <title>TYAZA — Igisubizo kindimo</title>
+
+<!-- Favicon & Home Screen Icons -->
+<link rel="icon" type="image/png" href="tyaza-icon.png">
+<link rel="apple-touch-icon" href="tyaza-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TYAZA">
+
 <script src="https://js.puter.com/v2/"></script>
 <style>
 :root{
@@ -33,7 +42,22 @@ button{cursor:pointer}
 
 .sidebar{border:1px solid var(--line);background:rgba(16,10,39,.9);border-radius:var(--radius);padding:18px 13px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
 .brand{text-align:center;padding:4px 8px 8px}
-.brand-mark{width:56px;height:56px;margin:0 auto 8px;border-radius:18px 18px 18px 6px;display:grid;place-items:center;background:linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9);border:1px solid #ffffff55;box-shadow:0 0 32px #c143ff66;font-size:38px;font-weight:950;letter-spacing:-5px}
+
+/* Logo fit — transparent PNG, no box, no stretch */
+.brand-mark{
+  width:64px;height:64px;margin:0 auto 8px;
+  display:grid;place-items:center;
+  background:transparent;
+  border:0;
+  box-shadow:0 0 28px rgba(141,56,255,.45);
+  border-radius:18px;
+  overflow:visible;
+}
+.brand-mark img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 14px rgba(141,56,255,.45));
+}
+
 .brand-name{font-size:22px;font-weight:900;letter-spacing:2px}
 .brand-tag{font-size:11px;color:var(--lav);margin-top:4px}
 .new-chat{border:0;border-radius:12px;padding:11px;background:linear-gradient(100deg,var(--purple),#5419b6);font-weight:750}
@@ -55,7 +79,21 @@ button{cursor:pointer}
 .chat-shell{flex:1;min-height:0;border:1px solid var(--line);background:rgba(16,10,39,.88);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:12px;padding:0 14px;height:52px;border-bottom:1px solid var(--line);flex:none}
 .assistant-status{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.status-mark{width:30px;height:30px;flex:none;border-radius:11px 11px 11px 4px;display:grid;place-items:center;background:linear-gradient(145deg,var(--pink),var(--purple));font-weight:900}
+
+/* Chat header icon fit */
+.status-mark{
+  width:34px;height:34px;flex:none;
+  display:grid;place-items:center;
+  background:transparent;
+  border:0;
+  border-radius:10px;
+  overflow:visible;
+}
+.status-mark img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 8px rgba(228,76,255,.4));
+}
+
 .assistant-status strong{display:block;font-size:12px}
 .assistant-status small{color:var(--green);font-size:10px}
 .head-tools{display:flex;gap:6px}
@@ -132,6 +170,20 @@ button{cursor:pointer}
 .v9breath.inhale{transform:scale(1.25)}
 .v9breath.exhale{transform:scale(.85)}
 
+/* Home hero logo */
+.home-logo-wrap{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:18px 20px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(130deg,rgba(141,56,255,.14),rgba(228,76,255,.05));
+  margin:16px 0 8px;
+}
+.home-logo-wrap img{
+  width:96px;height:96px;object-fit:contain;display:block;flex:none;
+  filter:drop-shadow(0 8px 24px rgba(141,56,255,.5));
+}
+.home-logo-wrap .hl-txt strong{display:block;font-size:22px;font-weight:900;letter-spacing:.5px}
+.home-logo-wrap .hl-txt small{color:var(--lav);font-size:12px}
+
 .toast{position:fixed;left:50%;bottom:135px;transform:translateX(-50%);padding:10px 14px;background:#24153e;border:1px solid #b27aff77;border-radius:12px;color:#f6eaff;font-size:11px;z-index:300;display:none;max-width:90vw}
 .toast.show{display:block}
 .toast.error{background:#3a0f1c;border-color:#ff4d6d88;color:#ffd6de}
@@ -139,8 +191,9 @@ button{cursor:pointer}
 .modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(5,2,15,.85);backdrop-filter:blur(8px);padding:20px}
 .modal[hidden]{display:none}
 .modal-card{width:min(100%,480px);padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#1a1240,#0b0718)}
-.modal-card h2{margin:0 0 10px;font-size:20px}
-.modal-card p{color:var(--muted);line-height:1.7;font-size:13px}
+.modal-logo{width:64px;height:64px;object-fit:contain;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 18px rgba(141,56,255,.5))}
+.modal-card h2{margin:0 0 10px;font-size:20px;text-align:center}
+.modal-card p{color:var(--muted);line-height:1.7;font-size:13px;text-align:center}
 .modal-card button{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:700}
 .modal-card .primary{background:var(--purple);color:white}
 .modal-card .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
@@ -177,7 +230,9 @@ button{cursor:pointer}
 <div class="app" id="app">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">T</div>
+      <div class="brand-mark">
+        <img src="tyaza-icon.png" alt="TYAZA Logo" onerror="this.style.display='none';this.parentNode.textContent='T';this.parentNode.style.background='linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9)';this.parentNode.style.fontSize='38px';this.parentNode.style.fontWeight='950'">
+      </div>
       <div><div class="brand-name">TYAZA</div><div class="brand-tag">Igisubizo kindimo</div></div>
     </div>
     <button class="new-chat" id="newChat">＋ Ikiganiro gishya</button>
@@ -205,7 +260,12 @@ button{cursor:pointer}
     <section class="chat-shell" id="chatShell" hidden>
       <div class="chat-head">
         <button class="icon-btn" id="toggleLeft" aria-label="Urutonde">☰</button>
-        <div class="assistant-status"><div class="status-mark">T</div><div><strong>TYAZA</strong><small id="statusLine">● Yiteguye kukumva</small></div></div>
+        <div class="assistant-status">
+          <div class="status-mark">
+            <img src="tyaza-icon.png" alt="TYAZA" onerror="this.style.display='none';this.parentNode.textContent='T';this.parentNode.style.background='linear-gradient(145deg,#e44cff,#8d38ff)';this.parentNode.style.fontWeight='900'">
+          </div>
+          <div><strong>TYAZA</strong><small id="statusLine">● Yiteguye kukumva</small></div>
+        </div>
         <div class="head-tools">
           <button class="icon-btn" id="clearChat" title="Siba ikiganiro">↺</button>
         </div>
@@ -247,6 +307,7 @@ Mbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro bu
 
 <div class="modal" id="authModal" hidden>
   <div class="modal-card">
+    <img class="modal-logo" src="tyaza-icon.png" alt="TYAZA" onerror="this.style.display='none'">
     <h2>Murakaza neza kuri TYAZA</h2>
     <p>TYAZA ikoresha Puter. Ubutumwa bwawe bujya kuri Google Gemini. Nta API key ikenewe — ariko ukeneye konti ya Puter.</p>
     <div class="modal-actions">
@@ -262,7 +323,6 @@ document.addEventListener('DOMContentLoaded', () => {
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const now = () => Date.now();
-const uid = () => Math.random().toString(36).slice(2, 11);
 
 /* ---------- STATE ---------- */
 const DB = {
@@ -481,6 +541,14 @@ async function handleSend(e) {
 /* ---------- PAGES ---------- */
 const PAGES = {
   home: () => `
+    <div class="home-logo-wrap">
+      <img src="tyaza-logo.png" alt="TYAZA — Igisubizo kindimo"
+           onerror="this.style.display='none'">
+      <div class="hl-txt">
+        <strong>TYAZA</strong>
+        <small>Igisubizo kindimo · Umufasha w'ubuzima bwo mu mutwe</small>
+      </div>
+    </div>
     <h1>Murakaza kuri TYAZA</h1>
     <p>TYAZA ni umugenzi wawe mu buzima bwo mu mutima. Mu Kinyarwanda nyakuri.</p>
     <div class="v9grid">
